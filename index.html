@@ -180,6 +180,7 @@ select option{color:#222}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 60px);transform:translateX(-50%);background:rgba(22,10,27,.92);border:1px solid rgba(240,198,90,.45);color:#fff;padding:11px 18px;border-radius:16px;z-index:30;max-width:90vw;text-align:center;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.5)}
 .tapgo{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;min-height:66px;font-size:20px;padding:0 28px;border-radius:999px}
 #rv{position:fixed;right:0;bottom:0;width:16px;height:16px;opacity:.01;pointer-events:none}
+#rvbox #rv{position:static;display:block;width:100%;height:auto;max-height:34vh;opacity:1;margin-top:12px;border-radius:16px;background:#000}
 #tv{position:fixed;right:0;bottom:0;width:16px;height:16px;opacity:.01;pointer-events:none}
 @media (max-width:360px){.mark{font-size:22px}}
 @media (prefers-reduced-motion:reduce){#recPill i{animation:none}#flash,.tog input,.tog input::after,button{transition:none}}
@@ -1599,7 +1600,9 @@ function openExport(list, isHl) {
 async function runExport(list, o, isHl, wl) {
   rendering = true;
   const total = list.reduce((n, c) => n + (c.end - c.start) / 1000 + (o.title ? 1.5 : 0), 0) + (o.sum ? 2.5 : 0);
-  $('#mbox').innerHTML = '<h3>作っています…</h3><div class="prog"><i></i></div><p class="note" id="pt"></p><p class="note">画面を消したり、ほかのアプリに切り替えたりすると止まります。</p><div class="mrow"><button data-m="cancel" type="button">中止</button></div>';
+  $('#mbox').innerHTML = '<h3>作っています…</h3><div id="rvbox"></div><div class="prog"><i></i></div><p class="note" id="pt"></p><p class="note">画面を消したり、ほかのアプリに切り替えたりすると止まります。</p><div class="mrow"><button data-m="cancel" type="button">中止</button></div>';
+  // 元の映像を見える所に置く（iPhoneは見えていない動画の絵を止めることがあり、文字入りの動画が途中で固まる原因になる）
+  $('#rvbox').appendChild($('#rv'));
   let cancel = false, why = '';
   $('#mbox [data-m=cancel]').onclick = () => { cancel = true; };
   const onHide = () => { if (document.hidden) { cancel = true; why = 'アプリから離れたため止まりました。'; } };
@@ -1618,6 +1621,7 @@ async function runExport(list, o, isHl, wl) {
   } catch (e) { err = e; }
   finally {
     rendering = false;
+    document.body.appendChild($('#rv')); // 元の場所へ戻す
     document.removeEventListener('visibilitychange', onHide);
     wl.then(w => w && w.release().catch(() => {}));
   }
@@ -1737,8 +1741,18 @@ async function renderOne(list, o, cancelled, prog, addDone) {
   const chunks = [];
   rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
   let mode = 'video', title = null, alive = true, seg = null;
+  // 映像の絵が届かないまま時間だけ進んだら、その位置を読み直して絵を動かし直す
+  let lastFrame = performance.now(), lastNudge = 0;
+  const onFrame = () => { lastFrame = performance.now(); if (alive && rv.requestVideoFrameCallback) rv.requestVideoFrameCallback(onFrame); };
+  if (rv.requestVideoFrameCallback) rv.requestVideoFrameCallback(onFrame);
+  const watch = () => {
+    if (!rv.requestVideoFrameCallback || mode !== 'video' || rv.paused || rv.seeking || rv.readyState < 2) { lastFrame = performance.now(); return; }
+    const nowT = performance.now();
+    if (nowT - lastFrame > 600 && nowT - lastNudge > 1500) { lastNudge = nowT; try { rv.currentTime = rv.currentTime; } catch (e) {} }
+  };
   const draw = () => {
     if (!alive) return;
+    watch();
     if (mode === 'title' && title) drawTitle(ctx, W, H, title);
     else if (mode === 'sum') drawSummary(ctx, W, H, list);
     else if (rv.readyState >= 2 && rv.videoWidth) {
