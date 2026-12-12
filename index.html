@@ -163,7 +163,6 @@ select option{color:#222}
 #mbox::before{content:"";display:block;width:44px;height:5px;border-radius:5px;background:rgba(255,255,255,.28);margin:-10px auto 14px}
 #mbox h3{margin:0 0 12px;font-size:21px;font-weight:900;line-height:1.3}
 #mbox video{width:100%;max-height:50vh;background:#000;border-radius:18px;display:block;box-shadow:0 10px 24px rgba(0,0,0,.45)}
-#mbox [data-h="2"]{background:var(--goldbtn)!important;color:var(--onplay);box-shadow:0 10px 24px rgba(201,146,42,.4),inset 0 2px 0 rgba(255,255,255,.45)}
 .prog{height:14px;background:rgba(255,255,255,.12);border-radius:99px;overflow:hidden;margin:12px 0;box-shadow:inset 0 2px 4px rgba(0,0,0,.35)}
 .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--goal),var(--play));transition:width .2s}
 .mrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
@@ -177,13 +176,36 @@ select option{color:#222}
 .adj{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:10px 0}
 .adj b{text-align:center;font-variant-numeric:tabular-nums;font-weight:800}
 .adj div{display:flex;gap:6px}
-.adj button{width:58px;padding:0;font-weight:900}
+.adj button{width:50px;padding:0;font-weight:900}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 60px);transform:translateX(-50%);background:rgba(22,10,27,.92);border:1px solid rgba(240,198,90,.45);color:#fff;padding:11px 18px;border-radius:16px;z-index:30;max-width:90vw;text-align:center;font-weight:800;box-shadow:0 12px 30px rgba(0,0,0,.5)}
 .tapgo{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;min-height:66px;font-size:20px;padding:0 28px;border-radius:999px}
 #rv{position:fixed;right:0;bottom:0;width:16px;height:16px;opacity:.01;pointer-events:none}
 #tv{position:fixed;right:0;bottom:0;width:16px;height:16px;opacity:.01;pointer-events:none}
 @media (max-width:360px){.mark{font-size:22px}}
 @media (prefers-reduced-motion:reduce){#recPill i{animation:none}#flash,.tog input,.tog input::after,button{transition:none}}
+
+/* あとで切り取る方式（v8）で足した部品 */
+.seg{display:flex;gap:6px;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:999px;padding:4px}
+.seg button{flex:1 1 0;min-height:44px;border:0;border-radius:999px;background:transparent;box-shadow:none;font-size:14.5px;padding:0 6px;color:var(--sub);white-space:nowrap}
+.seg button.on{background:var(--goldbtn);color:var(--onplay);font-weight:900;box-shadow:0 6px 16px rgba(201,146,42,.35)}
+.perh{margin:16px 2px 8px;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--play)}
+.clip.full .acts .primary{flex:1.4 1 0;box-shadow:0 6px 16px rgba(224,48,126,.35)}
+#cR{width:100%;min-height:40px;padding:0;margin:12px 0 0;border:0;background:none;box-shadow:none;accent-color:var(--play)}
+.cpos{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-variant-numeric:tabular-nums}
+.cpos b{font-size:17px;font-weight:900}
+.cpos span{color:var(--play);font-weight:800;font-size:14px}
+.cnav{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.cnav button{padding:0;font-size:14.5px;border-radius:14px}
+.cmk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.cmk button{min-height:58px;border-radius:999px;font-size:16px;padding:0 8px}
+.cmk .cplay{background:var(--goldbtn);color:var(--onplay);box-shadow:0 10px 24px rgba(201,146,42,.4),inset 0 2px 0 rgba(255,255,255,.45)}
+.cundo{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-top:10px;background:rgba(0,0,0,.25);border:1px solid rgba(240,198,90,.4);border-radius:16px;padding:6px 6px 6px 14px;font-size:14px;font-weight:700}
+.cundo button{flex:none;font-size:14px}
+.cmark{display:flex;align-items:center;gap:10px;width:100%;text-align:left;margin-top:6px;background:rgba(0,0,0,.22);box-shadow:none;font-variant-numeric:tabular-nums;font-size:15px}
+.cmark .tag{flex:none;font-size:12.5px;font-weight:900;border-radius:8px;padding:2px 9px;background:var(--pinkbtn);color:#fff}
+.cmark.play .tag{background:var(--goldbtn);color:var(--onplay)}
+.adj b{font-size:14px}
+.adj div{gap:4px}
 
 /* 読みやすさ・電池への配慮（点検後の手直し） */
 #set .card h3[style*="--goal"]{color:#ff8fc4!important}
@@ -207,9 +229,15 @@ select option{color:#222}
       </div>
       <div id="prepScore"><button id="prepSc" class="sc" type="button" aria-label="スコアを直す"></button><button id="newGame" type="button">新しい試合（0-0から）</button></div>
     </div>
+    <div class="card"><h3>試合の形</h3>
+      <div class="seg" id="fmtSeg"><button type="button" data-fmt="half">前半・後半</button><button type="button" data-fmt="p3">1・2・3ピリ</button></div>
+      <h3 style="margin-top:14px">次に撮るのは</h3>
+      <div class="seg" id="perSeg"></div>
+      <p class="note">止めると次のピリオドに進みます。撮ったものは全部残り、あとで見ながら場面を切り取れます。</p>
+    </div>
     <div class="card"><h3>撮る前のチェック</h3><div class="chk" id="chk"></div></div>
     <p id="prepNote"></p>
-    <button id="startBtn" type="button">● 撮影を始める</button>
+    <button id="startBtn" type="button">● 前半を撮る</button>
     <div class="card"><h3>前の試合</h3><div id="recent"></div></div>
   </div></div>
 </section>
@@ -220,7 +248,7 @@ select option{color:#222}
     <video id="cam" playsinline muted autoplay></video>
     <div class="pills">
       <div id="recPill" class="pill"><i></i><span id="elapsed">00:00</span></div>
-      <button id="halfPill" class="pill" type="button" aria-label="前半・後半を切り替える"></button>
+      <button id="halfPill" class="pill" type="button" aria-label="試合時間を合わせる"></button>
       <div class="sp"></div>
       <button id="scorePill" class="pill" type="button" aria-label="スコアを直す"></button>
     </div>
@@ -266,11 +294,7 @@ select option{color:#222}
         <option value="720">標準（720p）おすすめ: 電池と容量にやさしい</option>
         <option value="1080">高画質（1080p）</option>
       </select></div>
-      <p class="note">どの場面も前後に5秒ずつ余分に残すので、あとで「長さ」で少しのばせます。</p>
-    </div>
-    <div class="card"><h3>試合を全部残す</h3>
-      <label class="tog"><span>押した場面とは別に、試合を最初から最後まで残す</span><input type="checkbox" id="keepIn"></label>
-      <p class="note">標準画質で40分 約2.4GB（高画質は約4.8GB）。「残した場面」に「試合全部」として並び、いらなければそこで消せます。写真アプリへは作り直さずにそのまま保存できます。</p>
+      <p class="note">撮ったものは全部残るので、場面はあとから前後30秒までのばせます。標準画質で40分 約2.4GB（高画質は約4.8GB）。いらなくなった録画は「場面」で消せます。</p>
     </div>
     <div class="card"><h3>保存場所</h3>
       <p class="note" id="store">確認中…</p>
@@ -295,12 +319,13 @@ const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- 設定 ---------- */
-const DEF = {goal: {b: 30, a: 15}, play: {b: 20, a: 10}, name: '', q: '720', keepAll: false, ov: {score: true, time: false, title: true, sum: true}};
-const MARGIN = 5;    // あとで長さを調整できるよう前後に5秒余分に残す
+const DEF = {goal: {b: 30, a: 15}, play: {b: 20, a: 10}, name: '', q: '720', ov: {score: true, time: false, title: true, sum: true}};
+const MARGIN = 5;    // 前の版の場面: 前後に5秒余分に残していた
+const EXT = 30;      // 録画から作る場面: 前後に30秒までのばせる
 let S;
 try {
   const o = JSON.parse(localStorage.getItem('hl-set') || '{}');
-  S = {goal: {...DEF.goal, ...(o.goal || {})}, play: {...DEF.play, ...(o.play || {})}, name: o.name || '', q: o.q || DEF.q, keepAll: !!o.keepAll, ov: {...DEF.ov, ...(o.ov || {})}};
+  S = {goal: {...DEF.goal, ...(o.goal || {})}, play: {...DEF.play, ...(o.play || {})}, name: o.name || '', q: o.q || DEF.q, ov: {...DEF.ov, ...(o.ov || {})}};
 } catch (e) { S = JSON.parse(JSON.stringify(DEF)); }
 const saveS = () => { try { localStorage.setItem('hl-set', JSON.stringify(S)); } catch (e) {} };
 const kindName = k => k === 'goal' ? 'ゴール' : k === 'full' ? '試合全部' : (S.name ? S.name + 'のいいプレー' : 'いいプレー');
@@ -312,9 +337,21 @@ const saveGames = () => { try { localStorage.setItem('hl-games', JSON.stringify(
 function newGame() {
   const prev = games[gid], now = Date.now();
   gid = String(now);
-  games[gid] = {id: gid, date: dayKeyOf(now), home: prev ? prev.home : '', away: '', hs: 0, as: 0, ev: [{t: now, hs: 0, as: 0}], k1: 0, k2: 0};
+  games[gid] = {id: gid, date: dayKeyOf(now), home: prev ? prev.home : '', away: '', hs: 0, as: 0, ev: [{t: now, hs: 0, as: 0}], k1: 0, k2: 0, fmt: prev && prev.fmt === 'p3' ? 'p3' : 'half', per: 0, ko: {}};
   saveGames();
 }
+// 前の版の試合にも「試合の形・ピリオド」を足す
+function fixGame(g) {
+  if (!g) return g;
+  if (g.fmt !== 'p3') g.fmt = 'half';
+  if (!g.ko || typeof g.ko !== 'object') { g.ko = {}; if (g.k1) g.ko[0] = g.k1; if (g.k2) g.ko[1] = g.k2; }
+  if (!(g.per >= 0)) g.per = 0;
+  if (g.per >= PER(g).length) g.per = PER(g).length - 1;
+  return g;
+}
+const PER = g => g && g.fmt === 'p3' ? ['1ピリ', '2ピリ', '3ピリ'] : ['前半', '後半'];
+const perName = (g, i) => PER(g)[i] || ((i + 1) + '本目');
+Object.values(games).forEach(fixGame);
 function curGame() {
   const g = games[gid];
   if (!g || g.date !== dayKeyOf(Date.now())) newGame(); // 日が変わったら新しい試合
@@ -341,11 +378,31 @@ function scoreAt(g, t) {
   if (g && g.ev) for (const e of g.ev) { if (e.t <= t) s = e; else break; }
   return s;
 }
-function mtAt(g, t) {
-  if (!g || !g.k1) return '';
-  if (g.k2 && t >= g.k2) return '後半 ' + (Math.floor((t - g.k2) / 60000) + 1) + '分';
-  if (t >= g.k1) return '前半 ' + (Math.floor((t - g.k1) / 60000) + 1) + '分';
-  return '';
+function mtAt(g, t) { // 「前半 8分」のような試合時間
+  if (!g || !g.ko) return '';
+  let best = -1, kt = 0;
+  PER(g).forEach((_, i) => { const k = g.ko[i]; if (k && t >= k && k >= kt) { best = i; kt = k; } });
+  return best < 0 ? '' : perName(g, best) + ' ' + (Math.floor((t - kt) / 60000) + 1) + '分';
+}
+function insertGoal(g, t) { // あとから見つけたゴールを、その時刻のスコアに足す
+  if (!g || !g.ev) return null;
+  let i = g.ev.findIndex(e => e.t > t); if (i < 0) i = g.ev.length;
+  const p = scoreAt(g, t), ev = {t, hs: p.hs + 1, as: p.as};
+  g.ev.splice(i, 0, ev);
+  for (let k = i + 1; k < g.ev.length; k++) g.ev[k].hs++;
+  g.hs++; saveGames(); renderScore();
+  return () => {
+    const j = g.ev.indexOf(ev); if (j < 0) return;
+    g.ev.splice(j, 1);
+    for (let k = j; k < g.ev.length; k++) g.ev[k].hs = Math.max(0, g.ev[k].hs - 1);
+    g.hs = Math.max(0, g.hs - 1); saveGames(); renderScore();
+  };
+}
+const scoreStr = (g, t) => { const x = scoreAt(g, t); return x.hs + '-' + x.as; };
+async function rescore(g) { // スコアを足し引きしたあと、その試合の場面のスコアを付け直す
+  if (!g || !g.ev) return;
+  const cs = (await allClips()).filter(c => c.gid === g.id && c.kind !== 'full');
+  for (const c of cs) { const v = scoreStr(g, c.tap); if (c.score !== v) { c.score = v; await putClip(c); } }
 }
 const teamH = g => (g && g.home) || '自分のチーム', teamA = g => (g && g.away) || '相手';
 function renderScore() {
@@ -365,12 +422,12 @@ function scorePanel() {
   });
 }
 function halfPanel() {
-  modal('<h3>試合時間</h3><p class="note">キックオフの時に押すと、場面に「前半 8分」のように時間がつきます。</p>' +
-    '<div class="mrow"><button class="primary" data-h="1" type="button">前半を今から数える</button><button class="primary" data-h="2" type="button" style="background:var(--play)">後半を今から数える</button></div>' +
+  const g = curGame();
+  modal('<h3>試合時間</h3><p class="note">撮り始めた時から数えています。キックオフがずれた時は、キックオフの瞬間に押すと「' + esc(perName(g, g.per)) + ' 8分」のような時間が合います。</p>' +
+    '<div class="mrow"><button class="primary" data-h="' + g.per + '" type="button">今を' + esc(perName(g, g.per)) + 'のキックオフにする</button></div>' +
     '<div class="mrow"><button data-m="close" type="button">閉じる</button></div>');
   $('#mbox').querySelectorAll('[data-h]').forEach(b => b.onclick = () => {
-    const g = curGame(), now = Date.now();
-    if (b.dataset.h === '1') { g.k1 = now; g.k2 = 0; } else { if (!g.k1) g.k1 = now; g.k2 = now; }
+    g.ko[+b.dataset.h] = Date.now();
     saveGames(); tick(); closeModal();
   });
 }
@@ -405,6 +462,12 @@ async function saveFm(meta, init, fr) {
   });
 }
 async function buildBlob(c, from, to) { // from〜to（絶対時刻）にかかるまとまりで1本の動画を作る
+  if (c.ref) { // 録画から作った場面は、元の録画から切り出す
+    const src = await getClip(c.ref);
+    if (!src || !src.fm) return null;
+    return buildBlob(src, from == null ? c.s0 : from, to == null ? c.e0 : to);
+  }
+  if (!c.fm) return null;
   const ts = c.fm.ts, n = ts.length, ks = [];
   for (let k = 0; k < n; k++) { const a = ts[k], b = k + 1 < n ? ts[k + 1] : c.fm.tEnd; if (from == null || (b > from && a < to)) ks.push(k); }
   if (!ks.length) return null;
@@ -412,17 +475,18 @@ async function buildBlob(c, from, to) { // from〜to（絶対時刻）にかか�
   await tx(['parts'], 'readonly', t => {
     const ps = t.objectStore('parts');
     const r = ps.get(c.id + '-i'); r.onsuccess = () => { init = r.result; };
-    ks.forEach((k, i) => { const q = ps.get(c.id + '-' + k); q.onsuccess = () => { recs[i] = q.result ? {r: q.result, t: ts[k]} : null; }; });
+    ks.forEach((k, i) => { const q = ps.get(c.id + '-' + k); q.onsuccess = () => { recs[i] = q.result ? {r: q.result, t: ts[k], t1: k + 1 < n ? ts[k + 1] : c.fm.tEnd} : null; }; });
   });
   const ok = recs.filter(x => x && x.r && x.r.m && x.r.d);
   if (!init || !ok.length) return null;
   const ini = new Uint8Array(init), sc = trackScales(ini), base = startSec(new Uint8Array(ok[0].r.m), sc);
   const parts = [ini];
   ok.forEach(x => parts.push(rebase(new Uint8Array(x.r.m), base, sc), x.r.d));
-  return {blob: new Blob(parts, {type: 'video/mp4'}), t0: ok[0].t};
+  return {blob: new Blob(parts, {type: 'video/mp4'}), t0: ok[0].t, t1: ok[ok.length - 1].t1};
 }
+const refSegs = (c, b) => { if (b && c.ref) c.segs = [{t0: b.t0, t1: b.t1, type: 'video/mp4'}]; return b; };
 async function loadParts(c) {
-  if (c.fm) { const b = await buildBlob(c); return b ? [b.blob] : []; }
+  if (c.fm || c.ref) { const b = refSegs(c, await buildBlob(c)); return b ? [b.blob] : []; }
   const out = [];
   await tx(['parts'], 'readonly', t => {
     c.segs.forEach((s, i) => { const r = t.objectStore('parts').get(c.id + '-' + i); r.onsuccess = () => { if (r.result) out[i] = new Blob([r.result], {type: s.type}); }; });
@@ -430,7 +494,7 @@ async function loadParts(c) {
   return out;
 }
 async function loadPart(c, i) {
-  if (c.fm) { const b = await buildBlob(c); return b ? b.blob : null; }
+  if (c.fm || c.ref) { const b = refSegs(c, await buildBlob(c)); return b ? b.blob : null; }
   let out = null;
   await tx(['parts'], 'readonly', t => { const r = t.objectStore('parts').get(c.id + '-' + i); r.onsuccess = () => { if (r.result) out = new Blob([r.result], {type: c.segs[i].type}); }; });
   return out;
@@ -440,6 +504,12 @@ const delClip = c => tx(['clips', 'parts'], 'readwrite', t => {
   t.objectStore('clips').delete(c.id);
 });
 const clipRange = c => ({s0: c.s0 || c.start, e0: c.e0 || c.end}); // 余白込みで残っている範囲
+const delScene = c => tx(['clips'], 'readwrite', t => t.objectStore('clips').delete(c.id)); // 録画から作った場面（映像は録画の中）
+async function delRecord(c) { // 録画を消す時は、そこから作った場面も消す
+  const cs = await allClips().catch(() => []);
+  for (const x of cs.filter(x => x.ref === c.id)) await delScene(x).catch(() => {});
+  await delClip(c);
+}
 
 /* ---------- 動画（fMP4）の箱を読む ---------- */
 const u32 = (b, o) => ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]) >>> 0;
@@ -491,9 +561,9 @@ function rebase(moof, base, sc) { // 切り出した動画が0秒から始まる
   return m;
 }
 
-/* ---------- 撮影（1本で録り続けて、押した所を切り出す） ---------- */
+/* ---------- 撮影（ピリオドごとに全部残し、押した所は目印にする） ---------- */
 let sess = 0, recording = false, starting = false, stopping = false, stream = null, rec = null, recEnded = false;
-let pend = [], recStart = 0, uiTimer = 0, safety = 0, wake = null, mime = '', lastGoal = 0;
+let scenes = [], cutNext = true, recStart = 0, uiTimer = 0, safety = 0, wake = null, mime = '', lastGoal = 0;
 let fbuf = new Uint8Array(0), initParts = [], finit = null, fscales = {}, fmoof = null, frags = [], mediaBase = null, chain = Promise.resolve();
 let full = null, fullChain = Promise.resolve();
 let saving = Promise.resolve();
@@ -548,27 +618,20 @@ function addFrag(moof, mdat) {
   const f = {t0, t1: t0 + (prev ? Math.max(200, t0 - prev.t0) : 1000), moof, mdat};
   frags.push(f);
   if (full) keepFull(f);
-  checkPend(false);
-  if (!stopping) { // いらない古いまとまりを捨てる
-    const keep = (Math.max(S.goal.b, S.play.b) + MARGIN) * 1000 + 3000;
-    const need = pend.length ? Math.min(...pend.map(p => p.start - MARGIN * 1000)) : Infinity;
-    const lim = Math.min(f.t1 - keep, need);
-    let k = 0; while (k < frags.length - 1 && frags[k].t1 < lim) k++;
-    if (k) frags.splice(0, k);
-  }
+  if (frags.length > 4) frags.splice(0, frags.length - 4); // 映像は録画として残すので、手元には少しだけ
 }
 function fullMeta(F) {
-  const g = curGame(), ts = F.ts.slice(), tEnd = F.tEnd || (ts[ts.length - 1] + 1000);
-  return {id: F.id, kind: 'full', tap: F.tap, start: ts[0], end: tEnd, s0: ts[0], e0: tEnd, game: dayKeyOf(F.tap), gid: g.id,
-    score: g.hs + '-' + g.as, memo: '', saved: false, fav: false, thumb: F.thumb || '', segs: [{t0: ts[0], t1: tEnd, type: 'video/mp4'}], fm: {ts, tEnd}};
+  const ts = F.ts.slice(), tEnd = F.tEnd || (ts[ts.length - 1] + 1000), g = games[F.gid];
+  return {id: F.id, kind: 'full', tap: F.tap, start: ts[0], end: tEnd, s0: ts[0], e0: tEnd, game: dayKeyOf(F.tap), gid: F.gid, per: F.per,
+    score: g ? g.hs + '-' + g.as : '', memo: '', saved: false, fav: false, thumb: F.thumb || '', segs: [{t0: ts[0], t1: tEnd, type: 'video/mp4'}], fm: {ts, tEnd}};
 }
-function keepFull(f) { // 「試合を全部残す」: まとまりを順に保存する
+function keepFull(f) { // まとまり（1秒ずつ）を順にiPhoneの中へ残す
   const F = full, k = F.n++;
   fullChain = fullChain.then(async () => {
     if (F.dead) return;
-    if (k % 30 === 0 && navigator.storage && navigator.storage.estimate) { // 押した場面のために余裕を残す
+    if (k % 30 === 0 && navigator.storage && navigator.storage.estimate) {
       const e = await navigator.storage.estimate().catch(() => null);
-      if (e && e.quota && e.quota - e.usage < 500e6) { F.dead = true; toast('空き容量が少ないので、試合全部の保存を止めました（押した場面はこれからも残します）'); return; }
+      if (e && e.quota && e.quota - e.usage < 300e6) { F.dead = true; if (full === F) interrupted('iPhoneの空き容量がなくなりそうなので、録画を止めました。'); return; }
     }
     F.ts[k] = f.t0; F.tEnd = f.t1;
     await tx(['clips', 'parts'], 'readwrite', t => {
@@ -577,34 +640,16 @@ function keepFull(f) { // 「試合を全部残す」: まとまりを順に保�
       ps.put({m: f.moof, d: f.mdat}, F.id + '-' + k);
       if (k % 10 === 0) t.objectStore('clips').put(fullMeta(F));
     });
-  }).catch(() => { F.dead = true; toast('空き容量が足りず、試合全部の保存を止めました。iPhoneの空き容量を確認してください'); });
+  }).catch(() => { F.ts.length = Math.min(F.ts.length, k); F.tEnd = f.t0; F.dead = true; if (full === F) interrupted('空き容量が足りず、録画を止めました。'); });
 }
-function checkPend(final) {
-  const last = frags.length ? frags[frags.length - 1].t1 : 0;
-  const done = pend.filter(p => final || last >= p.end + MARGIN * 1000);
-  if (!done.length) return saving;
-  pend = pend.filter(p => !done.includes(p));
-  const snap = frags.slice(), ini = finit; // 保存の途中でまとまりが捨てられないように
-  for (const p of done) saving = saving.then(() => finalize(p, snap, ini)).catch(() => {});
-  renderPend();
-  return saving;
+function newScene(F, kind, tap, b, a, score, thumb) { // 録画の中の「ここからここまで」を場面にする
+  const lo = F.start != null ? F.start : F.tap, hi = F.end || Infinity;
+  const start = Math.max(lo, tap - b * 1000), end = Math.min(hi, tap + a * 1000);
+  const s0 = Math.max(lo, start - EXT * 1000), e0 = Math.min(hi, end + EXT * 1000);
+  return {id: Date.now() + '-' + kind, kind, tap, start, end, s0, e0, ref: F.id, per: F.per, game: dayKeyOf(tap), gid: F.gid,
+    score, memo: '', saved: false, fav: false, thumb: thumb || '', segs: [{t0: s0, t1: e0, type: 'video/mp4'}]};
 }
-async function finalize(p, snap, ini) {
-  const cs = p.start - MARGIN * 1000, ce = p.end + MARGIN * 1000;
-  const use = snap.filter(f => f.t1 > cs && f.t0 < ce);
-  const fail = () => toast(kindName(p.kind) + 'を残せませんでした（録画が足りません）');
-  if (!use.length || !ini) { fail(); return; }
-  const a = use[0].t0, z = use[use.length - 1].t1;
-  const s0 = Math.max(cs, a), e0 = Math.min(ce, z);
-  if (Math.min(p.end, e0) - Math.max(p.start, s0) < 1000) { fail(); return; }
-  const meta = {
-    id: p.id, kind: p.kind, tap: p.tap, start: Math.max(p.start, s0), end: Math.min(p.end, e0), s0, e0,
-    game: dayKeyOf(p.tap), gid: p.gid, score: p.score, memo: '', saved: false, fav: false, thumb: p.thumb || '',
-    segs: [{t0: a, t1: z, type: 'video/mp4'}], fm: {ts: use.map(f => f.t0), tEnd: z}
-  };
-  try { await saveFm(meta, ini, use); toast(kindName(p.kind) + 'を残しました'); }
-  catch (e) { toast('保存できませんでした。iPhoneの空き容量を確認してください。'); }
-}
+const putLater = c => { const x = {...c}; saving = saving.then(() => putClip(x)).catch(() => {}); return saving; };
 
 /* ---------- ズーム ---------- */
 let zTrack = null, zMin = 1, zMax = 1, zNow = 1, zBusy = false, zWant = null;
@@ -641,10 +686,15 @@ function start() {
   mime = pickMime();
   if (mime === null || !navigator.mediaDevices || !/mp4/.test(mime)) { starting = false; prepNote('このブラウザでは録画できません。iPhoneのSafariで開いてください。', true); return; }
   const hd = S.q === '1080';
+  const room = (navigator.storage && navigator.storage.estimate) ? navigator.storage.estimate().then(e => e && e.quota ? e.quota - e.usage : Infinity).catch(() => Infinity) : Promise.resolve(Infinity);
   navigator.mediaDevices.getUserMedia({
     video: {facingMode: {ideal: 'environment'}, width: {ideal: hd ? 1920 : 1280}, height: {ideal: hd ? 1080 : 720}, frameRate: {ideal: 30}},
     audio: {echoCancellation: false, noiseSuppression: false}
   }).then(async st => {
+    if (await room < 400e6) { // 空きがほとんどない時は撮り始めない
+      st.getTracks().forEach(t => t.stop()); starting = false; wl.then(w => w && w.release().catch(() => {}));
+      prepNote('iPhoneの空き容量がほとんどないので撮れません。「場面」でいらない録画を消すか、iPhoneの空きを増やしてください。', true); return;
+    }
     stream = st;
     show('rec', true);
     const cam = $('#cam'); cam.srcObject = stream; cam.play().catch(() => {});
@@ -652,19 +702,20 @@ function start() {
       t.onended = () => interrupted('カメラが止まりました。');
       t.onmute = () => toast('電話などで' + (t.kind === 'audio' ? '音' : '映像') + 'が止まっています');
     });
-    sess++; pend = []; stopping = false; recEnded = false;
+    sess++; scenes = []; cutNext = true; stopping = false; recEnded = false;
     fbuf = new Uint8Array(0); initParts = []; finit = null; fscales = {}; fmoof = null; frags = []; mediaBase = null; chain = Promise.resolve();
     recStart = Date.now();
-    full = S.keepAll ? {id: recStart + '-full', tap: recStart, n: 0, ts: [], tEnd: 0, thumb: '', dead: false} : null;
-    if (full && navigator.storage && navigator.storage.estimate) navigator.storage.estimate().then(e => {
-      if (full && e && e.quota && e.quota - e.usage < 3e9) { full.dead = true; toast('空き容量が3GBより少ないので、今回は試合全部を残しません'); }
+    const g0 = curGame();
+    full = {id: recStart + '-full', tap: recStart, n: 0, ts: [], tEnd: 0, thumb: '', dead: false, gid: g0.id, per: g0.per};
+    if (navigator.storage && navigator.storage.estimate) navigator.storage.estimate().then(e => {
+      if (e && e.quota && e.quota - e.usage < 1e9) toast('空き容量が1GBより少ないので、長く撮ると途中で止まります');
     }).catch(() => {});
     fullChain = Promise.resolve();
     try { rec = startRecorder(); }
     catch (e) { starting = false; full = null; stopTracks(); wl.then(w => w && w.release().catch(() => {})); show('prep', true); prepNote('録画を始められませんでした。', true); return; }
     recording = true; starting = false;
     try {
-      const g = curGame(); if (!g.k1) { g.k1 = recStart; saveGames(); }
+      const g = curGame(); if (!g.ko[g.per]) { g.ko[g.per] = recStart; saveGames(); }
       uiTimer = setInterval(tick, 500);
       refreshLabels(); renderScore(); tick(); setupZoom();
       $('#mGoal').disabled = $('#mPlay').disabled = $('#mOpp').disabled = $('#stopBtn').disabled = false;
@@ -700,12 +751,26 @@ async function finishStop() {
   clearTimeout(safety);
   try {
     await chain;
-    await checkPend(true);
-    await saving;
-    if (full) {
-      const F = full;
+    const F = full;
+    if (F) {
       await fullChain;
-      if (F.n) { try { await putClip(fullMeta(F)); if (!F.dead) toast('試合全部を残しました'); } catch (e) {} }
+      await saving;
+      const mine = scenes.slice();
+      if (F.ts.length) {
+        const meta = fullMeta(F);
+        try { await putClip(meta); } catch (e) { toast('録画の目次を書けませんでした。iPhoneの空き容量を確認してください'); }
+        for (const p of mine) { // 録画の終わりより先の分は使えないので縮める
+          if (p.e0 <= meta.end && p.end <= meta.end) continue;
+          p.end = Math.min(p.end, meta.end); p.e0 = Math.min(p.e0, meta.end); p.segs = [{t0: p.s0, t1: p.e0, type: 'video/mp4'}];
+          if (!(p.end - p.start >= 1000)) await delScene(p).catch(() => {}); else await putClip(p).catch(() => {});
+        }
+        const g = games[F.gid];
+        if (g && cutNext && g.per === F.per) {
+          if (g.per < PER(g).length - 1) g.per++; else g.done = true; // 最後のピリオドなら試合おわり
+          saveGames();
+        }
+        if (g) toast(perName(g, F.per) + 'を残しました' + (mine.length ? '（場面' + mine.length + '）' : '') + (cutNext && g.per !== F.per ? '。次は「' + perName(g, g.per) + 'を撮る」' : ''));
+      } else for (const p of mine) await delScene(p).catch(() => {});
     }
   } catch (e) {}
   finally {
@@ -713,8 +778,7 @@ async function finishStop() {
     finishing = false; stopping = false; recording = false; recStart = 0; full = null; rec = null;
     clearInterval(uiTimer);
     stopTracks();
-    pend = []; frags = []; fbuf = new Uint8Array(0); fmoof = null; zTrack = null;
-    renderPend();
+    scenes = []; frags = []; fbuf = new Uint8Array(0); fmoof = null; zTrack = null;
     if (wake) { wake.release().catch(() => {}); wake = null; }
     show('prep', true);
   }
@@ -722,9 +786,10 @@ async function finishStop() {
 function stopTracks() { if (stream) stream.getTracks().forEach(t => { t.onended = null; t.onmute = null; t.stop(); }); stream = null; $('#cam').srcObject = null; }
 function interrupted(msg) {
   if (!recording || stopping) return;
-  checkPend(true); // 押した場面を、届いている分ですぐ残す
-  if (full && full.n) { const F = full; fullChain = fullChain.then(() => putClip(fullMeta(F))).catch(() => {}); }
-  prepNote(msg + ' それまでに押した場面は「場面」に残っています。もう一度撮る時は「撮影を始める」を押してください。', true);
+  cutNext = false; // 途中で止まった時は、同じピリオドの続きを撮れるようにする
+  if (full) { const F = full; fullChain = fullChain.then(() => F.ts.length ? putClip(fullMeta(F)) : null).catch(() => {}); }
+  const g = curGame();
+  prepNote(msg + ' それまでの録画と押した場面は残っています。続きを撮る時は「' + perName(g, g.per) + 'を撮る」を押してください（次のピリオドなら「次に撮るのは」で選び直してください）。', true);
   stopRec();
 }
 document.addEventListener('visibilitychange', () => {
@@ -742,8 +807,8 @@ function snapThumb() {
   } catch (e) { return ''; }
 }
 let goalUndo = null;
-function mark(kind) {
-  if (!recording || stopping) return;
+function mark(kind) { // 撮影中に押した所は、その場で場面（録画の中の目印）になる
+  if (!recording || stopping || !full) return;
   const now = Date.now(), c = S[kind];
   let evT = 0, dup = false;
   if (kind === 'goal') {
@@ -751,26 +816,27 @@ function mark(kind) {
     else { evT = setScore(1, 0); lastGoal = now; }
   }
   const g = curGame(), sc = g.hs + '-' + g.as;
-  const ex = pend.find(p => p.kind === kind && now < p.end + (dup ? 3000 : 0));
+  const ex = scenes.find(p => p.kind === kind && now < p.end + (dup ? 3000 : 0));
   let uf;
-  if (ex) {
-    const prev = {end: ex.end, score: ex.score};
-    ex.end = Math.max(ex.end, now + c.a * 1000); ex.score = sc;
-    uf = () => { ex.end = prev.end; ex.score = prev.score; if (evT) { popScore(evT); lastGoal = 0; } };
+  if (ex) { // 続けて押したら1つの場面をのばす
+    const prev = {end: ex.end, e0: ex.e0, score: ex.score};
+    ex.end = Math.max(ex.end, now + c.a * 1000); ex.e0 = ex.end + EXT * 1000; ex.score = sc; ex.segs = [{t0: ex.s0, t1: ex.e0, type: 'video/mp4'}];
+    putLater(ex);
+    uf = () => { Object.assign(ex, prev); ex.segs = [{t0: ex.s0, t1: ex.e0, type: 'video/mp4'}]; putLater(ex); if (evT) { popScore(evT); lastGoal = 0; } };
   } else {
-    const p = {id: now + '-' + kind, kind, tap: now, start: now - c.b * 1000, end: now + c.a * 1000, gid: g.id, score: sc, thumb: snapThumb()};
-    pend.push(p);
+    const p = newScene(full, kind, evT || now, c.b, c.a, sc, snapThumb());
+    p.start = Math.max(recStart, p.start); p.s0 = Math.max(recStart, p.s0); p.segs[0].t0 = p.s0;
+    scenes.push(p); putLater(p);
     uf = () => {
-      const i = pend.indexOf(p);
-      if (i >= 0) pend.splice(i, 1);
-      else saving = saving.then(async () => { const x = await getClip(p.id); if (x) await delClip(x); }).catch(() => {});
+      const i = scenes.indexOf(p); if (i >= 0) scenes.splice(i, 1);
+      saving = saving.then(() => delScene(p)).catch(() => {});
       if (evT) { popScore(evT); lastGoal = 0; }
     };
   }
   flash(kindName(kind) + '!' + (kind === 'goal' ? ' ' + sc : ''), kind === 'goal' ? 'rgba(216,30,108,.5)' : 'rgba(242,176,30,.5)');
   if (kind === 'goal' && !dup) goalUndo = uf;
   if (dup && goalUndo) showUndo('続けて押したので1点のままです', goalUndo); // 最初のゴールを取り消せるように残す
-  else showUndo(kindName(kind) + 'を記録しました', uf);
+  else showUndo(kindName(kind) + 'の場面を残しました', uf);
   tick();
 }
 let lastOpp = 0;
@@ -796,16 +862,14 @@ function tick() {
   if (!recStart) return;
   if (recording && !stopping) {
     const s = Math.floor((Date.now() - recStart) / 1000);
-    $('#elapsed').textContent = (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60) + (full && !full.dead ? ' 全部録画' : '');
+    $('#elapsed').textContent = (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
   }
   $('#halfPill').textContent = mtAt(curGame(), Date.now()) || '試合時間';
   renderPend();
 }
-function renderPend() {
-  $('#pend').innerHTML = pend.map(p => {
-    const left = Math.max(0, Math.ceil((p.end + MARGIN * 1000 - Date.now()) / 1000));
-    return '<div class="chip ' + p.kind + '">' + esc(kindName(p.kind)) + (left ? ' あと' + left + '秒で残します' : ' 残しています…') + '</div>';
-  }).join('');
+function renderPend() { // この撮影で押した場面の数
+  const ng = scenes.filter(p => p.kind === 'goal').length, np = scenes.length - ng;
+  $('#pend').innerHTML = (ng ? '<div class="chip goal">ゴールの場面 ' + ng + '</div>' : '') + (np ? '<div class="chip play">いいプレーの場面 ' + np + '</div>' : '');
 }
 function refreshLabels() {
   $('#gSec').textContent = '前' + S.goal.b + '秒・後' + S.goal.a + '秒';
@@ -816,16 +880,15 @@ function refreshLabels() {
 /* ---------- 準備画面 ---------- */
 function prepNote(m, alert) { const n = $('#prepNote'); n.textContent = m; n.classList.toggle('alert', !!(m && alert)); n.hidden = !m; }
 async function renderPrep() {
-  renderScore();
+  renderScore(); renderPer();
   const rows = [];
   rows.push(['画面を消さない', ('wakeLock' in navigator) ? ['ok', '自動でON（効かない時は 設定 → 画面表示 → 自動ロックを「なし」に）'] : ['warn', '設定 → 画面表示 → 自動ロックを「なし」に']]);
   rows.push(['電池', ['warn', '50%以上あると安心']]);
   let free = '確認できません', cls = 'warn';
   try {
     const e = navigator.storage && navigator.storage.estimate && await navigator.storage.estimate();
-    if (e && e.quota) { const gb = (e.quota - e.usage) / 1e9; free = '約' + gb.toFixed(1) + 'GB（場面 約' + Math.floor(gb * 1e9 / (S.q === '1080' ? 110e6 : 55e6)) + '本分）'; cls = gb > 1 ? 'ok' : 'warn'; }
+    if (e && e.quota) { const gb = (e.quota - e.usage) / 1e9, min = Math.floor(gb * 1e9 / (S.q === '1080' ? 120e6 : 60e6)); free = '約' + gb.toFixed(1) + 'GB（' + (S.q === '1080' ? '高画質' : '標準画質') + 'で約' + min + '分撮れます）'; cls = min >= 60 ? 'ok' : 'warn'; }
   } catch (e) {}
-  if (S.keepAll) { rows.push(['試合を全部残す', ['ok', 'オン（40分で約' + (S.q === '1080' ? '4.8' : '2.4') + 'GB）']]); if (cls === 'ok' && free.includes('GB') && parseFloat(free.slice(1)) < 5) cls = 'warn'; }
   rows.push(['空き容量', [cls, free]]);
   const standalone = navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   rows.push(['ホーム画面から開く', standalone ? ['ok', 'OK'] : ['warn', '共有 →「ホーム画面に追加」から開くと場面が消えにくくなります']]);
@@ -834,9 +897,18 @@ async function renderPrep() {
   let cs = [];
   try { cs = await allClips(); } catch (e) {}
   const cnt = {};
-  cs.forEach(c => { if (c.kind === 'full') return; const k = c.gid || c.game; cnt[k] = (cnt[k] || 0) + 1; });
-  const ids = Object.keys(games).filter(k => cnt[k]).sort((a, b) => b - a).slice(0, 3);
-  $('#recent').innerHTML = ids.length ? ids.map(k => { const g = games[k]; return '<button class="recent" type="button" data-g="' + esc(k) + '"><span>' + dlabel(g.date) + ' ' + esc(teamH(g)) + ' ' + g.hs + '-' + g.as + ' ' + esc(teamA(g)) + '</span><small>場面' + cnt[k] + '</small></button>'; }).join('') : '<p class="note">まだありません。</p>';
+  const nr = {};
+  cs.forEach(c => { const k = c.gid || c.game; if (c.kind === 'full') nr[k] = (nr[k] || 0) + 1; else cnt[k] = (cnt[k] || 0) + 1; });
+  const ids = Object.keys(games).filter(k => cnt[k] || nr[k]).sort((a, b) => b - a).slice(0, 3);
+  $('#recent').innerHTML = ids.length ? ids.map(k => { const g = games[k]; return '<button class="recent" type="button" data-g="' + esc(k) + '"><span>' + dlabel(g.date) + ' ' + esc(teamH(g)) + ' ' + g.hs + '-' + g.as + ' ' + esc(teamA(g)) + '</span><small>' + (nr[k] ? '録画' + nr[k] + ' ' : '') + '場面' + (cnt[k] || 0) + '</small></button>'; }).join('') : '<p class="note">まだありません。</p>';
+}
+
+function renderPer() { // 試合の形と、次に撮るピリオド
+  const g = curGame(), ps = PER(g);
+  $('#fmtSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.fmt === g.fmt));
+  $('#perSeg').innerHTML = ps.map((n, i) => '<button type="button" data-per="' + i + '"' + (i === g.per && !g.done ? ' class="on"' : '') + '>' + esc(n) + '</button>').join('');
+  $('#startBtn').textContent = g.done ? '次の試合の準備をする（0-0から）' : '● ' + perName(g, g.per) + 'を撮る';
+  if (g.done) prepNote('この試合は' + perName(g, ps.length - 1) + 'まで撮り終わりました。続けて撮る時は「次に撮るのは」で選んでください。');
 }
 
 /* ---------- 画面の切り替え ---------- */
@@ -852,34 +924,55 @@ function show(id, force) {
 let clips = [], filt = 'all';
 const unsel = new Set(); // 「つなぐ時に入れる」を外した場面
 const vis = c => filt === 'all' || (filt === 'fav' ? c.fav : c.kind === filt);
+const recName = (gm, c) => gm && c.per != null ? perName(gm, c.per) + ' 全部' : '試合全部';
 async function renderList() {
   try { clips = (await allClips()).sort((a, b) => a.tap - b.tap); } catch (e) { clips = []; }
+  { // 壊れた録画と、元の録画がない場面は出さない
+    const ok = new Set(clips.filter(c => c.kind === 'full' && c.end > c.start).map(c => c.id));
+    clips = clips.filter(c => c.kind === 'full' ? ok.has(c.id) : (!c.ref || ok.has(c.ref)));
+  }
   const gs = {};
   clips.forEach(c => { const k = c.gid || c.game; (gs[k] = gs[k] || []).push(c); });
   const keys = Object.keys(gs).sort((a, b) => gs[b][0].tap - gs[a][0].tap);
-  if (!keys.length) { $('#games').innerHTML = '<p class="empty">まだ場面はありません。撮影中にボタンを押すと、ここに並びます。</p>'; return; }
+  if (!keys.length) { $('#games').innerHTML = '<p class="empty">まだ何もありません。撮影すると、ここに録画と場面が並びます。</p>'; return; }
   let html = '';
   for (const k of keys) {
-    const all = gs[k], cs = all.filter(vis), gm = games[k];
-    const ng = all.filter(c => c.kind === 'goal').length, nf = all.filter(c => c.kind === 'full').length, ns = all.filter(c => c.saved).length;
+    const all = gs[k], gm = games[k];
+    // ピリオドの順 → 録画 → 場面（押した時刻の順）
+    const pk = c => c.per != null ? c.per : -1;
+    const cs = all.filter(c => c.kind === 'full' || vis(c)).sort((a, b) => pk(a) - pk(b) || (a.kind === 'full' ? 0 : 1) - (b.kind === 'full' ? 0 : 1) || a.tap - b.tap);
+    const sc = all.filter(c => c.kind !== 'full'), ng = sc.filter(c => c.kind === 'goal').length, nf = all.length - sc.length, ns = sc.filter(c => c.saved).length;
     html += '<div class="game" data-g="' + esc(k) + '"><div class="ghead"><h3>' + dlabel(all[0].game) + 'の試合</h3>' +
       (gm ? '<div class="fs">' + esc(teamH(gm)) + ' ' + gm.hs + '-' + gm.as + ' ' + esc(teamA(gm)) + '</div>' : '') +
-      '<div class="cnt">ゴール ' + ng + ' ・ いいプレー ' + (all.length - ng - nf) + (nf ? ' ・ 試合全部あり' : '') + (ns ? ' ・ 保存済み ' + ns : '') + '</div></div>' +
-      '<div class="gacts"><button class="primary" data-a="hl" type="button">選んだ場面をつないで保存</button>' +
-      (ns ? '<button data-a="delSaved" type="button">保存済みを消す</button>' : '') + '<button data-a="delGame" type="button">この試合を全部消す</button></div>' +
-      (cs.length ? '' : '<p class="note">この絞り込みに合う場面はありません。</p>') +
-      cs.map(c => {
-        const mt = mtAt(gm, c.tap), isF = c.kind === 'full';
-        return '<div class="clip ' + c.kind + '" data-id="' + esc(c.id) + '">' +
-          '<button class="thumb" data-a="play" type="button" aria-label="再生">' + (c.thumb ? '<img alt="" src="' + esc(c.thumb) + '">' : '') + '<span class="pl">▶</span><span class="len">' + mmss((c.end - c.start) / 1000) + '</span></button>' +
-          '<div class="ci"><span class="tag">' + esc(kindName(c.kind)) + '</span>' + (c.score ? '<b>' + esc(c.score) + '</b>' : '') +
-          '<div class="cs">' + (mt ? esc(mt) + ' ・ ' : '') + hm(c.tap) + (c.saved ? '<span class="badge">保存済み</span>' : '') + '</div></div>' +
+      '<div class="cnt">ゴール ' + ng + ' ・ いいプレー ' + (sc.length - ng) + (nf ? ' ・ 録画 ' + nf + '本' : '') + (ns ? ' ・ 保存済み ' + ns : '') + '</div></div>' +
+      '<div class="gacts">' + (sc.length ? '<button class="primary" data-a="hl" type="button">選んだ場面をつないで保存</button>' : '') +
+      (ns ? '<button data-a="delSaved" type="button">保存済みの場面を消す</button>' : '') + '<button data-a="delGame" type="button">この試合を全部消す</button></div>' +
+      (cs.some(c => c.kind !== 'full') || !sc.length ? '' : '<p class="note">この絞り込みに合う場面はありません。</p>');
+    let lastP;
+    for (const c of cs) {
+      if (c.per != null && gm && c.per !== lastP) { lastP = c.per; html += '<h4 class="perh">' + esc(perName(gm, c.per)) + '</h4>'; }
+      const mt = mtAt(gm, c.tap);
+      if (c.kind === 'full') {
+        const n = sc.filter(x => x.ref === c.id).length;
+        html += '<div class="clip full" data-id="' + esc(c.id) + '">' +
+          '<button class="thumb" data-a="cut" type="button" aria-label="見て切り取る">' + (c.thumb ? '<img alt="" src="' + esc(c.thumb) + '">' : '') + '<span class="pl">▶</span><span class="len">' + mmss((c.end - c.start) / 1000) + '</span></button>' +
+          '<div class="ci"><span class="tag">' + esc(recName(gm, c)) + '</span>' +
+          '<div class="cs">' + hm(c.start) + '〜' + hm(c.end) + (n ? ' ・ 場面 ' + n : '') + (c.saved ? '<span class="badge">保存済み</span>' : '') + '</div></div>' +
           '<button class="fav" data-a="fav" type="button" aria-label="お気に入り">' + (c.fav ? '★' : '☆') + '</button>' +
-          (isF ? '' : '<label class="selw"><input type="checkbox" class="sel"' + (unsel.has(c.id) ? '' : ' checked') + '> つなぐ時に入れる</label>') +
-          '<input class="memo" placeholder="' + (isF ? 'メモ' : 'メモ（例: 2点目、ヘディング）') + '" value="' + esc(c.memo || '') + '">' +
-          (isF ? '<div class="acts"><button data-a="save" type="button">写真に保存・共有</button><button data-a="del" type="button">消す</button></div></div>'
-            : '<div class="acts"><button data-a="adj" type="button">長さ</button><button data-a="kind" type="button">種類</button><button data-a="save" type="button">保存・共有</button><button data-a="del" type="button">消す</button></div></div>');
-      }).join('') + '</div>';
+          '<input class="memo" placeholder="メモ" value="' + esc(c.memo || '') + '">' +
+          '<div class="acts"><button class="primary" data-a="cut" type="button">見て切り取る</button><button data-a="save" type="button">保存・共有</button><button data-a="del" type="button">消す</button></div></div>';
+        continue;
+      }
+      html += '<div class="clip ' + c.kind + '" data-id="' + esc(c.id) + '">' +
+        '<button class="thumb" data-a="play" type="button" aria-label="再生">' + (c.thumb ? '<img alt="" src="' + esc(c.thumb) + '">' : '') + '<span class="pl">▶</span><span class="len">' + mmss((c.end - c.start) / 1000) + '</span></button>' +
+        '<div class="ci"><span class="tag">' + esc(kindName(c.kind)) + '</span>' + (c.score ? '<b>' + esc(c.score) + '</b>' : '') +
+        '<div class="cs">' + (mt ? esc(mt) + ' ・ ' : '') + hm(c.tap) + (c.saved ? '<span class="badge">保存済み</span>' : '') + '</div></div>' +
+        '<button class="fav" data-a="fav" type="button" aria-label="お気に入り">' + (c.fav ? '★' : '☆') + '</button>' +
+        '<label class="selw"><input type="checkbox" class="sel"' + (unsel.has(c.id) ? '' : ' checked') + '> つなぐ時に入れる</label>' +
+        '<input class="memo" placeholder="メモ（例: 2点目、ヘディング）" value="' + esc(c.memo || '') + '">' +
+        '<div class="acts"><button data-a="adj" type="button">長さ</button><button data-a="kind" type="button">種類</button><button data-a="save" type="button">保存・共有</button><button data-a="del" type="button">消す</button></div></div>';
+    }
+    html += '</div>';
   }
   $('#games').innerHTML = html;
   fillThumbs();
@@ -931,19 +1024,26 @@ $('#games').addEventListener('click', async e => {
     return;
   }
   if (a === 'delSaved' || a === 'delGame') {
-    const k = gEl.dataset.g, tgt = clips.filter(c => (c.gid || c.game) === k && (a === 'delGame' || c.saved));
-    if (!confirm((a === 'delGame' ? 'この試合の場面' : '写真に保存済みの場面') + 'を' + tgt.length + '本消しますか？元に戻せません。')) return;
-    for (const c of tgt) await delClip(c).catch(() => {});
+    const k = gEl.dataset.g, tgt = clips.filter(c => (c.gid || c.game) === k && (a === 'delGame' || (c.saved && c.kind !== 'full')));
+    const nr = tgt.filter(c => c.kind === 'full').length;
+    if (!confirm((a === 'delGame' ? 'この試合の場面' + (tgt.length - nr) + '本' + (nr ? 'と録画' + nr + '本' : '') : '写真に保存済みの場面' + tgt.length + '本') + 'を消しますか？元に戻せません。' + (a === 'delSaved' ? '\n（場面の映像は録画の中にあるので、空き容量を増やすには録画を消してください）' : ''))) return;
+    for (const c of tgt) await (c.ref ? delScene(c) : delClip(c)).catch(() => {});
     renderList(); return;
   }
   const el = b.closest('.clip'); if (!el) return;
   const c = clips.find(x => x.id === el.dataset.id); if (!c) return;
   if (a === 'play') playClip(c);
+  if (a === 'cut') openCut(c);
   if (a === 'fav') { c.fav = !c.fav; await putClip(c); b.textContent = c.fav ? '★' : '☆'; if (filt === 'fav') renderList(); }
   if (a === 'kind' && c.kind !== 'full') { c.kind = c.kind === 'goal' ? 'play' : 'goal'; putClip(c).then(renderList); }
   if (a === 'adj') openAdjust(c);
-  if (a === 'save') { if (c.kind === 'full') quickSave(c); else openExport([c], false); }
-  if (a === 'del' && confirm(kindName(c.kind) + '（' + hm(c.tap) + '）を消しますか？元に戻せません。')) delClip(c).then(renderList);
+  if (a === 'save') { if (c.kind === 'full') openFullSave(c); else openExport([c], false); }
+  if (a === 'del') {
+    if (c.kind === 'full') {
+      const n = clips.filter(x => x.ref === c.id).length;
+      if (confirm(recName(games[c.gid], c) + 'の録画' + (n ? 'と、そこから作った場面' + n + '本' : '') + 'を消しますか？元に戻せません。')) delRecord(c).catch(() => {}).then(renderList);
+    } else if (confirm(kindName(c.kind) + '（' + hm(c.tap) + '）を消しますか？元に戻せません。')) (c.ref ? delScene(c) : delClip(c)).catch(() => {}).then(renderList);
+  }
 });
 $('#games').addEventListener('change', e => {
   if (e.target.classList.contains('sel')) { const id = e.target.closest('.clip').dataset.id; if (e.target.checked) unsel.delete(id); else unsel.add(id); return; }
@@ -1159,6 +1259,7 @@ function closeModal() {
   $('#modal').classList.remove('on'); $('#mbox').innerHTML = '';
   urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
   result = null;
+  if (listDirty) { listDirty = false; if ($('#list').classList.contains('on')) renderList(); }
 }
 const once = (el, ev) => new Promise((res, rej) => {
   let tm = 0;
@@ -1212,6 +1313,7 @@ async function safePlay(v, cancelled) {
     if (!e || e.name !== 'NotAllowedError') return;
     // iPhoneが自動再生を止めた時は、もう一度タップしてもらう
     await new Promise(res => {
+      document.querySelectorAll('.tapgo').forEach(x => x.remove());
       const w = document.createElement('button'); w.type = 'button'; w.className = 'primary tapgo';
       w.textContent = 'タップして続ける';
       const done = () => { clearInterval(iv); w.remove(); res(); };
@@ -1229,25 +1331,179 @@ function openAdjust(c) {
   const draw = () => {
     $('#aS').textContent = '押す' + Math.round((c.tap - st) / 1000) + '秒前から';
     $('#aE').textContent = '押した' + Math.round((en - c.tap) / 1000) + '秒後まで';
-    $('#aL').textContent = '長さ ' + mmss((en - st) / 1000);
+    $('#aL').textContent = '長さ ' + mmss((en - st) / 1000) + '（まだ前に' + Math.round((st - s0) / 1000) + '秒・後に' + Math.round((e0 - en) / 1000) + '秒のばせます）';
   };
+  const bt = (w, d) => '<button data-d="' + w + d + '" type="button" aria-label="' + (w === 's' ? '始まり' : '終わり') + 'を' + Math.abs(d) + '秒' + (d < 0 ? '早く' : '遅く') + '">' + (d < 0 ? '−' : '+') + Math.abs(d) + '</button>';
   modal('<h3>長さを調整</h3><video playsinline controls></video>' +
-    '<div class="adj"><button data-d="s+" type="button" aria-label="始まりを1秒早く">−1</button><b id="aS"></b><div><button data-d="s-" type="button" aria-label="始まりを1秒遅く">+1</button></div></div>' +
-    '<div class="adj"><button data-d="e-" type="button" aria-label="終わりを1秒早く">−1</button><b id="aE"></b><div><button data-d="e+" type="button" aria-label="終わりを1秒遅く">+1</button></div></div>' +
-    '<p class="note" id="aL"></p><p class="note">のばせるのは前後それぞれ最大5秒です（それより前後は残していません）。</p>' +
+    '<div class="adj"><div>' + bt('s', -5) + bt('s', -1) + '</div><b id="aS"></b><div>' + bt('s', 1) + bt('s', 5) + '</div></div>' +
+    '<div class="adj"><div>' + bt('e', -5) + bt('e', -1) + '</div><b id="aE"></b><div>' + bt('e', 1) + bt('e', 5) + '</div></div>' +
+    '<p class="note" id="aL"></p>' +
     '<div class="mrow"><button data-a2="pv" type="button">再生して確かめる</button><button class="primary" data-a2="ok" type="button">この長さにする</button><button data-m="close" type="button">やめる</button></div>');
   draw();
   const v = $('#mbox video');
   $('#mbox').querySelectorAll('[data-d]').forEach(b => b.onclick = () => {
-    const d = b.dataset.d;
-    if (d === 's+') st = Math.max(s0, st - 1000);
-    if (d === 's-') st = Math.min(en - 2000, st + 1000);
-    if (d === 'e-') en = Math.max(st + 2000, en - 1000);
-    if (d === 'e+') en = Math.min(e0, en + 1000);
+    const w = b.dataset.d[0], d = +b.dataset.d.slice(1) * 1000;
+    if (w === 's') st = Math.max(s0, Math.min(en - 2000, st + d));
+    else en = Math.min(e0, Math.max(st + 2000, en + d));
     draw();
   });
   $('#mbox [data-a2=pv]').onclick = () => { v.play().catch(() => {}); const t = ++playToken; playSpan(v, c, st, en, t); };
   $('#mbox [data-a2=ok]').onclick = async () => { c.start = st; c.end = en; await putClip(c); closeModal(); renderList(); };
+}
+
+/* ---------- 切り取り画面（録画を見ながら、ボタンで場面を作る） ---------- */
+const BLK = 180e3; // 3分ずつ読み込む
+let listDirty = false;
+function openCut(F) {
+  if (rendering || !F.fm) return;
+  const token = ++playToken, g = games[F.gid], cancelled = () => token !== playToken;
+  const T0 = F.start, T1 = F.end, total = Math.max(1, (T1 - T0) / 1000);
+  modal('<div id="cutw"><h3>' + esc(recName(g, F)) + 'を見て切り取る</h3><video playsinline controls></video>' +
+    '<input id="cR" type="range" min="0" max="' + Math.floor(total) + '" step="1" value="0" aria-label="録画の中の位置">' +
+    '<div class="cpos"><b id="cP">読み込み中…</b><span id="cM"></span></div>' +
+    '<div class="cnav"><button type="button" data-j="-10">−10秒</button><button type="button" data-j="-3">−3秒</button><button type="button" data-j="3">+3秒</button><button type="button" data-j="10">+10秒</button></div>' +
+    '<div class="cmk"><button class="primary" type="button" data-k="goal">⚽ ここをゴール</button><button class="primary cplay" type="button" data-k="play">ここをいいプレー</button></div>' +
+    '<div id="cN"><p class="note">見つけた瞬間に押すと、その前' + S.goal.b + '秒・後' + S.goal.a + '秒（いいプレーは前' + S.play.b + '秒・後' + S.play.a + '秒）が場面になります。ゴールはスコアにも1点足します。長さはあとで直せます。</p></div>' +
+    '<div id="cL"></div>' +
+    '<div class="mrow"><button data-m="close" type="button">閉じる</button></div></div>');
+  listDirty = true;
+  const v = $('#mbox video'), rg = $('#cR');
+  let cur = null, url = '', loading = false, dragging = false;
+  v.play().catch(() => {}); // タップの勢いで再生を許可してもらう
+  const now = () => cur ? cur.t0 + v.currentTime * 1000 : T0;
+  const upd = () => {
+    if (!cur || loading || cancelled()) return;
+    const t = now();
+    if (!dragging) rg.value = Math.round((t - T0) / 1000);
+    $('#cP').textContent = mmss((t - T0) / 1000) + ' / ' + mmss(total);
+    $('#cM').textContent = mtAt(g, t) || hm(t);
+  };
+  let want = null; // 読み込み中に押された行き先
+  async function load(t, play, next) {
+    t = Math.max(T0, Math.min(T1 - 500, t));
+    if (loading) { want = {t, play}; return; }
+    if (!next && cur && t >= cur.t0 && t < cur.t1 - 300) { v.currentTime = (t - cur.t0) / 1000; if (play) safePlay(v, cancelled); upd(); return; }
+    loading = true; $('#cP').textContent = '読み込み中…';
+    let ok = false;
+    try {
+      const a = T0 + Math.floor((t - T0) / BLK) * BLK;
+      const r = await buildBlob(F, a, Math.min(T1, a + BLK));
+      if (cancelled()) return;
+      if (!r) throw new Error('none');
+      const u = URL.createObjectURL(r.blob); urls.push(u);
+      v.src = u; await once(v, 'loadedmetadata');
+      if (cancelled()) return;
+      if (url) { URL.revokeObjectURL(url); urls = urls.filter(x => x !== url); }
+      url = u; cur = {t0: r.t0, t1: r.t1, a}; // 読み込めてから切り替える
+      const sec = Math.max(0, (t - r.t0) / 1000);
+      if (sec > 0.05) { v.currentTime = sec; await once(v, 'seeked').catch(() => {}); }
+      ok = true;
+    } catch (e) {
+      if (cancelled()) return;
+      toast('この部分を読み込めませんでした。もう一度押してください');
+      if (cur && url) { v.src = url; once(v, 'loadedmetadata').then(() => { if (!cancelled()) { v.currentTime = Math.max(0, v.duration - 1); upd(); } }).catch(() => {}); }
+    } finally { loading = false; }
+    if (cancelled()) return;
+    if (want) { const w = want; want = null; load(w.t, w.play); return; }
+    upd();
+    if (ok && play) safePlay(v, cancelled);
+  }
+  v.addEventListener('timeupdate', upd);
+  v.addEventListener('seeked', upd);
+  v.addEventListener('ended', () => { // 3分の区切りに来たら、続きを読み込む
+    if (!cur || cancelled() || cur.a + BLK >= T1 - 1000) return;
+    load(cur.a + BLK, true, true);
+  });
+  rg.addEventListener('input', () => { dragging = true; $('#cP').textContent = mmss(+rg.value) + ' / ' + mmss(total); $('#cM').textContent = mtAt(g, T0 + rg.value * 1000) || ''; });
+  rg.addEventListener('change', () => { dragging = false; load(T0 + rg.value * 1000, !v.paused); });
+  const frame = () => {
+    try {
+      if (!v.videoWidth) return '';
+      const w = 320, h = Math.round(w * v.videoHeight / v.videoWidth), cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(v, 0, 0, w, h);
+      return cv.toDataURL('image/jpeg', 0.7);
+    } catch (e) { return ''; }
+  };
+  async function marks() {
+    const all = await allClips().catch(() => []);
+    if (cancelled()) return;
+    const ms = all.filter(x => x.kind !== 'full' && (x.ref === F.id || (!x.ref && x.gid === F.gid && x.tap >= T0 && x.tap <= T1))).sort((a, b) => a.tap - b.tap);
+    $('#cL').innerHTML = '<h4 class="perh">この録画の場面（押すとそこから再生）</h4>' + (ms.length ? ms.map(x =>
+      '<button type="button" class="cmark ' + x.kind + '" data-t="' + x.start + '"><span class="tag">' + esc(kindName(x.kind)) + (x.kind === 'goal' && x.score ? ' ' + esc(x.score) : '') + '</span><span>' + mmss((x.tap - T0) / 1000) + (mtAt(g, x.tap) ? ' ・ ' + esc(mtAt(g, x.tap)) : '') + '</span></button>').join('')
+      : '<p class="note">まだありません。撮影中に押した目印もここに出ます。</p>');
+    return all;
+  }
+  let busy = false;
+  async function markAt(kind) {
+    if (!cur || loading) { toast('映像が出てから押してください'); return; }
+    if (busy) return;
+    busy = true;
+    try { await markIn(kind); } finally { busy = false; }
+  }
+  async function markIn(kind) {
+    const t = now(), c = S[kind];
+    const all = await allClips().catch(() => []);
+    const near = all.find(x => x.kind === kind && (x.ref === F.id || x.gid === F.gid) && Math.abs(x.tap - t) < (kind === 'goal' ? 60000 : 15000));
+    if (near && !confirm('近くにもう' + kindName(kind) + 'の場面があります（' + mmss((near.tap - T0) / 1000) + '）。もう1つ作りますか？' + (kind === 'goal' ? '\n作るとスコアにも1点足されます。' : ''))) return;
+    const before = g ? scoreStr(g, t) : '';
+    const undoG = kind === 'goal' ? insertGoal(g, t) : null;
+    const p = newScene(F, kind, t, c.b, c.a, g ? scoreStr(g, t) : '', frame());
+    try { await putClip(p); if (undoG) await rescore(g); }
+    catch (e) { if (undoG) undoG(); toast('保存できませんでした。iPhoneの空き容量を確認してください'); return; }
+    if (cancelled()) return;
+    $('#cN').innerHTML = '<div class="cundo"><span>' + esc(kindName(kind)) + 'の場面を作りました（' + mmss((t - T0) / 1000) + '）' + (undoG ? '。スコア ' + esc(before) + ' → ' + esc(p.score) : '') + '</span><button type="button" data-u="1">取り消す</button></div>';
+    $('#cN [data-u]').onclick = async () => {
+      await delScene(p).catch(() => {});
+      if (undoG) { undoG(); await rescore(g).catch(() => {}); }
+      if (cancelled()) return;
+      $('#cN').innerHTML = '<p class="note">取り消しました。</p>';
+      marks();
+    };
+    marks();
+  }
+  $('#cutw').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || cancelled()) return;
+    if (b.dataset.j) load(now() + +b.dataset.j * 1000, !v.paused);
+    if (b.dataset.k) markAt(b.dataset.k);
+    if (b.dataset.t) load(+b.dataset.t, true);
+  });
+  marks();
+  load(T0, false);
+}
+
+/* ---------- 録画を保存（そのまま1本 / LINE用に分ける） ---------- */
+function fullBase(c) {
+  const gm = games[c.gid];
+  return clean(c.game + ' ' + (gm ? teamH(gm) + ' ' + gm.hs + '-' + gm.as + ' ' + teamA(gm) + ' ' : '') + (gm && c.per != null ? perName(gm, c.per) : '試合全部'));
+}
+function openFullSave(c) {
+  if (rendering) return;
+  const len = (c.end - c.start) / 1000, n = Math.max(1, Math.ceil(len / 290));
+  modal('<h3>' + esc(recName(games[c.gid], c)) + 'を保存</h3><p class="note">長さ ' + mmss(len) + '。作り直さないので、画質はそのままです。</p>' +
+    '<div class="mrow"><button class="primary" data-fs="one" type="button">そのまま1本で保存</button></div>' +
+    '<p class="note">分けずに1本の動画にします。写真アプリに残す用です（LINEは5分までなので、長いと途中で切れます）。大きいファイル（標準画質で10分 約600MB）になるので、うまく保存できない時は下のLINE用で分けてください。</p>' +
+    '<div class="mrow"><button data-fs="line" type="button">LINE用に約4分50秒ずつ分ける（' + n + '本）</button></div>' +
+    '<p class="note">LINEで送れる長さに分けて、1本ずつ保存・共有します。</p>' +
+    '<div class="mrow"><button data-m="close" type="button">閉じる</button></div>');
+  $('#mbox [data-fs=one]').onclick = () => saveWhole(c);
+  $('#mbox [data-fs=line]').onclick = () => quickSave(c);
+}
+async function saveWhole(c) {
+  if (rendering) return;
+  const token = ++playToken;
+  modal('<h3>用意しています…</h3><p class="note">長い録画は少しかかります。</p><div class="mrow"><button data-m="close" type="button">やめる</button></div>');
+  try {
+    const r = await buildBlob(c);
+    if (token !== playToken) return;
+    if (!r) throw new Error('映像が見つかりませんでした');
+    const pb = await toPlain(r.blob);
+    if (token !== playToken) return;
+    showDone([new File([pb], fullBase(c) + '.mp4', {type: 'video/mp4'})], [c], '');
+  } catch (e) {
+    if (token !== playToken) return;
+    modal('<h3>用意できませんでした</h3><p class="note">' + esc(e.message || '') + '</p><p class="note">分けて保存すると、うまくいくことがあります。</p><div class="mrow"><button class="primary" data-fs="line" type="button">LINE用に分けて保存</button><button data-m="close" type="button">閉じる</button></div>');
+    $('#mbox [data-fs=line]').onclick = () => quickSave(c);
+  }
 }
 
 /* ---------- 保存・共有（つないで1本の動画に） ---------- */
@@ -1304,9 +1560,9 @@ function openExport(list, isHl) {
     tog('oScore', '左上にスコア', S.ov.score) + tog('oTime', '試合時間（前半 8分など）', S.ov.time) +
     (isHl ? tog('oTitle', '場面の前に「ゴール」などの文字', S.ov.title) + tog('oSum', '最後に試合結果の1枚', S.ov.sum) + tog('oSep', 'つながずに場面ごとに別々にする', false) : '') +
     '<p class="note" id="est"></p>' +
-    '<div class="mrow"><button class="primary" data-m="go" type="button">作り始める</button>' + (!isHl && list[0].fm ? '<button data-m="quick" type="button">文字なしですぐ保存</button>' : '') + '<button data-m="close" type="button">やめる</button></div>' +
-    (!isHl && list[0].fm ? '<p class="note">「文字なしですぐ保存」は作り直さないので待ち時間がほぼありません（前後が1秒ほど長くなることがあります）。</p>' : ''));
-  if (!isHl && list[0].fm) $('#mbox [data-m=quick]').onclick = () => quickSave(list[0]);
+    '<div class="mrow"><button class="primary" data-m="go" type="button">作り始める</button>' + (!isHl && (list[0].fm || list[0].ref) ? '<button data-m="quick" type="button">文字なしですぐ保存</button>' : '') + '<button data-m="close" type="button">やめる</button></div>' +
+    (!isHl && (list[0].fm || list[0].ref) ? '<p class="note">「文字なしですぐ保存」は作り直さないので待ち時間がほぼありません（前後が1秒ほど長くなることがあります）。</p>' : ''));
+  if (!isHl && (list[0].fm || list[0].ref)) $('#mbox [data-m=quick]').onclick = () => quickSave(list[0]);
   const opts = () => ({score: $('#oScore').checked, time: $('#oTime').checked, title: isHl && $('#oTitle').checked, sum: isHl && $('#oSum').checked && !$('#oSep').checked, sep: isHl && $('#oSep').checked});
   const img = new Image();
   const pv = () => {
@@ -1388,10 +1644,10 @@ const clean = t => t.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
 async function quickSave(c) { // 作り直さずに、残した映像をそのまま1本にする
   if (rendering) return;
   const token = ++playToken;
-  modal('<h3>用意しています…</h3><p class="note">' + (c.kind === 'full' ? '試合全部は大きいので少しかかります。' : '') + '</p><div class="mrow"><button data-m="close" type="button">やめる</button></div>');
+  modal('<h3>用意しています…</h3><p class="note">' + (c.kind === 'full' ? 'LINE用に分けています。少しかかります。' : '') + '</p><div class="mrow"><button data-m="close" type="button">やめる</button></div>');
   try {
     const gm = games[c.gid];
-    const base = clean(c.game + ' ' + (c.kind === 'full' ? (gm ? teamH(gm) + ' ' + gm.hs + '-' + gm.as + ' ' + teamA(gm) + ' ' : '') + '試合全部' : (c.score ? c.score + ' ' : '') + kindName(c.kind)));
+    const base = c.kind === 'full' ? fullBase(c) : clean(c.game + ' ' + (c.score ? c.score + ' ' : '') + kindName(c.kind));
     if (c.kind === 'full') { await fullPieces(c, base, token); return; }
     const r = await buildBlob(c, c.start, c.end);
     if (token !== playToken) return;
@@ -1404,10 +1660,10 @@ async function quickSave(c) { // 作り直さずに、残した映像をその�
     modal('<h3>用意できませんでした</h3><p class="note">' + esc(e.message || '') + '</p><div class="mrow"><button data-m="close" type="button">閉じる</button></div>');
   }
 }
-async function fullPieces(c, base, token) { // 試合全部は大きいので10分ずつに分けて1本ずつ保存する
+async function fullPieces(c, base, token) { // LINEで送れるように約4分50秒ずつ分けて1本ずつ保存する
   const ts = c.fm.ts, end = c.fm.tEnd, files = [];
   for (let a = ts[0], n = 1; a < end - 1000; n++) {
-    let step = 600e3, r = null;
+    let step = 290e3, r = null;
     for (;;) { // 1本が大きすぎる（高画質など）ときは短く分け直す
       r = await buildBlob(c, a, Math.min(end, a + step));
       if (token !== playToken) return;
@@ -1415,14 +1671,15 @@ async function fullPieces(c, base, token) { // 試合全部は大きいので10�
       step /= 2;
     }
     if (r) files.push(new File([await toPlain(r.blob)], base + ' ' + n + '.mp4', {type: 'video/mp4'}));
+    { const pn = $('#mbox .note'); if (pn && token === playToken) pn.textContent = 'LINE用に分けています（' + n + '本目まで用意しました）'; }
     if (token !== playToken) return;
     a += step;
   }
   if (!files.length) throw new Error('映像が見つかりませんでした');
   const done = new Set();
   const draw = () => {
-    modal('<h3>試合全部を保存（' + files.length + '本に分けています）</h3>' +
-      '<p class="note">大きい動画は一度に送れないので、10分ほどずつに分けました。1本ずつ押して「ビデオを保存」してください。作り直さないので待ち時間はほぼありません。</p>' +
+    modal('<h3>LINE用に' + files.length + '本に分けました</h3>' +
+      '<p class="note">1本ずつ押して、「ビデオを保存」かLINEを選んでください。どれも5分より短いので、LINEで送れます。</p>' +
       files.map((f, i) => '<div class="mrow"><button ' + (done.has(i) ? '' : 'class="primary" ') + 'data-p="' + i + '" type="button">' + (i + 1) + '本目（' + Math.round(f.size / 1e6) + 'MB）' + (done.has(i) ? ' 済み' : 'を保存') + '</button></div>').join('') +
       '<div class="mrow"><button data-m="close" type="button">閉じる</button></div>');
     $('#mbox').querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
@@ -1541,7 +1798,7 @@ function renderSet() {
     el.querySelectorAll('button').forEach(b => b.onclick = () => setv(+inp.value + +b.dataset.d));
     inp.onchange = () => setv(inp.value);
   });
-  $('#nameIn').value = S.name; $('#qIn').value = S.q; $('#keepIn').checked = S.keepAll;
+  $('#nameIn').value = S.name; $('#qIn').value = S.q;
   (async () => {
     try {
       const e = await navigator.storage.estimate();
@@ -1551,7 +1808,6 @@ function renderSet() {
 }
 $('#nameIn').addEventListener('change', e => { S.name = e.target.value.trim().slice(0, 12); saveS(); refreshLabels(); });
 $('#qIn').addEventListener('change', e => { S.q = e.target.value; saveS(); });
-$('#keepIn').addEventListener('change', e => { S.keepAll = e.target.checked; saveS(); });
 
 /* ---------- 小物 ---------- */
 let toastT = 0;
@@ -1562,8 +1818,21 @@ function toast(m) {
 }
 const teamIn = () => { const g = curGame(); g.home = $('#homeIn').value.trim(); g.away = $('#awayIn').value.trim(); saveGames(); renderScore(); };
 
-$('#startBtn').addEventListener('click', start);
-$('#stopBtn').addEventListener('click', () => { if (confirm('撮影を止めますか？押した場面は残ります。')) { prepNote(''); stopRec(); } });
+$('#startBtn').addEventListener('click', () => {
+  const g = curGame();
+  if (!g.done) { start(); return; }
+  newGame(); prepNote(''); renderPrep(); $('#awayIn').focus();
+  toast('新しい試合にしました。相手チームを入れてから撮ってください');
+});
+$('#stopBtn').addEventListener('click', () => { const g = curGame(); if (confirm(perName(g, g.per) + 'の撮影を止めますか？撮ったものと目印は残ります。')) { prepNote(''); cutNext = true; stopRec(); } });
+$('#fmtSeg').addEventListener('click', e => {
+  const b = e.target.closest('[data-fmt]'); if (!b || recording) return;
+  const g = curGame(); g.fmt = b.dataset.fmt; fixGame(g); saveGames(); renderPer();
+});
+$('#perSeg').addEventListener('click', e => {
+  const b = e.target.closest('[data-per]'); if (!b || recording) return;
+  const g = curGame(); g.per = +b.dataset.per; if (g.done) { g.done = false; prepNote(''); } saveGames(); renderPer();
+});
 $('#mGoal').addEventListener('click', () => mark('goal'));
 $('#mPlay').addEventListener('click', () => mark('play'));
 $('#mOpp').addEventListener('click', oppScore);
@@ -1584,7 +1853,7 @@ $('#zoomBox').addEventListener('click', e => { const b = e.target.closest('[data
 $('#halfPill').addEventListener('click', halfPanel);
 $('#prepSc').addEventListener('click', scorePanel);
 $('#newGame').addEventListener('click', () => {
-  if (confirm('新しい試合にしますか？スコアが0-0に戻ります（残した場面は消えません）。')) { newGame(); renderPrep(); $('#awayIn').focus(); }
+  if (confirm('新しい試合にしますか？スコアが0-0に戻り、' + perName(curGame(), 0) + 'から撮ります（残した場面は消えません）。')) { newGame(); renderPrep(); $('#awayIn').focus(); }
 });
 $('#homeIn').addEventListener('change', teamIn);
 $('#awayIn').addEventListener('change', teamIn);
