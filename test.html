@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ハイライト 確認テスト</title>
+<style>
+:root{--bg:#0f3d27;--panel:#14492f;--sub:#bcd6c6;--ok:#8fe3a8;--ng:#ff9a9a;--acc:#ff7a1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#fff;font:16px/1.55 -apple-system,"Hiragino Sans",sans-serif;padding:calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 40px)}
+h1{font-size:24px;margin:0 0 6px}
+p{margin:6px 0}
+.sub{color:var(--sub);font-size:14px}
+button{font:inherit;color:#fff;border:0;border-radius:14px;min-height:48px;padding:0 16px;background:rgba(255,255,255,.14);font-weight:700;width:100%;margin:6px 0}
+button.main{background:var(--acc);font-size:19px;min-height:60px}
+button:disabled{opacity:.4}
+.card{background:var(--panel);border-radius:16px;padding:14px;margin:12px 0}
+.card h2{font-size:18px;margin:0 0 6px;display:flex;justify-content:space-between;gap:8px}
+.st{font-weight:800}
+.ok{color:var(--ok)}.ng{color:var(--ng)}.wait{color:var(--sub)}
+video{width:100%;background:#000;border-radius:12px;display:block;margin:8px 0;max-height:40vh}
+input[type=range]{width:100%;height:44px}
+pre{white-space:pre-wrap;font-size:12px;background:rgba(0,0,0,.25);border-radius:10px;padding:10px;max-height:240px;overflow:auto}
+</style>
+</head>
+<body>
+<h1>確認テスト</h1>
+<p class="sub">「テストを始める」を押してカメラとマイクを許可すると、約30秒で3つの確認が終わります。終わったら、下の「結果をコピー」を押してClaudeに貼りつけてください。</p>
+<button id="go" class="main" type="button">テストを始める</button>
+<video id="cam" playsinline muted autoplay></video>
+
+<div class="card"><h2>1. ズーム <span id="s1" class="st wait">まだ</span></h2>
+  <p id="t1" class="sub"></p>
+  <input id="zoom" type="range" min="1" max="1" step="0.1" value="1" disabled aria-label="ズーム">
+  <p class="sub">スライダーを動かして、上の映像が寄るか見てください。</p>
+</div>
+
+<div class="card"><h2>2. 2本同時に録る <span id="s2" class="st wait">まだ</span></h2>
+  <p id="t2" class="sub"></p>
+</div>
+
+<div class="card"><h2>3. 1本録りから切り出す <span id="s3" class="st wait">まだ</span></h2>
+  <p id="t3" class="sub"></p>
+  <p class="sub">切り出した5秒（再生して、最初から映像が出るか見てください）</p>
+  <video id="clipV" playsinline controls></video>
+  <button id="saveClip" type="button" disabled>この5秒を写真に保存してみる</button>
+  <button id="saveAll" type="button" disabled>録った全体（約14秒）を写真に保存してみる</button>
+  <p class="sub">保存したら写真アプリで、再生できるか・長さが表示されるか・早送りできるかを見てください。</p>
+</div>
+
+<div class="card"><h2>結果</h2>
+  <pre id="log"></pre>
+  <button id="copy" type="button">結果をコピー</button>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const lines = [];
+const log = m => { lines.push(m); $('#log').textContent = lines.join('\n'); };
+const set = (n, ok, text) => { const s = $('#s' + n); s.textContent = ok === null ? '確認中…' : ok ? 'OK' : 'NG'; s.className = 'st ' + (ok === null ? 'wait' : ok ? 'ok' : 'ng'); if (text) $('#t' + n).textContent = text; };
+let stream = null, track = null, clipFile = null, allFile = null;
+
+function pickMime() {
+  for (const m of ['video/mp4', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/webm'])
+    if (window.MediaRecorder && MediaRecorder.isTypeSupported(m)) return m;
+  return '';
+}
+const canLoad = blob => new Promise(res => {
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto';
+  const u = URL.createObjectURL(blob);
+  const done = r => { clearTimeout(t); v.removeAttribute('src'); v.load(); URL.revokeObjectURL(u); res(r); };
+  const t = setTimeout(() => done({ok: false, why: 'timeout'}), 8000);
+  v.onloadedmetadata = () => done({ok: true, dur: v.duration, w: v.videoWidth, h: v.videoHeight});
+  v.onerror = () => done({ok: false, why: 'error'});
+  v.src = u;
+});
+
+async function testZoom() {
+  set(1, null);
+  try {
+    const caps = track.getCapabilities ? track.getCapabilities() : {};
+    log('ズーム機能: ' + (caps.zoom ? JSON.stringify(caps.zoom) : 'なし'));
+    if (!caps.zoom) { set(1, false, 'このSafariではアプリからズームできません。'); return; }
+    await track.applyConstraints({advanced: [{zoom: Math.min(2, caps.zoom.max)}]});
+    await sleep(500);
+    const z = track.getSettings().zoom;
+    log('2倍にした後の値: ' + z);
+    const ok = Math.abs(z - Math.min(2, caps.zoom.max)) < 0.05;
+    set(1, ok, (ok ? 'ズームできます。' : 'ズームの指示が効きませんでした。') + ' 範囲 ' + caps.zoom.min + '〜' + caps.zoom.max + '倍');
+    const r = $('#zoom'); r.min = caps.zoom.min; r.max = caps.zoom.max; r.step = caps.zoom.step || 0.1; r.value = z || 1; r.disabled = false;
+    r.oninput = () => track.applyConstraints({advanced: [{zoom: +r.value}]}).catch(() => {});
+  } catch (e) { log('ズームのエラー: ' + e.name + ' ' + e.message); set(1, false, 'ズームでエラーが出ました。'); }
+}
+
+async function testTwo(mime) {
+  set(2, null);
+  try {
+    const mk = () => {
+      const r = new MediaRecorder(stream, mime ? {mimeType: mime} : {}); const parts = [];
+      r.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
+      const done = new Promise(res => { r.onstop = () => res(new Blob(parts, {type: (r.mimeType || mime).split(';')[0]})); });
+      return {r, done};
+    };
+    const a = mk(), b = mk();
+    a.r.start(); b.r.start();
+    await sleep(4000);
+    a.r.stop(); b.r.stop();
+    const [ba, bb] = await Promise.all([a.done, b.done]);
+    const [la, lb] = await Promise.all([canLoad(ba), canLoad(bb)]);
+    log('2本同時: 1本目 ' + ba.size + 'B ' + JSON.stringify(la) + ' / 2本目 ' + bb.size + 'B ' + JSON.stringify(lb));
+    const ok = la.ok && lb.ok && ba.size > 1000 && bb.size > 1000;
+    set(2, ok, ok ? '2本同時に録れました。' : '2本同時には録れませんでした。');
+  } catch (e) { log('2本同時のエラー: ' + e.name + ' ' + e.message); set(2, false, '2本同時に録るとエラーになりました。'); }
+}
+
+// MP4の箱（ボックス）を読んで、頭の部分と1〜2秒ごとのまとまりに分ける
+function boxes(buf, from) {
+  const dv = new DataView(buf.buffer, buf.byteOffset, buf.byteLength), out = [];
+  let p = from;
+  while (p + 8 <= buf.length) {
+    let size = dv.getUint32(p);
+    const type = String.fromCharCode(buf[p + 4], buf[p + 5], buf[p + 6], buf[p + 7]);
+    let hdr = 8;
+    if (size === 1) { if (p + 16 > buf.length) break; size = Number(dv.getBigUint64(p + 8)); hdr = 16; }
+    if (size < hdr || p + size > buf.length) break;
+    out.push({type, start: p, end: p + size});
+    p += size;
+  }
+  return {list: out, next: p};
+}
+
+async function testOne(mime) {
+  set(3, null);
+  try {
+    const r = new MediaRecorder(stream, mime ? {mimeType: mime} : {});
+    const raw = []; let total = new Uint8Array(0), parsed = 0, init = null;
+    const frags = []; let curMoof = null;
+    const t0 = Date.now();
+    r.ondataavailable = async e => {
+      if (!e.data || !e.data.size) return;
+      const at = Date.now() - t0;
+      raw.push(e.data);
+      const add = new Uint8Array(await e.data.arrayBuffer());
+      const n = new Uint8Array(total.length + add.length); n.set(total); n.set(add, total.length); total = n;
+      const {list, next} = boxes(total, parsed); parsed = next;
+      for (const b of list) {
+        if (b.type === 'moov' && !init) init = total.slice(0, b.end);
+        else if (b.type === 'moof') curMoof = b;
+        else if (b.type === 'mdat' && curMoof) { frags.push({s: curMoof.start, e: b.end, at}); curMoof = null; }
+      }
+    };
+    const stopped = new Promise(res => { r.onstop = res; });
+    r.start(1000);
+    await sleep(14000);
+    r.stop(); await stopped; await sleep(300);
+    const type = (r.mimeType || mime || 'video/mp4').split(';')[0];
+    log('1本録り: 形式 ' + (r.mimeType || mime) + ' / 頭の部分 ' + (init ? init.length + 'B' : 'なし') + ' / まとまり ' + frags.length + '個 / 届いた時刻(ms) ' + frags.map(f => f.at).join(','));
+    allFile = new File([new Blob(raw, {type})], 'test-all.mp4', {type});
+    const la = await canLoad(allFile);
+    log('全体: ' + allFile.size + 'B ' + JSON.stringify(la));
+    $('#saveAll').disabled = false;
+    if (!init || frags.length < 4) { set(3, false, '1本録りを小さなまとまりに分けられませんでした（まとまり ' + frags.length + '個）。'); return; }
+    // 4〜9秒あたりのまとまりを取り出す
+    const pick = frags.filter(f => f.at >= 4000 && f.at <= 10000);
+    const use = pick.length ? pick : frags.slice(2, 6);
+    const clip = new Blob([init, ...use.map(f => total.slice(f.s, f.e))], {type});
+    clipFile = new File([clip], 'test-clip.mp4', {type});
+    const lc = await canLoad(clipFile);
+    log('切り出し: まとまり ' + use.length + '個 ' + clip.size + 'B ' + JSON.stringify(lc));
+    const v = $('#clipV'); v.src = URL.createObjectURL(clipFile);
+    v.onloadeddata = () => { try { log('切り出しの再生範囲: ' + (v.seekable.length ? v.seekable.start(0).toFixed(2) + '〜' + v.seekable.end(0).toFixed(2) : 'なし') + ' 最初の位置 ' + v.currentTime.toFixed(2)); } catch (e) {} };
+    $('#saveClip').disabled = false;
+    set(3, lc.ok, lc.ok ? '切り出せました。下で再生して、最初から映像が出るか見てください。' : '切り出した映像を読み込めませんでした。');
+  } catch (e) { log('1本録りのエラー: ' + e.name + ' ' + e.message); set(3, false, '1本録りでエラーになりました。'); }
+}
+
+async function share(f, name) {
+  if (!f) return;
+  try {
+    if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f]}); log(name + 'の共有画面: 閉じました（保存できたかは写真アプリで確認）'); }
+    else log(name + ': このiPhoneでは共有できませんでした');
+  } catch (e) { log(name + 'の共有: ' + e.name); }
+}
+
+$('#go').onclick = async () => {
+  $('#go').disabled = true;
+  lines.length = 0;
+  log('端末: ' + navigator.userAgent);
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({video: {facingMode: {ideal: 'environment'}, width: {ideal: 1280}, height: {ideal: 720}}, audio: true});
+  } catch (e) { log('カメラ: ' + e.name); alert('カメラとマイクを許可してから、もう一度押してください。'); $('#go').disabled = false; return; }
+  track = stream.getVideoTracks()[0];
+  $('#cam').srcObject = stream;
+  const s = track.getSettings(); log('カメラ: ' + s.width + 'x' + s.height + ' ' + (track.label || ''));
+  const mime = pickMime(); log('録画形式: ' + (mime || '既定'));
+  await testZoom();
+  await testTwo(mime);
+  await testOne(mime);
+  $('#go').disabled = false; $('#go').textContent = 'もう一度テストする';
+  log('おわり');
+};
+$('#saveClip').onclick = () => share(clipFile, '5秒の切り出し');
+$('#saveAll').onclick = () => share(allFile, '全体');
+$('#copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(lines.join('\n')); $('#copy').textContent = 'コピーしました'; }
+  catch (e) { $('#copy').textContent = 'コピーできませんでした。結果を長押しで選んでコピーしてください'; }
+};
+}
+</script>
+</body>
+</html>
