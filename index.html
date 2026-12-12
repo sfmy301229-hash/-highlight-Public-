@@ -923,7 +923,7 @@ function show(id, force) {
 
 /* ---------- 場面の一覧 ---------- */
 let clips = [], filt = 'all';
-const unsel = new Set(); // 「つなぐ時に入れる」を外した場面
+const unsel = new Set(); // 「まとめて保存に入れる」を外した場面
 const vis = c => filt === 'all' || (filt === 'fav' ? c.fav : c.kind === filt);
 const recName = (gm, c) => gm && c.per != null ? perName(gm, c.per) + ' 全部' : '試合全部';
 async function renderList() {
@@ -946,7 +946,7 @@ async function renderList() {
     html += '<div class="game" data-g="' + esc(k) + '"><div class="ghead"><h3>' + dlabel(all[0].game) + 'の試合</h3>' +
       (gm ? '<div class="fs">' + esc(teamH(gm)) + ' ' + gm.hs + '-' + gm.as + ' ' + esc(teamA(gm)) + '</div>' : '') +
       '<div class="cnt">ゴール ' + ng + ' ・ いいプレー ' + (sc.length - ng) + (nf ? ' ・ 録画 ' + nf + '本' : '') + (ns ? ' ・ 保存済み ' + ns : '') + '</div></div>' +
-      '<div class="gacts">' + (sc.length ? '<button class="primary" data-a="hl" type="button">選んだ場面をつないで保存</button>' : '') +
+      '<div class="gacts">' + (sc.length ? '<button class="primary" data-a="hl" type="button">選んだ場面をまとめて保存</button>' : '') +
       (ns ? '<button data-a="delSaved" type="button">保存済みの場面を消す</button>' : '') + '<button data-a="delGame" type="button">この試合を全部消す</button></div>' +
       (cs.some(c => c.kind !== 'full') || !sc.length ? '' : '<p class="note">この絞り込みに合う場面はありません。</p>');
     let lastP;
@@ -969,7 +969,7 @@ async function renderList() {
         '<div class="ci"><span class="tag">' + esc(kindName(c.kind)) + '</span>' + (c.score ? '<b>' + esc(c.score) + '</b>' : '') +
         '<div class="cs">' + (mt ? esc(mt) + ' ・ ' : '') + hm(c.tap) + (c.saved ? '<span class="badge">保存済み</span>' : '') + '</div></div>' +
         '<button class="fav" data-a="fav" type="button" aria-label="お気に入り">' + (c.fav ? '★' : '☆') + '</button>' +
-        '<label class="selw"><input type="checkbox" class="sel"' + (unsel.has(c.id) ? '' : ' checked') + '> つなぐ時に入れる</label>' +
+        '<label class="selw"><input type="checkbox" class="sel"' + (unsel.has(c.id) ? '' : ' checked') + '> まとめて保存に入れる</label>' +
         '<input class="memo" placeholder="メモ（例: 2点目、ヘディング）" value="' + esc(c.memo || '') + '">' +
         '<div class="acts"><button data-a="adj" type="button">長さ</button><button data-a="kind" type="button">種類</button><button data-a="save" type="button">保存・共有</button><button data-a="del" type="button">消す</button></div></div>';
     }
@@ -1553,49 +1553,53 @@ function drawSummary(ctx, W, H, list) {
   const ng = list.filter(x => x.kind === 'goal').length;
   ctx.font = '600 ' + Math.round(H * 0.055) + 'px ' + FONT; ctx.fillText('ゴール ' + ng + ' ・ いいプレー ' + (list.length - ng), W / 2, H * 0.66, W * 0.9);
 }
-function openExport(list, isHl) {
+async function openExport(list, isHl, num0 = 0) { // 文字は入れず、作り直さずにそのまま保存する（文字入りはiPhoneで途中で止まるためやめた）
+  if (rendering) return;
   list = [...list].sort((a, b) => a.tap - b.tap);
-  const tog = (id, lab, on) => '<label class="tog"><span>' + lab + '</span><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + '></label>';
-  const head = isHl ? '選んだ' + list.length + '場面をつなぐ' : kindName(list[0].kind) + ' ' + hm(list[0].tap);
-  modal('<h3>' + esc(head) + '</h3><canvas id="pv" width="640" height="360"></canvas>' +
-    tog('oScore', '左上にスコア', S.ov.score) + tog('oTime', '試合時間（前半 8分など）', S.ov.time) +
-    (isHl ? tog('oTitle', '場面の前に「ゴール」などの文字', S.ov.title) + tog('oSum', '最後に試合結果の1枚', S.ov.sum) + tog('oSep', 'つながずに場面ごとに別々にする', false) : '') +
-    '<p class="note" id="est"></p>' +
-    '<div class="mrow"><button class="primary" data-m="go" type="button">作り始める</button>' + (!isHl && (list[0].fm || list[0].ref) ? '<button data-m="quick" type="button">文字なしですぐ保存</button>' : '') + '<button data-m="close" type="button">やめる</button></div>' +
-    (!isHl && (list[0].fm || list[0].ref) ? '<p class="note">「文字なしですぐ保存」は作り直さないので待ち時間がほぼありません（前後が1秒ほど長くなることがあります）。</p>' : ''));
-  if (!isHl && (list[0].fm || list[0].ref)) $('#mbox [data-m=quick]').onclick = () => quickSave(list[0]);
-  const opts = () => ({score: $('#oScore').checked, time: $('#oTime').checked, title: isHl && $('#oTitle').checked, sum: isHl && $('#oSum').checked && !$('#oSep').checked, sep: isHl && $('#oSep').checked});
-  const img = new Image();
-  const pv = () => {
-    const o = opts(), cv = $('#pv'); if (!cv) return;
-    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, c = list[0];
-    ctx.fillStyle = '#4a2c50'; ctx.fillRect(0, 0, W, H);
-    if (img.complete && img.naturalWidth) { const s = Math.max(W / img.naturalWidth, H / img.naturalHeight); ctx.drawImage(img, (W - img.naturalWidth * s) / 2, (H - img.naturalHeight * s) / 2, img.naturalWidth * s, img.naturalHeight * s); }
-    drawOverlay(ctx, W, H, games[c.gid], c.tap, o);
-    if (o.title) { ctx.save(); ctx.translate(W * 0.62, H * 0.6); ctx.scale(0.35, 0.35); drawTitle(ctx, W, H, titleOf(c)); ctx.restore(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(W * 0.62, H * 0.6, W * 0.35, H * 0.35); }
-    const sec = list.reduce((n, x) => n + (x.end - x.start) / 1000 + (o.title ? 1.5 : 0), 0) + (o.sum ? 2.5 : 0);
-    $('#est').textContent = (o.title ? '右下の小さい枠は場面の前に入る文字の見本です。' : '') + 'できあがり 約' + mmss(sec) + '。作るのにも同じくらいかかります。終わるまでこのアプリを開いたままにしてください。' + (sec > 360 && !o.sep ? '6分をこえると途中で止まることがあるので、「別々にする」か場面を減らすのがおすすめです。' : '');
-  };
-  img.onload = pv; if (list[0].thumb) img.src = list[0].thumb;
-  $('#mbox').querySelectorAll('.tog input').forEach(i => i.onchange = () => {
-    const o = opts(); S.ov.score = o.score; S.ov.time = o.time;
-    if (isHl) { S.ov.title = $('#oTitle').checked; S.ov.sum = $('#oSum').checked; }
-    saveS(); pv();
-  });
-  pv();
-  $('#mbox [data-m=go]').onclick = () => {
-    const o = opts();
-    // タップの中で、画面を消さない・音・再生の準備をしておく（iPhoneの決まり）
-    const wl = ('wakeLock' in navigator) ? navigator.wakeLock.request('screen').catch(() => null) : Promise.resolve(null);
+  if (list.length === 1 && !num0 && (list[0].fm || list[0].ref)) { quickSave(list[0]); return; }
+  const token = ++playToken;
+  modal('<h3>用意しています…</h3><p class="note" id="pt"></p><div class="mrow"><button data-m="close" type="button">やめる</button></div>');
+  const files = [], used = [], miss = [];
+  const pad = n => String(n).padStart(2, '0');
+  let bytes = 0, i = 0;
+  for (; i < list.length; i++) {
+    if (files.length && (bytes > 400e6 || files.length >= 10)) break; // 一度に多すぎるとiPhoneが止まるので分ける
+    const c = list[i];
+    { const pt = $('#pt'); if (pt && token === playToken) pt.textContent = (num0 + i + 1) + ' / ' + (num0 + list.length) + ' 場面'; }
     try {
-      if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
-      if (!acSrc) acSrc = ac.createMediaElementSource($('#rv'));
-      if (!acDest) { acDest = ac.createMediaStreamDestination(); acSrc.connect(acDest); }
-      ac.resume();
-    } catch (e) {}
-    const rv = $('#rv'); rv.muted = false; rv.play().catch(() => {});
-    runExport(list, o, isHl, wl);
-  };
+      let blobs = [];
+      if (c.fm || c.ref) { const r = await buildBlob(c, c.start, c.end); if (r) blobs = [r.blob]; }
+      else blobs = (await loadParts(c)).filter(Boolean); // 古い形で残っている場面
+      if (token !== playToken) return;
+      if (!blobs.length) { miss.push(c); continue; }
+      const base = clean((isHl ? pad(num0 + used.length + 1) + ' ' : '') + c.game + ' ' + (c.score ? c.score + ' ' : '') + kindName(c.kind));
+      const fs = [];
+      for (let k = 0; k < blobs.length; k++) {
+        const bl = blobs[k], isMp4 = !(bl.type || '').includes('webm');
+        const pb = isMp4 ? await toPlain(bl) : bl;
+        if (token !== playToken) return;
+        fs.push(new File([pb], base + (blobs.length > 1 ? ' ' + (k + 1) : '') + '.' + (isMp4 ? 'mp4' : 'webm'), {type: isMp4 ? 'video/mp4' : 'video/webm'}));
+        bytes += pb.size;
+      }
+      files.push(...fs); used.push(c);
+    } catch (e) {
+      if (token !== playToken) return;
+      miss.push(c);
+    }
+  }
+  if (token !== playToken) return;
+  if (!files.length) { modal('<h3>用意できませんでした</h3><p class="note">映像が見つかりませんでした。</p><div class="mrow"><button data-m="close" type="button">閉じる</button></div>'); return; }
+  const rest = list.slice(i);
+  const part = (files.length > 1 ? '<p class="note">写真アプリには場面ごとに別々の動画として入ります（名前の頭の数字が順番です）。</p>' : '') +
+    (miss.length ? '<p class="note">' + miss.length + '場面は映像が見つからず入っていません。</p>' : '') +
+    (rest.length ? '<p class="note">一度に多いと止まるので分けました。保存したあと「続きを用意」で残り' + rest.length + '場面を作ります。</p>' : '');
+  showDone(files, used, part);
+  if (rest.length) {
+    const row = $('#mbox .mrow'), nb = document.createElement('button');
+    nb.type = 'button'; nb.textContent = '続きを用意（残り' + rest.length + '場面）';
+    nb.onclick = () => openExport(rest, isHl, num0 + used.length);
+    if (row) row.appendChild(nb);
+  }
 }
 async function runExport(list, o, isHl, wl) {
   rendering = true;
