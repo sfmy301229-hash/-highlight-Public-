@@ -270,7 +270,7 @@ select option{color:#222}
     </div>
     <div class="card"><h3>試合を全部残す</h3>
       <label class="tog"><span>押した場面とは別に、試合を最初から最後まで残す</span><input type="checkbox" id="keepIn"></label>
-      <p class="note">標準画質で40分 約1.2GB（高画質は約2.4GB）。「残した場面」に「試合全部」として並び、いらなければそこで消せます。写真アプリへは作り直さずにそのまま保存できます。</p>
+      <p class="note">標準画質で40分 約2.4GB（高画質は約4.8GB）。「残した場面」に「試合全部」として並び、いらなければそこで消せます。写真アプリへは作り直さずにそのまま保存できます。</p>
     </div>
     <div class="card"><h3>保存場所</h3>
       <p class="note" id="store">確認中…</p>
@@ -504,7 +504,7 @@ function pickMime() {
   return '';
 }
 function startRecorder() {
-  const opt = {videoBitsPerSecond: S.q === '1080' ? 8e6 : 4e6, audioBitsPerSecond: 128000};
+  const opt = {videoBitsPerSecond: S.q === '1080' ? 16e6 : 8e6, audioBitsPerSecond: 128000};
   if (mime) opt.mimeType = mime;
   const r = new MediaRecorder(stream, opt), my = sess;
   r.ondataavailable = e => { if (my === sess && e.data && e.data.size) onChunk(e.data, my); };
@@ -657,7 +657,7 @@ function start() {
     recStart = Date.now();
     full = S.keepAll ? {id: recStart + '-full', tap: recStart, n: 0, ts: [], tEnd: 0, thumb: '', dead: false} : null;
     if (full && navigator.storage && navigator.storage.estimate) navigator.storage.estimate().then(e => {
-      if (full && e && e.quota && e.quota - e.usage < 2e9) { full.dead = true; toast('空き容量が2GBより少ないので、今回は試合全部を残しません'); }
+      if (full && e && e.quota && e.quota - e.usage < 3e9) { full.dead = true; toast('空き容量が3GBより少ないので、今回は試合全部を残しません'); }
     }).catch(() => {});
     fullChain = Promise.resolve();
     try { rec = startRecorder(); }
@@ -823,9 +823,9 @@ async function renderPrep() {
   let free = '確認できません', cls = 'warn';
   try {
     const e = navigator.storage && navigator.storage.estimate && await navigator.storage.estimate();
-    if (e && e.quota) { const gb = (e.quota - e.usage) / 1e9; free = '約' + gb.toFixed(1) + 'GB（場面 約' + Math.floor(gb * 1e9 / (S.q === '1080' ? 60e6 : 30e6)) + '本分）'; cls = gb > 1 ? 'ok' : 'warn'; }
+    if (e && e.quota) { const gb = (e.quota - e.usage) / 1e9; free = '約' + gb.toFixed(1) + 'GB（場面 約' + Math.floor(gb * 1e9 / (S.q === '1080' ? 110e6 : 55e6)) + '本分）'; cls = gb > 1 ? 'ok' : 'warn'; }
   } catch (e) {}
-  if (S.keepAll) { rows.push(['試合を全部残す', ['ok', 'オン（40分で約' + (S.q === '1080' ? '2.4' : '1.2') + 'GB）']]); if (cls === 'ok' && free.includes('GB') && parseFloat(free.slice(1)) < 3) cls = 'warn'; }
+  if (S.keepAll) { rows.push(['試合を全部残す', ['ok', 'オン（40分で約' + (S.q === '1080' ? '4.8' : '2.4') + 'GB）']]); if (cls === 'ok' && free.includes('GB') && parseFloat(free.slice(1)) < 5) cls = 'warn'; }
   rows.push(['空き容量', [cls, free]]);
   const standalone = navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   rows.push(['ホーム画面から開く', standalone ? ['ok', 'OK'] : ['warn', '共有 →「ホーム画面に追加」から開くと場面が消えにくくなります']]);
@@ -952,6 +952,202 @@ $('#games').addEventListener('change', e => {
   if (c) { c.memo = e.target.value.slice(0, 40); putClip(c); }
 });
 $('#recent').addEventListener('click', () => show('list'));
+
+/* ---------- 保存用に「ふつうのMP4」へ組み直す ----------
+   iPhoneの録画は細切れ（fMP4）で、頭に長さが書かれていない。
+   写真アプリはこれを途中で止めることがあるので、保存の直前に
+   映像の中身はそのまま、目次（moov）だけ作り直した1本にする。 */
+async function toPlain(blob) {
+  try { return (await plainMp4(blob)) || blob; } catch (e) { return blob; }
+}
+async function plainMp4(blob) {
+  const rd = async (a, b) => new Uint8Array(await blob.slice(a, b).arrayBuffer());
+  const len = blob.size, moofs = [];
+  let moov = null, o = 0;
+  while (o + 8 <= len) {
+    const h = await rd(o, Math.min(len, o + 16));
+    let s = u32(h, 0); const t = btype(h, 0);
+    if (s === 1) s = u32(h, 8) * 4294967296 + u32(h, 12);
+    else if (s === 0) s = len - o;
+    if (s < 8) break;
+    if (o + s > len) { if (t === 'mdat' && moofs.length) moofs.pop(); break; } // 最後が欠けていたら、その1秒分は使わない
+    if (t === 'moov') moov = await rd(o, o + s);
+    else if (t === 'moof') moofs.push({o, b: await rd(o, o + s)});
+    o += s;
+  }
+  if (!moov || !moofs.length) return null; // 細切れでなければそのまま
+  const i32 = (b, p) => u32(b, p) | 0;
+  const tr = {}; // トラックごとの集計
+  const trex = {};
+  kids(moov, 8, moov.length, (t, a, e) => {
+    if (t === 'mvex') kids(moov, a + 8, e, (t2, a2) => {
+      if (t2 === 'trex') trex[u32(moov, a2 + 12)] = {sdi: u32(moov, a2 + 16), dur: u32(moov, a2 + 20), size: u32(moov, a2 + 24), flags: u32(moov, a2 + 28)};
+    });
+  });
+  const ranges = []; // 中身の場所（元ファイルの何バイト目から何バイト）
+  let pos = 0;
+  for (const m of moofs) {
+    const b = m.b;
+    let nextBase = m.o; // 2つ目以降のtrafの既定の起点
+    kids(b, 8, b.length, (t, a, e) => {
+      if (t !== 'traf') return;
+      let id = 0, base = null, sdi = 0, dDur = null, dSize = null, dFlags = null, bmoof = false, tfdt = null;
+      kids(b, a + 8, e, (t2, a2) => {
+        if (t2 === 'tfhd') {
+          const fl = u32(b, a2 + 8) & 0xffffff; let p = a2 + 12;
+          id = u32(b, p); p += 4;
+          if (fl & 1) { base = u32(b, p) * 4294967296 + u32(b, p + 4); p += 8; }
+          if (fl & 2) { sdi = u32(b, p); p += 4; }
+          if (fl & 8) { dDur = u32(b, p); p += 4; }
+          if (fl & 0x10) { dSize = u32(b, p); p += 4; }
+          if (fl & 0x20) { dFlags = u32(b, p); p += 4; }
+          bmoof = !!(fl & 0x20000);
+        }
+        if (t2 === 'tfdt') tfdt = b[a2 + 8] === 1 ? u32(b, a2 + 12) * 4294967296 + u32(b, a2 + 16) : u32(b, a2 + 12);
+      });
+      const tx = trex[id] || {dur: 0, size: 0, flags: 0};
+      if (dDur == null) dDur = tx.dur; if (dSize == null) dSize = tx.size; if (dFlags == null) dFlags = tx.flags;
+      if (base == null) base = bmoof ? m.o : nextBase;
+      const T = tr[id] || (tr[id] = {dur: [], size: [], sync: [], cto: [], chunks: [], first: null, t: 0, anyNon: false, anyCto: false, neg: false});
+      const atTime = () => { // この束の始まりの時刻に合わせる（1回だけ）
+        if (tfdt == null) return;
+        if (T.first == null) { T.first = tfdt; T.t = tfdt; }
+        else if (T.dur.length && tfdt !== T.t) { // すき間やずれは直前の1コマの長さで吸収
+          const k = T.dur.length - 1; T.dur[k] = Math.max(1, T.dur[k] + (tfdt - T.t)); T.t = tfdt;
+        }
+        tfdt = null;
+      };
+      let cur = base;
+      kids(b, a + 8, e, (t2, a2, e2) => {
+        if (t2 !== 'trun') return;
+        const ver = b[a2 + 8], fl = u32(b, a2 + 8) & 0xffffff; let p = a2 + 12;
+        const n = u32(b, p); p += 4;
+        if (fl & 1) { cur = base + i32(b, p); p += 4; }
+        let ff = null; if (fl & 4) { ff = u32(b, p); p += 4; }
+        const start = cur; let bytes = 0;
+        const per = ((fl & 0x100) ? 4 : 0) + ((fl & 0x200) ? 4 : 0) + ((fl & 0x400) ? 4 : 0) + ((fl & 0x800) ? 4 : 0);
+        if (n) atTime();
+        let got = 0;
+        for (let i = 0; i < n && p + per <= e2; i++, got++) {
+          const du = fl & 0x100 ? u32(b, (p += 4) - 4) : dDur;
+          const sz = fl & 0x200 ? u32(b, (p += 4) - 4) : dSize;
+          const sf = fl & 0x400 ? u32(b, (p += 4) - 4) : (i === 0 && ff != null ? ff : dFlags);
+          let ct = 0; if (fl & 0x800) { ct = ver ? i32(b, p) : u32(b, p); p += 4; }
+          T.dur.push(du); T.size.push(sz); T.cto.push(ct); T.t += du;
+          const non = !!(sf & 0x10000); T.sync.push(!non); if (non) T.anyNon = true;
+          if (ct) T.anyCto = true; if (ct < 0) T.neg = true;
+          bytes += sz;
+        }
+        if (got) {
+          T.chunks.push({n: got, at: pos, sdi: sdi || tx.sdi || 1});
+          ranges.push({s: start, l: bytes}); pos += bytes;
+        }
+        cur = start + bytes; nextBase = cur;
+      });
+    });
+  }
+  if (ranges.some(x => x.s < 0 || x.s + x.l > len)) return null; // 中身が足りなければ組み直さない
+  const ids = Object.keys(tr).map(Number).filter(id => tr[id].dur.length);
+  if (!ids.length) return null;
+  // ---- 目次を組み立てる ----
+  const enc = s => [s.charCodeAt(0), s.charCodeAt(1), s.charCodeAt(2), s.charCodeAt(3)];
+  const box = (type, ...parts) => {
+    const n = parts.reduce((x, q) => x + q.length, 8), out = new Uint8Array(n);
+    new DataView(out.buffer).setUint32(0, n); out.set(enc(type), 4);
+    let p = 8; parts.forEach(q => { out.set(q, p); p += q.length; }); return out;
+  };
+  const words = (arr, bits64) => { // 数の並びをバイトに
+    const out = new Uint8Array(arr.length * (bits64 ? 8 : 4)), dv = new DataView(out.buffer);
+    arr.forEach((v, i) => { if (bits64) { dv.setUint32(i * 8, Math.floor(v / 4294967296)); dv.setUint32(i * 8 + 4, v >>> 0); } else dv.setUint32(i * 4, v >>> 0); });
+    return out;
+  };
+  let mvTs = 1000;
+  kids(moov, 8, moov.length, (t, a) => { if (t === 'mvhd') mvTs = u32(moov, a + (moov[a + 8] === 1 ? 28 : 20)); });
+  const total = ranges.reduce((x, r) => x + r.l, 0);
+  const big = total + 4096 + ids.reduce((x, id) => x + tr[id].dur.length * 20, 0) > 4e9;
+  const info = {}; // id -> {ts, mediaDur, startSec}
+  const scales = trackScales(moov);
+  ids.forEach(id => { const T = tr[id]; info[id] = {ts: scales[id] || 1, md: T.dur.reduce((x, d) => x + d, 0), st: (T.first || 0) / (scales[id] || 1)}; });
+  const st0 = Math.min(...ids.map(id => info[id].st));
+  let movDur = 0;
+  ids.forEach(id => { const I = info[id]; I.empty = Math.round((I.st - st0) * mvTs); I.mv = Math.round(I.md / I.ts * mvTs); movDur = Math.max(movDur, I.empty + I.mv); });
+  const setDur = (b, a, verOff32, verOff64, v) => { // 長さの欄を書き換える（mvhd/tkhd/mdhd）
+    const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+    if (b[a + 8] === 1) { dv.setUint32(a + verOff64, Math.floor(v / 4294967296)); dv.setUint32(a + verOff64 + 4, v >>> 0); }
+    else dv.setUint32(a + verOff32, Math.min(v, 4294967295) >>> 0);
+  };
+  const stblFor = (id, old) => {
+    const T = tr[id]; const parts = [];
+    kids(old, 8, old.length, (t, a, e) => { if (t === 'stsd') parts.push(old.slice(a, e)); });
+    const stts = []; T.dur.forEach(d => { const l = stts[stts.length - 1]; if (l && l[1] === d) l[0]++; else stts.push([1, d]); });
+    parts.push(box('stts', words([0, stts.length]), words(stts.flat())));
+    if (T.anyCto) {
+      const c = []; T.cto.forEach(v => { const l = c[c.length - 1]; if (l && l[1] === v) l[0]++; else c.push([1, v]); });
+      parts.push(box('ctts', words([T.neg ? 0x01000000 : 0, c.length]), words(c.map(([n, v]) => [n, v >>> 0]).flat())));
+    }
+    if (T.anyNon) { const s = []; T.sync.forEach((y, i) => { if (y) s.push(i + 1); }); parts.push(box('stss', words([0, s.length]), words(s))); }
+    const sc = []; T.chunks.forEach((ch, i) => { const l = sc[sc.length - 1]; if (!l || l[1] !== ch.n || l[2] !== ch.sdi) sc.push([i + 1, ch.n, ch.sdi]); });
+    parts.push(box('stsc', words([0, sc.length]), words(sc.flat())));
+    parts.push(box('stsz', words([0, 0, T.size.length]), words(T.size)));
+    parts.push(box(big ? 'co64' : 'stco', words([0, T.chunks.length]), words(T.chunks.map(ch => ch.at + 0), big)));
+    return box('stbl', ...parts);
+  };
+  const rebuild = (b, a, e, fn) => { const out = []; kids(b, a, e, (t, x, y) => out.push(fn(t, x, y))); return out.filter(Boolean); };
+  const trakOut = [];
+  kids(moov, 8, moov.length, (t, a, e) => {
+    if (t !== 'trak') return;
+    const tk = moov.slice(a, e); let id = 0;
+    kids(tk, 8, tk.length, (t2, a2) => { if (t2 === 'tkhd') id = u32(tk, a2 + (tk[a2 + 8] === 1 ? 28 : 20)); });
+    if (!info[id]) return;
+    const I = info[id];
+    const inner = rebuild(tk, 8, tk.length, (t2, a2, e2) => {
+      if (t2 === 'edts') return null;
+      const bx = tk.slice(a2, e2);
+      if (t2 === 'tkhd') { setDur(bx, 0, 28, 36, I.empty + I.mv); return bx; }
+      if (t2 !== 'mdia') return bx;
+      return box('mdia', ...rebuild(bx, 8, bx.length, (t3, a3, e3) => {
+        const b3 = bx.slice(a3, e3);
+        if (t3 === 'mdhd') { setDur(b3, 0, 24, 32, I.md); return b3; }
+        if (t3 !== 'minf') return b3;
+        return box('minf', ...rebuild(b3, 8, b3.length, (t4, a4, e4) => t4 === 'stbl' ? stblFor(id, b3.slice(a4, e4)) : b3.slice(a4, e4)));
+      }));
+    });
+    const m0 = tr[id].anyCto && !tr[id].neg ? tr[id].cto[0] : 0; // 最初のコマが見え始める位置
+    const el = I.empty > 0 ? [[I.empty, -1], [I.mv, m0]] : [[I.mv, m0]];
+    const edts = box('edts', box('elst', words([0, el.length]), words(el.map(([d, m]) => [d, m >>> 0, 0x00010000]).flat())));
+    inner.splice(1, 0, edts);
+    trakOut.push(box('trak', ...inner));
+  });
+  if (!trakOut.length) return null;
+  const head = [];
+  kids(moov, 8, moov.length, (t, a, e) => {
+    if (t === 'mvhd') { const b = moov.slice(a, e); setDur(b, 0, 24, 32, movDur); head.push(b); }
+    else if (t !== 'trak' && t !== 'mvex') head.push(moov.slice(a, e));
+  });
+  const ftyp = box('ftyp', new Uint8Array(enc('isom')), words([0x200]), new Uint8Array([...enc('isom'), ...enc('iso2'), ...enc('avc1'), ...enc('mp41')]));
+  let mv = box('moov', ...head, ...trakOut);
+  const mdHead = total + 8 > 4294967295 ? 16 : 8;
+  const shift = ftyp.length + mv.length + mdHead;
+  // 中身の位置（stco/co64）を、本当のファイルの位置にずらす
+  const fix = b => kids(b, 8, b.length, (t, a, e) => {
+    if (t === 'trak' || t === 'mdia' || t === 'minf' || t === 'stbl') { const sub = b.subarray(a, e); fix(sub); }
+    if (t === 'stco' || t === 'co64') {
+      const dv = new DataView(b.buffer, b.byteOffset + a, e - a), n = dv.getUint32(12);
+      for (let i = 0; i < n; i++) {
+        if (t === 'stco') dv.setUint32(16 + i * 4, dv.getUint32(16 + i * 4) + shift);
+        else { const v = dv.getUint32(16 + i * 8) * 4294967296 + dv.getUint32(20 + i * 8) + shift; dv.setUint32(16 + i * 8, Math.floor(v / 4294967296)); dv.setUint32(20 + i * 8, v >>> 0); }
+      }
+    }
+  });
+  fix(mv);
+  const mh = new Uint8Array(mdHead), dv = new DataView(mh.buffer);
+  if (mdHead === 8) { dv.setUint32(0, total + 8); mh.set(enc('mdat'), 4); }
+  else { dv.setUint32(0, 1); mh.set(enc('mdat'), 4); dv.setUint32(8, Math.floor((total + 16) / 4294967296)); dv.setUint32(12, (total + 16) >>> 0); }
+  // 中身はコピーせず、元の動画の該当部分をそのままつなぐ
+  const merged = [];
+  ranges.forEach(r => { const l = merged[merged.length - 1]; if (l && l.s + l.l === r.s) l.l += r.l; else merged.push({s: r.s, l: r.l}); });
+  return new Blob([ftyp, mv, mh, ...merged.map(r => blob.slice(r.s, r.s + r.l))], {type: 'video/mp4'});
+}
 
 /* ---------- 再生 ---------- */
 let urls = [], playToken = 0, result = null;
@@ -1121,7 +1317,7 @@ function openExport(list, isHl) {
     drawOverlay(ctx, W, H, games[c.gid], c.tap, o);
     if (o.title) { ctx.save(); ctx.translate(W * 0.62, H * 0.6); ctx.scale(0.35, 0.35); drawTitle(ctx, W, H, titleOf(c)); ctx.restore(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(W * 0.62, H * 0.6, W * 0.35, H * 0.35); }
     const sec = list.reduce((n, x) => n + (x.end - x.start) / 1000 + (o.title ? 1.5 : 0), 0) + (o.sum ? 2.5 : 0);
-    $('#est').textContent = (o.title ? '右下の小さい枠は場面の前に入る文字の見本です。' : '') + 'できあがり 約' + mmss(sec) + '。作るのにも同じくらいかかります。終わるまでこのアプリを開いたままにしてください。' + (sec > 480 && !o.sep ? '8分をこえると途中で止まることがあるので、「別々にする」か場面を減らすのがおすすめです。' : '');
+    $('#est').textContent = (o.title ? '右下の小さい枠は場面の前に入る文字の見本です。' : '') + 'できあがり 約' + mmss(sec) + '。作るのにも同じくらいかかります。終わるまでこのアプリを開いたままにしてください。' + (sec > 360 && !o.sep ? '6分をこえると途中で止まることがあるので、「別々にする」か場面を減らすのがおすすめです。' : '');
   };
   img.onload = pv; if (list[0].thumb) img.src = list[0].thumb;
   $('#mbox').querySelectorAll('.tog input').forEach(i => i.onchange = () => {
@@ -1161,7 +1357,7 @@ async function runExport(list, o, isHl, wl) {
     for (const g of groups) {
       if (cancel) break;
       const blob = await renderOne(g, o, () => cancel, add => prog(add), sec => { doneSec += sec; });
-      if (blob) outs.push({blob, clips: g});
+      if (blob) outs.push({blob: blob.type.includes('mp4') ? await toPlain(blob) : blob, clips: g});
     }
   } catch (e) { err = e; }
   finally {
@@ -1200,7 +1396,9 @@ async function quickSave(c) { // 作り直さずに、残した映像をその�
     const r = await buildBlob(c, c.start, c.end);
     if (token !== playToken) return;
     if (!r) throw new Error('映像が見つかりませんでした');
-    showDone([new File([r.blob], base + '.mp4', {type: 'video/mp4'})], [c], '');
+    const pb = await toPlain(r.blob);
+    if (token !== playToken) return;
+    showDone([new File([pb], base + '.mp4', {type: 'video/mp4'})], [c], '');
   } catch (e) {
     if (token !== playToken) return;
     modal('<h3>用意できませんでした</h3><p class="note">' + esc(e.message || '') + '</p><div class="mrow"><button data-m="close" type="button">閉じる</button></div>');
@@ -1208,16 +1406,23 @@ async function quickSave(c) { // 作り直さずに、残した映像をその�
 }
 async function fullPieces(c, base, token) { // 試合全部は大きいので10分ずつに分けて1本ずつ保存する
   const ts = c.fm.ts, end = c.fm.tEnd, files = [];
-  for (let a = ts[0], n = 1; a < end - 1000; a += 600e3, n++) {
-    const r = await buildBlob(c, a, Math.min(end, a + 600e3));
+  for (let a = ts[0], n = 1; a < end - 1000; n++) {
+    let step = 600e3, r = null;
+    for (;;) { // 1本が大きすぎる（高画質など）ときは短く分け直す
+      r = await buildBlob(c, a, Math.min(end, a + step));
+      if (token !== playToken) return;
+      if (!r || r.blob.size <= 700e6 || step <= 150e3) break;
+      step /= 2;
+    }
+    if (r) files.push(new File([await toPlain(r.blob)], base + ' ' + n + '.mp4', {type: 'video/mp4'}));
     if (token !== playToken) return;
-    if (r) files.push(new File([r.blob], base + ' ' + n + '.mp4', {type: 'video/mp4'}));
+    a += step;
   }
   if (!files.length) throw new Error('映像が見つかりませんでした');
   const done = new Set();
   const draw = () => {
     modal('<h3>試合全部を保存（' + files.length + '本に分けています）</h3>' +
-      '<p class="note">大きい動画は一度に送れないので、10分ずつに分けました。1本ずつ押して「ビデオを保存」してください。作り直さないので待ち時間はほぼありません。</p>' +
+      '<p class="note">大きい動画は一度に送れないので、10分ほどずつに分けました。1本ずつ押して「ビデオを保存」してください。作り直さないので待ち時間はほぼありません。</p>' +
       files.map((f, i) => '<div class="mrow"><button ' + (done.has(i) ? '' : 'class="primary" ') + 'data-p="' + i + '" type="button">' + (i + 1) + '本目（' + Math.round(f.size / 1e6) + 'MB）' + (done.has(i) ? ' 済み' : 'を保存') + '</button></div>').join('') +
       '<div class="mrow"><button data-m="close" type="button">閉じる</button></div>');
     $('#mbox').querySelectorAll('[data-p]').forEach(b => b.onclick = () => {
@@ -1271,7 +1476,7 @@ async function renderOne(list, o, cancelled, prog, addDone) {
   const out = cv.captureStream(30);
   if (acDest) acDest.stream.getAudioTracks().forEach(t => out.addTrack(t));
   const m = pickMime();
-  const rec = new MediaRecorder(out, Object.assign({videoBitsPerSecond: H >= 1000 ? 6e6 : 3.5e6}, m ? {mimeType: m} : {}));
+  const rec = new MediaRecorder(out, Object.assign({videoBitsPerSecond: H >= 1000 ? 8e6 : 6e6}, m ? {mimeType: m} : {}));
   const chunks = [];
   rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
   let mode = 'video', title = null, alive = true, seg = null;
