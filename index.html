@@ -8,148 +8,195 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ハイライト">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0e3b2a">
+<meta name="theme-color" content="#0f3d27">
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADX0lEQVR42u3dzVXcMBSGYePjAmAbmsgCmoCSsk5JVMEmTSTbaYEF54BJHA72WGPde593x3h+LOn1J9mWzNX1w90ALDGqApAD5AA5QA6QA+QAOUAOkAPkAP5m+sqbTk/PaiofN4/3kgO6FZADfY05VnVUcZkPrbIWc9XwUXKAHCAHyAFygBwgB8gBcoAcIAdADpAD5AA5QA6QA+QAOUAOkAMgB8gBcoAcIAfIAXKAHCAHyAGQA+TABqbKhT99//Ph7x+3s03vL9/8+kaOkkKs/EgpUSZObPueCpZMnGBJOTnaabH4QykVmWhBkSqnsoeY0cmvS47eGyZThIzMECGZ5eizJRL4MdFCF5MwOaIcmnEjZGSGvU0lR8S6jrjPbtkjkRxxu/Bwez6qX/ufQY4cV5YClcKYA/HlyHRPK0pZRrWpRLoVZJQjX2xEKZfkwH+ZHF7DMAw/fy+8OFvG0q50Pd+zLb2oadmJf7e2t4QccbRYfHM9Rboec7TqU1aZceanIg9LiyXHmQ1cLEJGZnQSIeRIdRkgfUnLJMe+h3uN8BiZwQ9jDmSRY89uuN0hvt839znskBwgB8hx6WFj6mGp5AA5QA6QA+QAOUCOI2g99yL13A7JAXIgjRx7Tthvl/z7fXOfCxQkB4rL0SI8CkwzLpMc+7ZljQno/cpR538idVvSSmOOvQ73MutWii1qem3XzZMwiq2I7Do5WuXttjZuY4ZV9sEjxCr7uooMhz2fgxznpu4lpu0f5EHnZ2SukCKyHFkvePRfLsmB4HLkC48QJRrVprLoVpBajhzhEagUo5q1/3m6lbh+hNtzYw7kkiNieETc56jJEauug3aFgbuVKDUed5AU+5b9a713+5DX6OdWGQakfbZBgqsySc5WemuJHNfr8swE66SLyXQPKNt1jmPbJtnd44RzSA+JkJQzktJOML6YIolX5iWfff7WcrtbUmG1ZpWlCXtZUmcF71Bw3cq8db8oSikhSsvxSaufnp7fNz3eD+Vxyx7kADlADpAD5AA5QA6QA+QAOQBygBwgB8gBcoAcIAfIAXKAHAA5QA6QA+QAOUAOkAPkADlADoAcIAc2sPrJPvPH3ySmSDElB8gBcuBiXF0/3KkFSA6QA+QAOUAOkAPkADlADpAD+MALHQXn3b4E7fwAAAAASUVORK5CYII=">
 <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAADX0lEQVR42u3dzVXcMBSGYePjAmAbmsgCmoCSsk5JVMEmTSTbaYEF54BJHA72WGPde593x3h+LOn1J9mWzNX1w90ALDGqApAD5AA5QA6QA+QAOUAOkAPkAP5m+sqbTk/PaiofN4/3kgO6FZADfY05VnVUcZkPrbIWc9XwUXKAHCAHyAFygBwgB8gBcoAcIAdADpAD5AA5QA6QA+QAOUAOkAMgB8gBcoAcIAfIAXKAHCAHyAGQA+TABqbKhT99//Ph7x+3s03vL9/8+kaOkkKs/EgpUSZObPueCpZMnGBJOTnaabH4QykVmWhBkSqnsoeY0cmvS47eGyZThIzMECGZ5eizJRL4MdFCF5MwOaIcmnEjZGSGvU0lR8S6jrjPbtkjkRxxu/Bwez6qX/ufQY4cV5YClcKYA/HlyHRPK0pZRrWpRLoVZJQjX2xEKZfkwH+ZHF7DMAw/fy+8OFvG0q50Pd+zLb2oadmJf7e2t4QccbRYfHM9Rboec7TqU1aZceanIg9LiyXHmQ1cLEJGZnQSIeRIdRkgfUnLJMe+h3uN8BiZwQ9jDmSRY89uuN0hvt839znskBwgB8hx6WFj6mGp5AA5QA6QA+QAOUCOI2g99yL13A7JAXIgjRx7Tthvl/z7fXOfCxQkB4rL0SI8CkwzLpMc+7ZljQno/cpR538idVvSSmOOvQ73MutWii1qem3XzZMwiq2I7Do5WuXttjZuY4ZV9sEjxCr7uooMhz2fgxznpu4lpu0f5EHnZ2SukCKyHFkvePRfLsmB4HLkC48QJRrVprLoVpBajhzhEagUo5q1/3m6lbh+hNtzYw7kkiNieETc56jJEauug3aFgbuVKDUed5AU+5b9a713+5DX6OdWGQakfbZBgqsySc5WemuJHNfr8swE66SLyXQPKNt1jmPbJtnd44RzSA+JkJQzktJOML6YIolX5iWfff7WcrtbUmG1ZpWlCXtZUmcF71Bw3cq8db8oSikhSsvxSaufnp7fNz3eD+Vxyx7kADlADpAD5AA5QA6QA+QAOQBygBwgB8gBcoAcIAfIAXKAHAA5QA6QA+QAOUAOkAPkADlADoAcIAc2sPrJPvPH3ySmSDElB8gBcuBiXF0/3KkFSA6QA+QAOUAOkAPkADlADpAD+MALHQXn3b4E7fwAAAAASUVORK5CYII=">
 <style>
-:root{--field:#0e3b2a;--deep:#08241a;--ink:#fff;--sub:#b9d3c7;--goal:#ff7a1a;--play:#3aa8f0;--line:rgba(255,255,255,.16);--panel:#123f2f;--red:#ff3b45}
+:root{--pitch:#1f7a3e;--field:#0f3d27;--deep:#082a1a;--panel:#14492f;--ink:#fff;--sub:#bcd6c6;--goal:#ff7a1a;--play:#2f7de1;--opp:#4b5552;--red:#ff3b45;--line:rgba(255,255,255,.16)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html,body{margin:0;height:100%;background:var(--deep);color:var(--ink);font:16px/1.5 -apple-system,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;overflow:hidden}
-button{font:inherit;color:inherit;border:0;border-radius:14px;min-height:44px;padding:0 16px;background:rgba(255,255,255,.12);cursor:pointer;touch-action:manipulation}
+button{font:inherit;color:inherit;border:0;border-radius:14px;min-height:44px;padding:0 14px;background:rgba(255,255,255,.13);cursor:pointer;touch-action:manipulation}
 button:active{transform:scale(.97)}
+button:disabled{opacity:.4}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
 input,select{font:inherit;font-size:16px;color:var(--ink);background:rgba(255,255,255,.1);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:44px}
 .view{position:fixed;inset:0;display:none}
 .view.on{display:flex}
-/* ===== 撮影画面 ===== */
-#rec{flex-direction:column;background:#000}
-#top{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 10px) 8px calc(env(safe-area-inset-left) + 10px);background:linear-gradient(#000c,#0000);position:absolute;left:0;right:0;top:0;z-index:3}
-#recdot{display:flex;align-items:center;gap:6px;font-weight:700;font-variant-numeric:tabular-nums;padding:4px 10px;border-radius:99px;background:#0008}
-#recdot i{width:12px;height:12px;border-radius:50%;background:#777}
-#recdot.live i{background:var(--red);animation:blink 1s infinite}
+.primary{background:var(--goal);font-weight:800}
+.ghost{background:transparent;border:1px solid var(--line)}
+.note{color:var(--sub);font-size:14px;margin:6px 0 0}
+
+/* ===== ページ共通 ===== */
+.page{flex-direction:column;background:var(--field)}
+.head{display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 10px) calc(env(safe-area-inset-right) + 14px) 10px calc(env(safe-area-inset-left) + 14px);background:var(--deep)}
+.head h2{margin:0;font-size:21px;flex:1;line-height:1.2}
+.body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 30px) calc(env(safe-area-inset-left) + 14px)}
+.wrap{max-width:720px;margin:0 auto}
+.card{background:var(--panel);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:17px}
+
+/* ===== 1. 準備 ===== */
+#teams{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+#teams input{text-align:center;width:100%}
+#teams b{color:var(--sub)}
+#prepScore{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+#prepScore .sc{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums;background:transparent;min-width:4em}
+.chk{display:grid;gap:6px}
+.chk div{display:flex;justify-content:space-between;gap:10px;background:rgba(0,0,0,.18);border-radius:10px;padding:8px 10px;font-size:15px}
+.chk span:last-child{text-align:right;font-weight:700}
+.ok{color:#8fe3a8}.warn{color:#ffc27a}
+#startBtn{width:100%;background:var(--red);font-size:22px;font-weight:900;min-height:72px;border-radius:40px;box-shadow:0 6px 20px rgba(0,0,0,.35);margin:4px 0 12px}
+#prepNote.alert{background:#5b1016;border:1px solid #ff8a8f;border-radius:12px;padding:10px 12px;color:#fff;margin-bottom:12px}
+.recent{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;background:rgba(0,0,0,.18);margin-top:6px;min-height:48px}
+.recent small{color:var(--sub)}
+
+/* ===== 2. 撮影中 ===== */
+#rec{background:#000;display:none}
+#rec.on{display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr)}
+#stage{position:relative;background:#000;overflow:hidden}
+#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.pills{position:absolute;top:calc(env(safe-area-inset-top) + 8px);left:calc(env(safe-area-inset-left) + 8px);right:calc(env(safe-area-inset-right) + 8px);display:flex;gap:6px;align-items:flex-start;z-index:3}
+.pill{background:rgba(0,0,0,.6);color:#fff;border-radius:99px;padding:4px 12px;font-weight:800;font-size:15px;min-height:36px;display:flex;align-items:center;gap:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#recPill i{width:11px;height:11px;border-radius:50%;background:var(--red);animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.25}}
-#info{font-size:13px;color:var(--sub);flex:1;text-align:right;line-height:1.3}
-#top button{min-height:40px;padding:0 12px;background:#0009;font-size:15px}
-#stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;background:#000}
-#cam{width:100%;height:100%;object-fit:contain;background:#000}
-#idle{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:radial-gradient(circle at 50% 40%,#16533c,#08241a 70%)}
-#idle h1{margin:0;font-size:34px;line-height:1.1}
-#idle p{margin:0;color:var(--sub);max-width:30em}
-#startBtn{background:var(--red);font-size:22px;font-weight:800;min-height:72px;padding:0 36px;border-radius:40px;box-shadow:0 6px 24px #0008}
-#banner{position:absolute;left:12px;right:12px;top:calc(env(safe-area-inset-top) + 64px);z-index:4;background:#5b1016;border:1px solid #ff8a8f;border-radius:14px;padding:12px 14px;display:none}
-#banner.on{display:block}
-#pend{position:absolute;left:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
-.chip{background:#000a;border-radius:99px;padding:5px 12px;font-size:14px;font-weight:600;border-left:6px solid var(--goal)}
+.pills .sp{flex:1}
+#scorePill{max-width:52vw;overflow:hidden;text-overflow:ellipsis;display:block;line-height:28px}
+#pend{position:absolute;left:calc(env(safe-area-inset-left) + 8px);bottom:calc(env(safe-area-inset-bottom) + 66px);display:flex;flex-direction:column;gap:5px;z-index:2}
+.chip{background:rgba(0,0,0,.65);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:700;border-left:6px solid var(--goal)}
 .chip.play{border-left-color:var(--play)}
-#flash{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:900;pointer-events:none;opacity:0;transition:opacity .5s;z-index:5;text-shadow:0 2px 12px #000}
+#undo{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 10px);transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);color:#122;border-radius:99px;padding:4px 6px 4px 16px;font-weight:700;z-index:4;max-width:94%;white-space:nowrap}
+#undo span{overflow:hidden;text-overflow:ellipsis}
+#undo button{background:var(--goal);color:#fff;min-height:40px;border-radius:99px;font-weight:800;flex:none}
+#flash{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;pointer-events:none;opacity:0;transition:opacity .5s;z-index:5;text-shadow:0 2px 12px #000;text-align:center;padding:20px}
 #flash.on{opacity:1;transition:none}
-#bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset-bottom) + 10px) calc(env(safe-area-inset-left) + 10px);background:#000}
-.mark{min-height:104px;border-radius:22px;font-size:26px;font-weight:900;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1}
+#bar{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset-bottom) + 10px) calc(env(safe-area-inset-left) + 10px);background:#0b0f0d}
+.mark{min-height:96px;border-radius:22px;font-size:25px;font-weight:900;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1}
 .mark small{font-size:13px;font-weight:600;opacity:.9}
 #mGoal{background:var(--goal)}
 #mPlay{background:var(--play)}
-.mark:disabled{opacity:.35}
-#stopBtn,#mOpp{min-height:52px;background:#2a2a2a;font-weight:700}
-#mOpp{background:#3a2a2a;border:2px solid #8a5a5a}
-.scoreBtn{background:#000b;font-weight:900;font-size:17px;padding:0 12px;min-height:40px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
-#teams{display:flex;align-items:center;gap:8px;width:100%;max-width:420px}
-#teams input{flex:1;text-align:center}
-#teams span{color:var(--sub);font-weight:700}
-#idleScore{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-#idleScore .scoreBtn{font-size:22px;background:#fff2;max-width:none}
+#mOpp{min-height:60px;background:var(--opp);font-weight:800;font-size:17px}
+#stopBtn{min-height:60px;background:#fff;color:#c4121c;border:3px solid var(--red);font-weight:900;font-size:17px}
 @media (orientation:landscape) and (max-height:600px){
-  #rec{flex-direction:row}
-  #bar{grid-template-columns:1fr;grid-auto-rows:1fr;width:200px;padding:calc(env(safe-area-inset-top) + 56px) calc(env(safe-area-inset-right) + 10px) calc(env(safe-area-inset-bottom) + 10px) 10px}
-  .mark{min-height:0}
+  #rec.on{grid-template-columns:minmax(0,1fr) 200px;grid-template-rows:minmax(0,1fr)}
+  #bar{grid-template-columns:1fr;grid-auto-rows:1fr;padding:calc(env(safe-area-inset-top) + 8px) calc(env(safe-area-inset-right) + 8px) calc(env(safe-area-inset-bottom) + 8px) 8px}
+  .mark{min-height:0;font-size:22px}
+  #mOpp,#stopBtn{min-height:0}
 }
-/* ===== 一覧・設定 ===== */
-.page{flex-direction:column;background:var(--field)}
-.head{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:var(--deep)}
-.head h2{margin:0;font-size:22px;flex:1}
-.body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 16px calc(env(safe-area-inset-bottom) + 30px)}
-.wrap{max-width:760px;margin:0 auto}
+
+/* ===== 3. 場面一覧 ===== */
+#filt{display:flex;gap:6px;flex-wrap:wrap;padding:8px calc(env(safe-area-inset-right) + 14px) 8px calc(env(safe-area-inset-left) + 14px);background:var(--deep)}
+#filt button{min-height:36px;border-radius:99px;padding:0 14px;font-size:15px;background:transparent;border:1px solid var(--line)}
+#filt button.on{background:#fff;color:var(--deep);font-weight:800;border-color:#fff}
 .game{margin-bottom:22px}
-.ghead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:10px}
-.ghead h3{margin:0;font-size:20px;flex:1 1 12em}
-.ghead .count{color:var(--sub);font-size:14px;flex-basis:100%}
-.hlBtn{background:#fff;color:var(--deep);font-weight:800}
-.clip{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:center;background:var(--panel);border-radius:16px;padding:12px;margin-bottom:10px;border-left:8px solid var(--goal)}
+.ghead h3{margin:0;font-size:19px;line-height:1.3}
+.ghead .fs{font-size:24px;font-weight:900;margin:2px 0}
+.ghead .cnt{color:var(--sub);font-size:14px}
+.gacts{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.gacts .primary{flex:1 1 100%}
+.gacts button:not(.primary){flex:1 1 auto;font-size:14px}
+.clip{display:grid;grid-template-columns:116px minmax(0,1fr) auto;gap:6px 10px;align-items:center;background:var(--panel);border-radius:16px;padding:10px;margin-bottom:10px;border-left:7px solid var(--goal)}
 .clip.play{border-left-color:var(--play)}
-.clip .sel{width:28px;height:28px;min-height:0;accent-color:var(--goal)}
-.clip .t{font-weight:800;font-size:18px}
-.clip .t span{font-weight:500;color:var(--sub);font-size:14px;margin-left:6px}
-.clip .memo{grid-column:1/-1;width:100%}
-.clip .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
-.clip .acts button{flex:1 1 auto;font-size:15px;padding:0 12px}
-.badge{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:#ffffff26;margin-left:6px;vertical-align:2px}
+.thumb{position:relative;width:116px;height:66px;padding:0;border-radius:10px;overflow:hidden;background:#244 center/cover}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .len{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.65);font-size:12px;border-radius:5px;padding:0 5px;font-weight:700}
+.thumb .pl{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font-size:13px}
+.ci .tag{display:inline-block;font-size:13px;font-weight:800;border-radius:6px;padding:1px 8px;background:var(--goal)}
+.clip.play .tag{background:var(--play)}
+.ci b{font-size:18px;margin-left:6px;font-variant-numeric:tabular-nums}
+.ci .cs{color:var(--sub);font-size:13px;margin-top:2px}
+.fav{min-width:44px;padding:0;font-size:24px;background:transparent;color:#ffd27a}
+.selw{grid-column:1/-1;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub)}
+.selw input{width:24px;height:24px;min-height:0;padding:0;border:0;background:none;accent-color:var(--goal)}
+.clip .memo{grid-column:1/-1;width:100%;font-size:16px}
+.clip .acts{grid-column:1/-1;display:flex;gap:6px}
+.clip .acts button{flex:1 1 0;font-size:14px;padding:0 4px}
+.badge{display:inline-block;font-size:12px;padding:0 7px;border-radius:99px;background:#ffffff2a;margin-left:4px}
 .empty{color:var(--sub);text-align:center;padding:40px 10px}
-.set{background:var(--panel);border-radius:16px;padding:14px;margin-bottom:14px}
-.set h3{margin:0 0 8px;font-size:18px;display:flex;align-items:center;gap:8px}
-.set h3 i{width:14px;height:14px;border-radius:50%;background:var(--goal)}
-.set.play h3 i{background:var(--play)}
+
+/* ===== 設定 ===== */
 .row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
 .row label{width:4.5em;color:var(--sub)}
 .step{display:flex;align-items:center;gap:6px}
 .step button{width:48px;padding:0;font-size:22px}
 .step input{width:72px;text-align:center}
-.note{color:var(--sub);font-size:14px;margin:6px 0 0}
-/* ===== モーダル ===== */
-#modal{position:fixed;inset:0;background:#000d;z-index:10;display:none;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 10px)}
+
+/* ===== モーダル（再生・長さ・保存） ===== */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:10;display:none;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 10px)}
 #modal.on{display:flex}
-#mbox{background:var(--field);border-radius:20px;width:100%;max-width:640px;max-height:100%;overflow-y:auto;padding:16px}
+#mbox{background:var(--field);border-radius:20px;width:100%;max-width:620px;max-height:100%;overflow-y:auto;padding:16px}
 #mbox h3{margin:0 0 10px;font-size:20px}
-#mbox video{width:100%;max-height:55vh;background:#000;border-radius:12px;display:block}
+#mbox video{width:100%;max-height:50vh;background:#000;border-radius:12px;display:block}
 .prog{height:14px;background:#ffffff22;border-radius:99px;overflow:hidden;margin:10px 0}
 .prog i{display:block;height:100%;width:0;background:var(--goal);transition:width .2s}
 .mrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .mrow button{flex:1 1 auto}
-.primary{background:var(--goal);font-weight:800}
-.opt{display:flex;align-items:center;gap:10px;margin:8px 0}
-.opt input{width:24px;height:24px;min-height:0}
-#rv{position:fixed;left:-9999px;top:0;width:2px;height:2px}
-@media (prefers-reduced-motion:reduce){#recdot.live i{animation:none}#flash{transition:none}}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(0,0,0,.18);border-radius:12px;padding:6px 12px;margin:6px 0;min-height:48px}
+.tog input{appearance:none;-webkit-appearance:none;width:52px;height:30px;min-height:0;border-radius:99px;background:#5d6b64;position:relative;border:0;padding:0;flex:none;transition:background .2s}
+.tog input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.tog input:checked{background:#34c759}
+.tog input:checked::after{left:25px}
+#pv{width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;display:block}
+.adj{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:8px 0}
+.adj b{text-align:center;font-variant-numeric:tabular-nums}
+.adj div{display:flex;gap:6px}
+.adj button{width:56px;padding:0}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 56px);transform:translateX(-50%);background:rgba(0,0,0,.85);color:#fff;padding:10px 16px;border-radius:12px;z-index:30;max-width:90vw;text-align:center;font-weight:700}
+.tapgo{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;min-height:64px;font-size:20px}
+#rv{position:fixed;right:0;bottom:0;width:16px;height:16px;opacity:.01;pointer-events:none}
+#tv{position:fixed;right:0;bottom:0;width:16px;height:16px;opacity:.01;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#recPill i{animation:none}#flash,.tog input,.tog input::after{transition:none}}
 </style>
 </head>
 <body>
 
-<!-- 撮影画面 -->
-<section id="rec" class="view on">
-  <div id="top">
-    <div id="recdot"><i></i><span id="elapsed">待機中</span></div>
-    <button id="scoreBtn" class="scoreBtn" type="button" aria-label="スコアを直す"></button>
-    <div id="info"></div>
-    <button id="toList" type="button">場面</button>
-    <button id="toSet" type="button">設定</button>
-  </div>
-  <div id="stage">
-    <video id="cam" playsinline muted autoplay></video>
-    <div id="idle">
-      <h1>ハイライト撮影</h1>
-      <p>撮影中に、ゴールやいいプレーの瞬間にボタンを押すだけ。押した前後の場面だけが残ります。</p>
+<!-- 1. 試合の準備 -->
+<section id="prep" class="view page on">
+  <div class="head"><h2>ハイライト撮影</h2><button id="toList" type="button">場面</button><button id="toSet" type="button">設定</button></div>
+  <div class="body"><div class="wrap">
+    <div class="card">
       <div id="teams">
         <input id="homeIn" placeholder="自分のチーム" aria-label="自分のチーム" maxlength="16">
-        <span>vs</span>
+        <b>vs</b>
         <input id="awayIn" placeholder="相手チーム" aria-label="相手チーム" maxlength="16">
       </div>
-      <div id="idleScore"><button id="scoreBtn2" class="scoreBtn" type="button"></button><button id="newGame" type="button">新しい試合（0-0から）</button></div>
-      <button id="startBtn" type="button">撮影を始める</button>
-      <p id="idleNote" style="font-size:14px"></p>
+      <div id="prepScore"><button id="prepSc" class="sc" type="button" aria-label="スコアを直す"></button><button id="newGame" type="button">新しい試合（0-0から）</button></div>
     </div>
-    <div id="banner"></div>
+    <div class="card"><h3>撮る前のチェック</h3><div class="chk" id="chk"></div></div>
+    <p id="prepNote"></p>
+    <button id="startBtn" type="button">● 撮影を始める</button>
+    <div class="card"><h3>前の試合</h3><div id="recent"></div></div>
+  </div></div>
+</section>
+
+<!-- 2. 撮影中 -->
+<section id="rec" class="view">
+  <div id="stage">
+    <video id="cam" playsinline muted autoplay></video>
+    <div class="pills">
+      <div id="recPill" class="pill"><i></i><span id="elapsed">00:00</span></div>
+      <button id="halfPill" class="pill" type="button" aria-label="前半・後半を切り替える"></button>
+      <div class="sp"></div>
+      <button id="scorePill" class="pill" type="button" aria-label="スコアを直す"></button>
+    </div>
     <div id="pend"></div>
+    <div id="undo" hidden><span id="undoT"></span><button id="undoB" type="button">取り消す</button></div>
     <div id="flash"></div>
   </div>
   <div id="bar">
-    <button id="mGoal" class="mark" type="button" disabled>ゴール<small id="gSec"></small></button>
-    <button id="mPlay" class="mark" type="button" disabled><span id="pName">いいプレー</span><small id="pSec"></small></button>
-    <button id="mOpp" type="button">相手の得点 +1</button>
-    <button id="stopBtn" type="button" hidden>撮影を止める</button>
+    <button id="mGoal" class="mark" type="button">⚽ ゴール<small id="gSec"></small></button>
+    <button id="mPlay" class="mark" type="button"><span id="pName">いいプレー</span><small id="pSec"></small></button>
+    <button id="mOpp" type="button">相手の得点</button>
+    <button id="stopBtn" type="button">■ 止める</button>
   </div>
 </section>
 
-<!-- 場面一覧 -->
+<!-- 3. 残した場面 -->
 <section id="list" class="view page">
   <div class="head"><button class="back" type="button">戻る</button><h2>残した場面</h2></div>
+  <div id="filt">
+    <button data-f="all" class="on" type="button">全部</button><button data-f="goal" type="button">ゴール</button><button data-f="play" type="button">いいプレー</button><button data-f="fav" type="button">★</button>
+  </div>
   <div class="body"><div class="wrap" id="games"></div></div>
 </section>
 
@@ -157,24 +204,24 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:rgba(255,25
 <section id="set" class="view page">
   <div class="head"><button class="back" type="button">戻る</button><h2>設定</h2></div>
   <div class="body"><div class="wrap">
-    <div class="set"><h3><i></i>ゴール</h3>
+    <div class="card"><h3 style="color:var(--goal)">ゴール</h3>
       <div class="row"><label>前</label><div class="step" data-k="goal.b"></div><span>秒</span></div>
       <div class="row"><label>後</label><div class="step" data-k="goal.a"></div><span>秒</span></div>
     </div>
-    <div class="set play"><h3><i></i>いいプレー</h3>
+    <div class="card"><h3 style="color:#7fb6ff">いいプレー</h3>
       <div class="row"><label>前</label><div class="step" data-k="play.b"></div><span>秒</span></div>
       <div class="row"><label>後</label><div class="step" data-k="play.a"></div><span>秒</span></div>
-      <div class="row"><label>名前</label><input id="nameIn" placeholder="例: 名前を入れると「〇〇のいいプレー」" style="flex:1"></div>
-      <p class="note">名前はこのiPhoneの中だけに保存され、ボタンと場面の表示に使います。</p>
+      <div class="row"><label>名前</label><input id="nameIn" placeholder="名前を入れると「〇〇のいいプレー」" style="flex:1"></div>
+      <p class="note">名前はこのiPhoneの中だけに保存されます。</p>
     </div>
-    <div class="set"><h3>画質</h3>
+    <div class="card"><h3>画質</h3>
       <div class="row"><select id="qIn" style="flex:1">
         <option value="720">標準（720p）おすすめ: 電池と容量にやさしい</option>
         <option value="1080">高画質（1080p）</option>
       </select></div>
-      <p class="note">変えた秒数は、次に押したボタンから使われます。画質は次に撮影を始めた時から変わります。</p>
+      <p class="note">どの場面も前後に5秒ずつ余分に残すので、あとで「長さ」で少しのばせます。</p>
     </div>
-    <div class="set"><h3>このアプリの保存場所</h3>
+    <div class="card"><h3>保存場所</h3>
       <p class="note" id="store">確認中…</p>
       <p class="note">場面はこのiPhoneの中（このアプリ）にだけ残ります。試合が終わったら「写真に保存」で写真アプリへ移しておくと安心です。</p>
     </div>
@@ -182,68 +229,99 @@ input,select{font:inherit;font-size:16px;color:var(--ink);background:rgba(255,25
 </section>
 
 <div id="modal"><div id="mbox"></div></div>
-<video id="rv" playsinline></video>
+<video id="rv" playsinline preload="auto"></video>
+<video id="tv" playsinline muted preload="auto"></video>
 
 <script>
 {
 const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2, '0');
-function dayKeyOf(t) { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function dayKeyOf(t) { const d = new Date(t); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+const hm = t => { const d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+const dlabel = k => { const p = String(k).split('-').map(Number); return p[1] + '月' + p[2] + '日'; };
+const mmss = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + pad(s % 60); };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 /* ---------- 設定 ---------- */
-const DEF = {goal: {b: 30, a: 15}, play: {b: 20, a: 10}, name: '', q: '720'};
-const SEG = 10; // 10秒ずつ区切って録る
+const DEF = {goal: {b: 30, a: 15}, play: {b: 20, a: 10}, name: '', q: '720', ov: {score: true, time: false, title: true, sum: true}};
+const SEG = 10;      // 10秒ずつ区切って録る
+const MARGIN = 5;    // あとで長さを調整できるよう前後に5秒余分に残す
 let S;
 try {
   const o = JSON.parse(localStorage.getItem('hl-set') || '{}');
-  S = {goal: {...DEF.goal, ...(o.goal || {})}, play: {...DEF.play, ...(o.play || {})}, name: o.name || '', q: o.q || DEF.q};
+  S = {goal: {...DEF.goal, ...(o.goal || {})}, play: {...DEF.play, ...(o.play || {})}, name: o.name || '', q: o.q || DEF.q, ov: {...DEF.ov, ...(o.ov || {})}};
 } catch (e) { S = JSON.parse(JSON.stringify(DEF)); }
 const saveS = () => { try { localStorage.setItem('hl-set', JSON.stringify(S)); } catch (e) {} };
 const kindName = k => k === 'goal' ? 'ゴール' : (S.name ? S.name + 'のいいプレー' : 'いいプレー');
 
-/* ---------- 試合とスコア ---------- */
+/* ---------- 試合・スコア・試合時間 ---------- */
 let games = {}, gid = '';
 try { games = JSON.parse(localStorage.getItem('hl-games') || '{}'); gid = localStorage.getItem('hl-cur') || ''; } catch (e) {}
 const saveGames = () => { try { localStorage.setItem('hl-games', JSON.stringify(games)); localStorage.setItem('hl-cur', gid); } catch (e) {} };
-function newGame(keepHome) {
-  const prev = games[gid];
-  const now = Date.now();
+function newGame() {
+  const prev = games[gid], now = Date.now();
   gid = String(now);
-  games[gid] = {id: gid, date: dayKeyOf(now), home: keepHome && prev ? prev.home : (prev ? prev.home : ''), away: '', hs: 0, as: 0, ev: [{t: now, hs: 0, as: 0}]};
+  games[gid] = {id: gid, date: dayKeyOf(now), home: prev ? prev.home : '', away: '', hs: 0, as: 0, ev: [{t: now, hs: 0, as: 0}], k1: 0, k2: 0};
   saveGames();
 }
 function curGame() {
   const g = games[gid];
-  if (!g || g.date !== dayKeyOf(Date.now())) newGame(true); // 日が変わったら新しい試合
+  if (!g || g.date !== dayKeyOf(Date.now())) newGame(); // 日が変わったら新しい試合
   return games[gid];
 }
 function setScore(dh, da) {
   const g = curGame();
   g.hs = Math.max(0, g.hs + dh); g.as = Math.max(0, g.as + da);
-  g.ev.push({t: Date.now(), hs: g.hs, as: g.as});
+  const t = Date.now();
+  g.ev.push({t, hs: g.hs, as: g.as});
   saveGames(); renderScore();
+  return t;
+}
+function popScore(t) { // 取り消し: 最後の記録ならそれを消す
+  const g = curGame(), last = g.ev[g.ev.length - 1];
+  if (last && last.t === t && g.ev.length > 1) {
+    g.ev.pop();
+    const p = g.ev[g.ev.length - 1]; g.hs = p.hs; g.as = p.as;
+    saveGames(); renderScore();
+  }
 }
 function scoreAt(g, t) {
   let s = {hs: 0, as: 0};
-  if (g) for (const e of g.ev) { if (e.t <= t) s = e; else break; }
+  if (g && g.ev) for (const e of g.ev) { if (e.t <= t) s = e; else break; }
   return s;
+}
+function mtAt(g, t) {
+  if (!g || !g.k1) return '';
+  if (g.k2 && t >= g.k2) return '後半 ' + (Math.floor((t - g.k2) / 60000) + 1) + '分';
+  if (t >= g.k1) return '前半 ' + (Math.floor((t - g.k1) / 60000) + 1) + '分';
+  return '';
 }
 const teamH = g => (g && g.home) || '自分のチーム', teamA = g => (g && g.away) || '相手';
 function renderScore() {
   const g = curGame();
-  $('#scoreBtn').textContent = (g.home || '自') + ' ' + g.hs + '-' + g.as + ' ' + (g.away || '相手');
-  $('#scoreBtn2').textContent = g.hs + ' - ' + g.as;
+  $('#scorePill').textContent = (g.home || '自分') + ' ' + g.hs + '-' + g.as + ' ' + (g.away || '相手');
+  $('#prepSc').textContent = g.hs + ' - ' + g.as;
   $('#homeIn').value = g.home; $('#awayIn').value = g.away;
 }
 function scorePanel() {
   const g = curGame();
   const row = (lab, k) => '<div class="row"><label style="width:auto;flex:1">' + esc(lab) + '</label><div class="step"><button type="button" data-s="' + k + '-1" aria-label="1点へらす">−</button><b style="font-size:28px;min-width:2ch;text-align:center">' + g[k] + '</b><button type="button" data-s="' + k + '+1" aria-label="1点ふやす">+</button></div></div>';
   modal('<h3>スコアを直す</h3>' + row(teamH(g), 'hs') + row(teamA(g), 'as') +
-    '<p class="note">押し間違いを直す時に使います。「ゴール」ボタンでも自分のチームに1点入ります。</p><div class="mrow"><button data-m="close" type="button">閉じる</button></div>');
+    '<p class="note">「ゴール」を押すと自分のチームに、「相手の得点」を押すと相手に1点入ります。押し間違いはここで直せます。</p><div class="mrow"><button data-m="close" type="button">閉じる</button></div>');
   $('#mbox').querySelectorAll('[data-s]').forEach(b => b.onclick = () => {
-    const [k, d] = [b.dataset.s.slice(0, 2), +b.dataset.s.slice(2)];
+    const k = b.dataset.s.slice(0, 2), d = +b.dataset.s.slice(2);
     setScore(k === 'hs' ? d : 0, k === 'as' ? d : 0); scorePanel();
+  });
+}
+function halfPanel() {
+  modal('<h3>試合時間</h3><p class="note">キックオフの時に押すと、場面に「前半 8分」のように時間がつきます。</p>' +
+    '<div class="mrow"><button class="primary" data-h="1" type="button">前半を今から数える</button><button class="primary" data-h="2" type="button" style="background:var(--play)">後半を今から数える</button></div>' +
+    '<div class="mrow"><button data-m="close" type="button">閉じる</button></div>');
+  $('#mbox').querySelectorAll('[data-h]').forEach(b => b.onclick = () => {
+    const g = curGame(), now = Date.now();
+    if (b.dataset.h === '1') { g.k1 = now; g.k2 = 0; } else { if (!g.k1) g.k1 = now; g.k2 = now; }
+    saveGames(); tick(); closeModal();
   });
 }
 
@@ -265,6 +343,7 @@ async function tx(stores, mode, fn) {
   });
 }
 const allClips = () => tx(['clips'], 'readonly', t => t.objectStore('clips').getAll());
+const getClip = id => tx(['clips'], 'readonly', t => t.objectStore('clips').get(id));
 const putClip = c => tx(['clips'], 'readwrite', t => t.objectStore('clips').put(c));
 async function saveClip(meta, blobs) {
   const bufs = await Promise.all(blobs.map(b => b.arrayBuffer()));
@@ -276,20 +355,28 @@ async function saveClip(meta, blobs) {
 async function loadParts(c) {
   const out = [];
   await tx(['parts'], 'readonly', t => {
-    c.segs.forEach((s, i) => { const r = t.objectStore('parts').get(c.id + '-' + i); r.onsuccess = () => { out[i] = new Blob([r.result], {type: s.type}); }; });
+    c.segs.forEach((s, i) => { const r = t.objectStore('parts').get(c.id + '-' + i); r.onsuccess = () => { if (r.result) out[i] = new Blob([r.result], {type: s.type}); }; });
   });
+  return out;
+}
+async function loadPart(c, i) {
+  let out = null;
+  await tx(['parts'], 'readonly', t => { const r = t.objectStore('parts').get(c.id + '-' + i); r.onsuccess = () => { if (r.result) out = new Blob([r.result], {type: c.segs[i].type}); }; });
   return out;
 }
 const delClip = c => tx(['clips', 'parts'], 'readwrite', t => {
   c.segs.forEach((s, i) => t.objectStore('parts').delete(c.id + '-' + i));
   t.objectStore('clips').delete(c.id);
 });
+const clipRange = c => ({s0: c.s0 || c.start, e0: c.e0 || c.end}); // 余白込みで残っている範囲
 
 /* ---------- 撮影 ---------- */
-let stream = null, cur = null, segs = [], pend = [], recStart = 0, rotTimer = 0, uiTimer = 0, stopping = false, wake = null, mime = '';
+let sess = 0, recording = false, starting = false, stopping = false, stream = null, cur = null, live = 0;
+let segs = [], pend = [], recStart = 0, rotTimer = 0, uiTimer = 0, safety = 0, wake = null, mime = '', lastGoal = 0;
+let saving = Promise.resolve();
 function pickMime() {
   if (!window.MediaRecorder) return null;
-  for (const m of ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp8,opus', 'video/webm'])
+  for (const m of ['video/mp4', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/webm;codecs=vp8,opus', 'video/webm'])
     if (MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) return m;
   return '';
 }
@@ -297,16 +384,20 @@ function newRec() {
   const opt = {videoBitsPerSecond: S.q === '1080' ? 8e6 : 4e6, audioBitsPerSecond: 128000};
   if (mime) opt.mimeType = mime;
   const r = new MediaRecorder(stream, opt);
-  const parts = [];
+  const parts = [], my = sess;
   const seg = {t0: 0, t1: 0, blob: null, type: (mime || 'video/mp4').split(';')[0]};
   r.ondataavailable = e => { if (e.data && e.data.size) parts.push(e.data); };
   r.onstop = () => {
+    if (my !== sess) return; // 前の撮影の残り
+    live = Math.max(0, live - 1);
     if (!seg.t1) seg.t1 = Date.now();
     seg.type = (r.mimeType || seg.type).split(';')[0] || seg.type;
     seg.blob = new Blob(parts, {type: seg.type});
     onSeg(seg);
   };
+  r.onerror = () => { if (my === sess) interrupted('録画でエラーが起きました。'); };
   r.start();
+  live++;
   seg.t0 = Date.now();
   r.seg = seg;
   return r;
@@ -316,250 +407,393 @@ function rotate() {
   const old = cur;
   old.seg.t1 = Date.now();
   try { old.stop(); } catch (e) {}
-  try { cur = newRec(); } catch (e) { cur = null; interrupted('録画を続けられませんでした。もう一度「撮影を始める」を押してください。'); }
+  try { cur = newRec(); }
+  catch (e) { cur = null; interrupted('録画を続けられませんでした。'); }
 }
 function onSeg(seg) {
   if (seg.blob && seg.blob.size) segs.push(seg);
   segs.sort((a, b) => a.t0 - b.t0);
-  checkPend(stopping);
-  // いらない古い区切りを捨てる（必要な分だけ手元に置く）
-  const keep = Math.max(S.goal.b, S.play.b, 5) * 1000 + SEG * 2000;
-  const need = pend.length ? Math.min(...pend.map(p => p.start)) : Infinity;
+  checkPend(false);
+  // いらない古い区切りを捨てる
+  const keep = (Math.max(S.goal.b, S.play.b) + MARGIN) * 1000 + SEG * 2000;
+  const need = pend.length ? Math.min(...pend.map(p => p.start - MARGIN * 1000)) : Infinity;
   const lim = Math.min(Date.now() - keep, need);
-  segs = segs.filter(s => s.t1 >= lim);
-  if (stopping && cur === null) finishStop();
+  if (!stopping) segs = segs.filter(s => s.t1 >= lim);
+  if (stopping && !cur && live === 0) finishStop();
 }
-async function checkPend(final) {
+function checkPend(final) {
   const last = segs.length ? segs[segs.length - 1].t1 : 0;
-  const done = pend.filter(p => final || last >= p.end);
+  const done = pend.filter(p => final || last >= p.end + MARGIN * 1000);
+  if (!done.length) return saving;
   pend = pend.filter(p => !done.includes(p));
   const snap = segs.slice(); // 保存の途中で区切りが捨てられないように
-  for (const p of done) await finalize(p, snap);
+  for (const p of done) saving = saving.then(() => finalize(p, snap)).catch(() => {});
+  renderPend();
+  return saving;
 }
 async function finalize(p, snap) {
-  const use = snap.filter(s => s.t1 > p.start && s.t0 < p.end);
-  if (!use.length) { toast('場面を残せませんでした（録画が足りません）'); return; }
+  const cs = p.start - MARGIN * 1000, ce = p.end + MARGIN * 1000;
+  const use = snap.filter(s => s.t1 > cs && s.t0 < ce);
+  if (!use.length) { toast(kindName(p.kind) + 'を残せませんでした（録画が足りません）'); return; }
+  const s0 = Math.max(cs, use[0].t0), e0 = Math.min(ce, use[use.length - 1].t1);
+  if (Math.min(p.end, e0) - Math.max(p.start, s0) < 1000) { toast(kindName(p.kind) + 'を残せませんでした（録画が足りません）'); return; }
   const meta = {
-    id: p.id, kind: p.kind, tap: p.tap, start: Math.max(p.start, use[0].t0), end: Math.min(p.end, use[use.length - 1].t1),
-    game: dayKey(p.tap), gid: p.gid, score: p.score, memo: '', saved: false, before: p.b, after: p.a,
+    id: p.id, kind: p.kind, tap: p.tap, start: Math.max(p.start, s0), end: Math.min(p.end, e0), s0, e0,
+    game: dayKeyOf(p.tap), gid: p.gid, score: p.score, memo: '', saved: false, fav: false, thumb: p.thumb || '',
     segs: use.map(s => ({t0: s.t0, t1: s.t1, type: s.type}))
   };
-  try { await saveClip(meta, use.map(s => s.blob)); clipCount++; renderInfo(); }
+  try { await saveClip(meta, use.map(s => s.blob)); toast(kindName(p.kind) + 'を残しました'); }
   catch (e) { toast('保存できませんでした。iPhoneの空き容量を確認してください。'); }
 }
-const dayKey = t => dayKeyOf(t);
 
-async function start() {
-  $('#banner').classList.remove('on');
+function start() {
+  if (recording || starting) return; // 二重に始めない
+  starting = true;
+  // 画面を消さない（タップのすぐ中で頼む必要がある）
+  const wl = ('wakeLock' in navigator) ? navigator.wakeLock.request('screen').catch(() => null) : Promise.resolve(null);
   teamIn();
+  prepNote('');
   mime = pickMime();
-  if (mime === null || !navigator.mediaDevices) { showIdleNote('このブラウザでは録画できません。iPhoneのSafariで開いてください。'); return; }
+  if (mime === null || !navigator.mediaDevices) { starting = false; prepNote('このブラウザでは録画できません。iPhoneのSafariで開いてください。', true); return; }
   const hd = S.q === '1080';
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({
-      video: {facingMode: {ideal: 'environment'}, width: {ideal: hd ? 1920 : 1280}, height: {ideal: hd ? 1080 : 720}, frameRate: {ideal: 30}},
-      audio: {echoCancellation: false, noiseSuppression: false}
+  navigator.mediaDevices.getUserMedia({
+    video: {facingMode: {ideal: 'environment'}, width: {ideal: hd ? 1920 : 1280}, height: {ideal: hd ? 1080 : 720}, frameRate: {ideal: 30}},
+    audio: {echoCancellation: false, noiseSuppression: false}
+  }).then(async st => {
+    stream = st;
+    show('rec', true);
+    const cam = $('#cam'); cam.srcObject = stream; cam.play().catch(() => {});
+    stream.getTracks().forEach(t => {
+      t.onended = () => interrupted('カメラが止まりました。');
+      t.onmute = () => toast('電話などで' + (t.kind === 'audio' ? '音' : '映像') + 'が止まっています');
     });
-  } catch (e) {
-    showIdleNote('カメラを使えませんでした。設定アプリ → Safari → カメラ・マイクを「許可」にして、もう一度押してください。');
-    return;
-  }
-  const cam = $('#cam'); cam.srcObject = stream; cam.play().catch(() => {});
-  stream.getTracks().forEach(t => { t.onended = () => interrupted('録画が止まりました。もう一度「撮影を始める」を押してください。'); });
-  segs = []; pend = []; stopping = false;
-  try { cur = newRec(); } catch (e) { showIdleNote('録画を始められませんでした。'); stopTracks(); return; }
-  recStart = Date.now();
-  rotTimer = setInterval(rotate, SEG * 1000);
-  uiTimer = setInterval(tick, 250);
-  $('#idle').hidden = true; $('#stopBtn').hidden = false;
-  $('#mGoal').disabled = $('#mPlay').disabled = false;
-  $('#recdot').classList.add('live');
-  lockScreen();
-  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+    sess++; segs = []; pend = []; stopping = false; live = 0;
+    try { cur = newRec(); }
+    catch (e) { starting = false; stopTracks(); wl.then(w => w && w.release().catch(() => {})); show('prep', true); prepNote('録画を始められませんでした。', true); return; }
+    recording = true; starting = false;
+    try {
+      recStart = Date.now();
+      const g = curGame(); if (!g.k1) { g.k1 = recStart; saveGames(); }
+      rotTimer = setInterval(rotate, SEG * 1000);
+      uiTimer = setInterval(tick, 500);
+      refreshLabels(); renderScore(); tick();
+      $('#mGoal').disabled = $('#mPlay').disabled = $('#mOpp').disabled = $('#stopBtn').disabled = false;
+      wake = await wl;
+      if (wake) wake.addEventListener('release', () => { wake = null; if (recording && !stopping) toast('画面が消えると止まります。自動ロックを「なし」にしてください'); });
+      else toast('画面が消えると止まります。自動ロックを「なし」にしてください');
+      if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+    } catch (e) {}
+  }).catch(() => {
+    starting = false;
+    wl.then(w => w && w.release().catch(() => {}));
+    prepNote('カメラを使えませんでした。設定アプリ → アプリ → Safari → カメラ・マイクを「許可」にして、もう一度押してください。', true);
+  });
 }
 function stopRec() {
-  if (!cur || stopping) return;
+  if (!recording || stopping) return;
   stopping = true;
   clearInterval(rotTimer);
+  hideUndo();
   const r = cur; cur = null;
-  r.seg.t1 = Date.now();
-  try { r.stop(); } catch (e) { setTimeout(finishStop, 1500); }
-  $('#mGoal').disabled = $('#mPlay').disabled = true;
-  $('#stopBtn').hidden = true;
+  if (r) { r.seg.t1 = Date.now(); try { r.stop(); } catch (e) {} }
+  $('#mGoal').disabled = $('#mPlay').disabled = $('#mOpp').disabled = $('#stopBtn').disabled = true;
   $('#elapsed').textContent = '保存中…';
+  const force = () => { if (document.hidden) { safety = setTimeout(force, 1000); return; } live = 0; finishStop(); };
+  safety = setTimeout(force, 5000); // 最後の映像が届かない時の保険
+  if (live === 0) finishStop();
 }
 let finishing = false;
 async function finishStop() {
   if (finishing || !stopping) return;
   finishing = true;
+  clearTimeout(safety);
   await checkPend(true);
-  finishing = false;
-  stopping = false;
+  await saving;
+  finishing = false; stopping = false; recording = false; recStart = 0;
   clearInterval(uiTimer);
   stopTracks();
-  segs = [];
-  $('#recdot').classList.remove('live');
-  $('#elapsed').textContent = '待機中';
-  $('#pend').innerHTML = '';
-  $('#idle').hidden = false;
-  showIdleNote('');
+  segs = []; pend = [];
+  renderPend();
   if (wake) { wake.release().catch(() => {}); wake = null; }
-  renderInfo();
+  show('prep', true);
 }
-function stopTracks() { if (stream) stream.getTracks().forEach(t => { t.onended = null; t.stop(); }); stream = null; $('#cam').srcObject = null; }
+function stopTracks() { if (stream) stream.getTracks().forEach(t => { t.onended = null; t.onmute = null; t.stop(); }); stream = null; $('#cam').srcObject = null; }
 function interrupted(msg) {
-  if (!cur && !stopping) return;
-  const b = $('#banner'); b.textContent = msg + ' それまでに押した場面は残っています。'; b.classList.add('on');
+  if (!recording || stopping) return;
+  prepNote(msg + ' それまでに押した場面は「場面」に残っています。もう一度撮る時は「撮影を始める」を押してください。', true);
   stopRec();
 }
-async function lockScreen() {
-  try { if ('wakeLock' in navigator) { wake = await navigator.wakeLock.request('screen'); } } catch (e) { wake = null; }
-}
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden && cur) interrupted('アプリから離れたか画面が消えたため、録画が止まりました。もう一度「撮影を始める」を押してください。');
+  if (document.hidden && recording) interrupted('アプリから離れたか画面が消えたため、録画が止まりました。');
 });
 
+function snapThumb() {
+  const v = $('#cam');
+  if (!v.videoWidth) return '';
+  try {
+    const w = 320, h = Math.round(w * v.videoHeight / v.videoWidth);
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    c.getContext('2d').drawImage(v, 0, 0, w, h);
+    return c.toDataURL('image/jpeg', 0.7);
+  } catch (e) { return ''; }
+}
+let goalUndo = null;
 function mark(kind) {
-  if (!cur) return;
+  if (!recording || stopping) return;
   const now = Date.now(), c = S[kind];
-  if (kind === 'goal') setScore(1, 0);
+  let evT = 0, dup = false;
+  if (kind === 'goal') {
+    if (now - lastGoal < 3000) dup = true; // 続けて押しても1点だけ
+    else { evT = setScore(1, 0); lastGoal = now; }
+  }
   const g = curGame(), sc = g.hs + '-' + g.as;
-  const ex = pend.find(p => p.kind === kind && now < p.end);
-  if (ex) { ex.end = now + c.a * 1000; ex.a = Math.round((ex.end - ex.tap) / 1000); ex.score = sc; }
-  else pend.push({id: now + '-' + kind, kind, tap: now, start: now - c.b * 1000, end: now + c.a * 1000, b: c.b, a: c.a, gid: g.id, score: sc});
-  const f = $('#flash');
-  f.textContent = kindName(kind) + '!' + (kind === 'goal' ? ' ' + sc : '');
-  f.style.background = (kind === 'goal' ? 'rgba(255,122,26,.45)' : 'rgba(58,168,240,.45)');
-  f.classList.add('on'); setTimeout(() => f.classList.remove('on'), 350);
+  const ex = pend.find(p => p.kind === kind && now < p.end + (dup ? 3000 : 0));
+  let uf;
+  if (ex) {
+    const prev = {end: ex.end, score: ex.score};
+    ex.end = Math.max(ex.end, now + c.a * 1000); ex.score = sc;
+    uf = () => { ex.end = prev.end; ex.score = prev.score; if (evT) { popScore(evT); lastGoal = 0; } };
+  } else {
+    const p = {id: now + '-' + kind, kind, tap: now, start: now - c.b * 1000, end: now + c.a * 1000, gid: g.id, score: sc, thumb: snapThumb()};
+    pend.push(p);
+    uf = () => {
+      const i = pend.indexOf(p);
+      if (i >= 0) pend.splice(i, 1);
+      else saving = saving.then(async () => { const x = await getClip(p.id); if (x) await delClip(x); }).catch(() => {});
+      if (evT) { popScore(evT); lastGoal = 0; }
+    };
+  }
+  flash(kindName(kind) + '!' + (kind === 'goal' ? ' ' + sc : ''), kind === 'goal' ? 'rgba(255,122,26,.45)' : 'rgba(47,125,225,.45)');
+  if (kind === 'goal' && !dup) goalUndo = uf;
+  if (dup && goalUndo) showUndo('続けて押したので1点のままです', goalUndo); // 最初のゴールを取り消せるように残す
+  else showUndo(kindName(kind) + 'を記録しました', uf);
   tick();
 }
+let lastOpp = 0;
+function oppScore() {
+  if (!recording || stopping) return;
+  if (Date.now() - lastOpp < 3000) { toast('続けて押したので1点のままです'); return; }
+  lastOpp = Date.now();
+  const t = setScore(0, 1), g = curGame();
+  flash(teamA(g) + 'の得点 ' + g.hs + '-' + g.as, 'rgba(90,100,96,.55)');
+  showUndo(teamA(g) + 'に1点 → ' + g.hs + '-' + g.as, () => { popScore(t); lastOpp = 0; });
+}
+function flash(text, bg) {
+  const f = $('#flash'); f.textContent = text; f.style.background = bg;
+  f.classList.add('on'); setTimeout(() => f.classList.remove('on'), 350);
+}
+let undoFn = null, undoT = 0;
+function showUndo(text, fn) {
+  undoFn = fn; $('#undoT').textContent = text; $('#undo').hidden = false;
+  clearTimeout(undoT); undoT = setTimeout(hideUndo, 5000);
+}
+function hideUndo() { undoFn = null; $('#undo').hidden = true; clearTimeout(undoT); }
 function tick() {
   if (!recStart) return;
-  if (cur) {
+  if (recording && !stopping) {
     const s = Math.floor((Date.now() - recStart) / 1000);
-    $('#elapsed').textContent = 'REC ' + (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
+    $('#elapsed').textContent = (s >= 3600 ? Math.floor(s / 3600) + ':' : '') + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
   }
+  $('#halfPill').textContent = mtAt(curGame(), Date.now()) || '試合時間';
+  renderPend();
+}
+function renderPend() {
   $('#pend').innerHTML = pend.map(p => {
-    const left = Math.max(0, Math.ceil((p.end - Date.now()) / 1000));
+    const left = Math.max(0, Math.ceil((p.end + MARGIN * 1000 - Date.now()) / 1000));
     return '<div class="chip ' + p.kind + '">' + esc(kindName(p.kind)) + (left ? ' あと' + left + '秒で残します' : ' 残しています…') + '</div>';
   }).join('');
 }
-let clipCount = 0;
-async function renderInfo() {
-  let t = '';
-  try { const cs = await allClips(); clipCount = cs.filter(c => c.game === dayKey(Date.now())).length; t = '今日の場面 ' + clipCount; } catch (e) {}
-  try {
-    const e = navigator.storage && navigator.storage.estimate && await navigator.storage.estimate();
-    if (e && e.quota) t += '<br>残り 約' + ((e.quota - e.usage) / 1e9).toFixed(1) + 'GB';
-  } catch (e) {}
-  $('#info').innerHTML = t;
-}
-function showIdleNote(m) { $('#idleNote').textContent = m; }
 function refreshLabels() {
   $('#gSec').textContent = '前' + S.goal.b + '秒・後' + S.goal.a + '秒';
   $('#pSec').textContent = '前' + S.play.b + '秒・後' + S.play.a + '秒';
   $('#pName').textContent = kindName('play');
 }
 
+/* ---------- 準備画面 ---------- */
+function prepNote(m, alert) { const n = $('#prepNote'); n.textContent = m; n.classList.toggle('alert', !!(m && alert)); n.hidden = !m; }
+async function renderPrep() {
+  renderScore();
+  const rows = [];
+  rows.push(['画面を消さない', ('wakeLock' in navigator) ? ['ok', '自動でON（効かない時は 設定 → 画面表示 → 自動ロックを「なし」に）'] : ['warn', '設定 → 画面表示 → 自動ロックを「なし」に']]);
+  rows.push(['電池', ['warn', '50%以上あると安心']]);
+  let free = '確認できません', cls = 'warn';
+  try {
+    const e = navigator.storage && navigator.storage.estimate && await navigator.storage.estimate();
+    if (e && e.quota) { const gb = (e.quota - e.usage) / 1e9; free = '約' + gb.toFixed(1) + 'GB（場面 約' + Math.floor(gb * 1e9 / (S.q === '1080' ? 60e6 : 30e6)) + '本分）'; cls = gb > 1 ? 'ok' : 'warn'; }
+  } catch (e) {}
+  rows.push(['空き容量', [cls, free]]);
+  const standalone = navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  rows.push(['ホーム画面から開く', standalone ? ['ok', 'OK'] : ['warn', '共有 →「ホーム画面に追加」から開くと場面が消えにくくなります']]);
+  rows.push(['向き', ['ok', '撮る前に横か縦を決めて、途中で回さない']]);
+  $('#chk').innerHTML = rows.map(([a, [c, b]]) => '<div><span>' + esc(a) + '</span><span class="' + c + '">' + esc(b) + '</span></div>').join('');
+  let cs = [];
+  try { cs = await allClips(); } catch (e) {}
+  const cnt = {};
+  cs.forEach(c => { const k = c.gid || c.game; cnt[k] = (cnt[k] || 0) + 1; });
+  const ids = Object.keys(games).filter(k => cnt[k]).sort((a, b) => b - a).slice(0, 3);
+  $('#recent').innerHTML = ids.length ? ids.map(k => { const g = games[k]; return '<button class="recent" type="button" data-g="' + esc(k) + '"><span>' + dlabel(g.date) + ' ' + esc(teamH(g)) + ' ' + g.hs + '-' + g.as + ' ' + esc(teamA(g)) + '</span><small>場面' + cnt[k] + '</small></button>'; }).join('') : '<p class="note">まだありません。</p>';
+}
+
 /* ---------- 画面の切り替え ---------- */
-function show(id) {
-  if (id !== 'rec' && cur) { toast('撮影中は切り替えられません。先に止めてください。'); return; }
+function show(id, force) {
+  if (!force && (recording || starting)) return;
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id));
   if (id === 'list') renderList();
   if (id === 'set') renderSet();
-  if (id === 'rec') { refreshLabels(); renderInfo(); }
+  if (id === 'prep') renderPrep();
 }
 
 /* ---------- 場面の一覧 ---------- */
-let clips = [];
-const hm = t => { const d = new Date(t); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
-const dlabel = k => { const [y, m, d] = k.split('-').map(Number); return m + '月' + d + '日の試合'; };
+let clips = [], filt = 'all';
+const unsel = new Set(); // 「つなぐ時に入れる」を外した場面
+const vis = c => filt === 'all' || (filt === 'fav' ? c.fav : c.kind === filt);
 async function renderList() {
   try { clips = (await allClips()).sort((a, b) => a.tap - b.tap); } catch (e) { clips = []; }
-  const g = {};
-  clips.forEach(c => { const k = c.gid || c.game; (g[k] = g[k] || []).push(c); });
-  const keys = Object.keys(g).sort((a, b) => g[b][0].tap - g[a][0].tap);
+  const gs = {};
+  clips.forEach(c => { const k = c.gid || c.game; (gs[k] = gs[k] || []).push(c); });
+  const keys = Object.keys(gs).sort((a, b) => gs[b][0].tap - gs[a][0].tap);
   if (!keys.length) { $('#games').innerHTML = '<p class="empty">まだ場面はありません。撮影中にボタンを押すと、ここに並びます。</p>'; return; }
-  $('#games').innerHTML = keys.map(k => {
-    const cs = g[k], ng = cs.filter(c => c.kind === 'goal').length;
-    const gm = games[k];
-    const head = dlabel(cs[0].game) + (gm ? '<br><small style="font-size:16px">' + esc(teamH(gm)) + ' ' + gm.hs + '-' + gm.as + ' ' + esc(teamA(gm)) + '</small>' : '');
-    return '<div class="game" data-g="' + esc(k) + '"><div class="ghead"><h3>' + head + '</h3>' +
-      '<button class="hlBtn" data-a="hl" type="button">ハイライトを作る</button>' +
-      '<span class="count">ゴール ' + ng + ' ・ いいプレー ' + (cs.length - ng) + '（チェックした場面を、時間の順につなぎます）</span></div>' +
-      cs.map(c => '<div class="clip ' + c.kind + '" data-id="' + esc(c.id) + '">' +
-        '<input type="checkbox" class="sel" checked aria-label="ハイライトに入れる">' +
-        '<div class="t">' + esc(kindName(c.kind)) + '<span>' + (c.score ? esc(c.score) + ' ・ ' : '') + hm(c.tap) + ' ・ ' + Math.round((c.end - c.start) / 1000) + '秒</span>' + (c.saved ? '<span class="badge">保存済み</span>' : '') + '</div>' +
-        '<input class="memo" placeholder="メモ（例: 2点目、ヘディング）" value="' + esc(c.memo || '') + '">' +
-        '<div class="acts"><button data-a="play" type="button">再生</button><button data-a="kind" type="button">種類を変える</button><button data-a="save" type="button">保存・共有</button><button data-a="del" type="button">消す</button></div></div>').join('') +
-      '</div>';
-  }).join('');
+  let html = '';
+  for (const k of keys) {
+    const all = gs[k], cs = all.filter(vis), gm = games[k];
+    const ng = all.filter(c => c.kind === 'goal').length, ns = all.filter(c => c.saved).length;
+    html += '<div class="game" data-g="' + esc(k) + '"><div class="ghead"><h3>' + dlabel(all[0].game) + 'の試合</h3>' +
+      (gm ? '<div class="fs">' + esc(teamH(gm)) + ' ' + gm.hs + '-' + gm.as + ' ' + esc(teamA(gm)) + '</div>' : '') +
+      '<div class="cnt">ゴール ' + ng + ' ・ いいプレー ' + (all.length - ng) + (ns ? ' ・ 保存済み ' + ns : '') + '</div></div>' +
+      '<div class="gacts"><button class="primary" data-a="hl" type="button">選んだ場面をつないで保存</button>' +
+      (ns ? '<button data-a="delSaved" type="button">保存済みを消す</button>' : '') + '<button data-a="delGame" type="button">この試合を全部消す</button></div>' +
+      (cs.length ? '' : '<p class="note">この絞り込みに合う場面はありません。</p>') +
+      cs.map(c => {
+        const mt = mtAt(gm, c.tap);
+        return '<div class="clip ' + c.kind + '" data-id="' + esc(c.id) + '">' +
+          '<button class="thumb" data-a="play" type="button" aria-label="再生">' + (c.thumb ? '<img alt="" src="' + esc(c.thumb) + '">' : '') + '<span class="pl">▶</span><span class="len">' + mmss((c.end - c.start) / 1000) + '</span></button>' +
+          '<div class="ci"><span class="tag">' + esc(kindName(c.kind)) + '</span>' + (c.score ? '<b>' + esc(c.score) + '</b>' : '') +
+          '<div class="cs">' + (mt ? esc(mt) + ' ・ ' : '') + hm(c.tap) + (c.saved ? '<span class="badge">保存済み</span>' : '') + '</div></div>' +
+          '<button class="fav" data-a="fav" type="button" aria-label="お気に入り">' + (c.fav ? '★' : '☆') + '</button>' +
+          '<label class="selw"><input type="checkbox" class="sel"' + (unsel.has(c.id) ? '' : ' checked') + '> つなぐ時に入れる</label>' +
+          '<input class="memo" placeholder="メモ（例: 2点目、ヘディング）" value="' + esc(c.memo || '') + '">' +
+          '<div class="acts"><button data-a="adj" type="button">長さ</button><button data-a="kind" type="button">種類</button><button data-a="save" type="button">保存・共有</button><button data-a="del" type="button">消す</button></div></div>';
+      }).join('') + '</div>';
+  }
+  $('#games').innerHTML = html;
+  fillThumbs();
 }
-$('#games').addEventListener('click', e => {
+let thumbBusy = false;
+async function fillThumbs() { // 写真がない古い場面に、あとから1枚つける
+  if (thumbBusy) return;
+  thumbBusy = true;
+  try {
+    for (const c of clips.filter(x => !x.thumb)) {
+      if (!$('#list').classList.contains('on')) break;
+      const img = await makeThumb(c);
+      if (!img) continue;
+      const x = await getClip(c.id); if (!x) continue;
+      x.thumb = img; c.thumb = img; await putClip(x);
+      const b = document.querySelector('.clip[data-id="' + CSS.escape(c.id) + '"] .thumb');
+      if (b) { const i = new Image(); i.alt = ''; i.src = img; b.prepend(i); }
+    }
+  } catch (e) {}
+  thumbBusy = false;
+}
+async function makeThumb(c) {
+  let i = c.segs.findIndex(s => s.t0 <= c.tap && c.tap <= s.t1); if (i < 0) i = 0;
+  const b = await loadPart(c, i); if (!b) return '';
+  const v = $('#tv'), u = URL.createObjectURL(b);
+  try {
+    v.src = u; await once(v, 'loadedmetadata');
+    v.currentTime = Math.max(0, Math.min((v.duration || 1) - 0.1, (c.tap - c.segs[i].t0) / 1000)); await once(v, 'seeked');
+    if (!v.videoWidth) return '';
+    const w = 320, h = Math.round(w * v.videoHeight / v.videoWidth), cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    cv.getContext('2d').drawImage(v, 0, 0, w, h);
+    return cv.toDataURL('image/jpeg', 0.7);
+  } catch (e) { return ''; }
+  finally { v.removeAttribute('src'); v.load(); URL.revokeObjectURL(u); }
+}
+$('#filt').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
-  const a = b.dataset.a;
+  filt = b.dataset.f;
+  $('#filt').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  renderList();
+});
+$('#games').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const a = b.dataset.a, gEl = b.closest('.game');
   if (a === 'hl') {
-    const gEl = b.closest('.game');
-    const sel = [...gEl.querySelectorAll('.clip')].filter(el => el.querySelector('.sel').checked).map(el => clips.find(c => c.id === el.dataset.id));
-    if (!sel.length) { toast('ハイライトに入れる場面にチェックを入れてください'); return; }
+    const sel = [...gEl.querySelectorAll('.clip')].filter(el => el.querySelector('.sel').checked).map(el => clips.find(c => c.id === el.dataset.id)).filter(Boolean);
+    if (!sel.length) { toast('入れる場面にチェックを入れてください'); return; }
     openExport(sel, true);
     return;
+  }
+  if (a === 'delSaved' || a === 'delGame') {
+    const k = gEl.dataset.g, tgt = clips.filter(c => (c.gid || c.game) === k && (a === 'delGame' || c.saved));
+    if (!confirm((a === 'delGame' ? 'この試合の場面' : '写真に保存済みの場面') + 'を' + tgt.length + '本消しますか？元に戻せません。')) return;
+    for (const c of tgt) await delClip(c).catch(() => {});
+    renderList(); return;
   }
   const el = b.closest('.clip'); if (!el) return;
   const c = clips.find(x => x.id === el.dataset.id); if (!c) return;
   if (a === 'play') playClip(c);
+  if (a === 'fav') { c.fav = !c.fav; await putClip(c); b.textContent = c.fav ? '★' : '☆'; if (filt === 'fav') renderList(); }
   if (a === 'kind') { c.kind = c.kind === 'goal' ? 'play' : 'goal'; putClip(c).then(renderList); }
+  if (a === 'adj') openAdjust(c);
   if (a === 'save') openExport([c], false);
   if (a === 'del' && confirm(kindName(c.kind) + '（' + hm(c.tap) + '）を消しますか？元に戻せません。')) delClip(c).then(renderList);
 });
 $('#games').addEventListener('change', e => {
+  if (e.target.classList.contains('sel')) { const id = e.target.closest('.clip').dataset.id; if (e.target.checked) unsel.delete(id); else unsel.add(id); return; }
   if (!e.target.classList.contains('memo')) return;
   const c = clips.find(x => x.id === e.target.closest('.clip').dataset.id);
-  if (c) { c.memo = e.target.value; putClip(c); }
+  if (c) { c.memo = e.target.value.slice(0, 40); putClip(c); }
 });
+$('#recent').addEventListener('click', () => show('list'));
 
 /* ---------- 再生 ---------- */
+let urls = [], playToken = 0, result = null;
 function modal(html) { $('#mbox').innerHTML = html; $('#modal').classList.add('on'); }
 function closeModal() {
+  playToken++;
   const v = $('#mbox video'); if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
-  $('#modal').classList.remove('on'); $('#mbox').innerHTML = ''; urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
+  document.querySelectorAll('.tapgo').forEach(x => x.remove());
+  $('#modal').classList.remove('on'); $('#mbox').innerHTML = '';
+  urls.forEach(u => URL.revokeObjectURL(u)); urls = [];
+  result = null;
 }
-let urls = [], playToken = 0;
 const once = (el, ev) => new Promise((res, rej) => {
-  const ok = () => { el.removeEventListener(ev, ok); el.removeEventListener('error', ng); res(); };
-  const ng = () => { el.removeEventListener(ev, ok); el.removeEventListener('error', ng); rej(new Error('media')); };
+  let tm = 0;
+  const off = () => { clearTimeout(tm); el.removeEventListener(ev, ok); el.removeEventListener('error', ng); };
+  function ok() { off(); res(); }
+  function ng() { off(); rej(new Error('動画を読み込めませんでした')); }
   el.addEventListener(ev, ok); el.addEventListener('error', ng);
+  tm = setTimeout(ng, 8000);
 });
-async function playClip(c) {
-  const my = ++playToken;
-  modal('<h3>' + esc(kindName(c.kind)) + ' ' + hm(c.tap) + '</h3><video playsinline controls></video><div class="mrow"><button data-m="again" type="button">もう一度</button><button data-m="close" type="button">閉じる</button></div>');
+async function playSpan(v, c, from, to, token) { // c の from〜to（絶対時刻）を順に再生
+  const blobs = await loadParts(c);
+  if (token !== playToken) return;
+  const my = blobs.map(b => URL.createObjectURL(b)); urls.push(...my);
+  for (let i = 0; i < c.segs.length; i++) {
+    if (token !== playToken) return;
+    const s = c.segs[i];
+    const a = Math.max(0, (from - s.t0) / 1000), b = Math.min((s.t1 - s.t0) / 1000, (to - s.t0) / 1000);
+    if (b - a < 0.1) continue;
+    await playRange(v, my[i], a, b, () => token !== playToken).catch(() => {});
+  }
+}
+function playClip(c) {
+  const token = ++playToken;
+  modal('<h3>' + esc(kindName(c.kind)) + (c.score ? ' ' + esc(c.score) : '') + ' ・ ' + hm(c.tap) + '</h3><video playsinline controls></video><div class="mrow"><button data-m="again" type="button">もう一度</button><button data-m="close" type="button">閉じる</button></div>');
   const v = $('#mbox video');
   v.play().catch(() => {}); // タップの勢いで再生を許可してもらう
-  const blobs = await loadParts(c);
-  urls = blobs.map(b => URL.createObjectURL(b));
-  const run = async () => {
-    for (let i = 0; i < c.segs.length; i++) {
-      if (my !== playToken) return;
-      const s = c.segs[i];
-      const from = Math.max(0, (c.start - s.t0) / 1000), to = Math.min((s.t1 - s.t0) / 1000, (c.end - s.t0) / 1000);
-      await playRange(v, urls[i], from, to, () => my !== playToken);
-    }
-  };
-  $('#mbox [data-m=again]').onclick = () => { playToken++; const k = playToken; playClipAgain(c, v, k); };
-  run().catch(() => {});
-  async function playClipAgain(c, v, k) {
-    for (let i = 0; i < c.segs.length; i++) {
-      if (k !== playToken) return;
-      const s = c.segs[i];
-      await playRange(v, urls[i], Math.max(0, (c.start - s.t0) / 1000), Math.min((s.t1 - s.t0) / 1000, (c.end - s.t0) / 1000), () => k !== playToken).catch(() => {});
-    }
-  }
+  $('#mbox [data-m=again]').onclick = () => { const t = ++playToken; playSpan(v, c, c.start, c.end, t); };
+  playSpan(v, c, c.start, c.end, token);
 }
 async function playRange(v, url, from, to, cancelled, onTime) {
   v.src = url;
   await once(v, 'loadedmetadata');
+  if (cancelled && cancelled()) return;
+  if (isFinite(v.duration) && from >= v.duration - 0.05) return;
   if (from > 0.05) { v.currentTime = from; await once(v, 'seeked'); }
-  await safePlay(v);
+  if (cancelled && cancelled()) return;
+  await safePlay(v, cancelled);
   await new Promise(res => {
     const t = () => {
       if (cancelled && cancelled()) { v.pause(); res(); return; }
@@ -570,182 +804,272 @@ async function playRange(v, url, from, to, cancelled, onTime) {
     t();
   });
 }
-async function safePlay(v) {
+async function safePlay(v, cancelled) {
   try { await v.play(); }
   catch (e) {
+    if (!e || e.name !== 'NotAllowedError') return;
     // iPhoneが自動再生を止めた時は、もう一度タップしてもらう
     await new Promise(res => {
-      const w = document.createElement('button'); w.type = 'button'; w.className = 'primary';
-      w.textContent = 'タップして続ける'; w.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;min-height:64px;font-size:20px';
-      w.onclick = () => { w.remove(); v.play().then(res, res); };
+      const w = document.createElement('button'); w.type = 'button'; w.className = 'primary tapgo';
+      w.textContent = 'タップして続ける';
+      const done = () => { clearInterval(iv); w.remove(); res(); };
+      const iv = setInterval(() => { if (!w.isConnected || (cancelled && cancelled())) done(); }, 200);
+      w.onclick = () => { v.play().then(done, done); };
       document.body.appendChild(w);
     });
   }
 }
 
-/* ---------- 書き出し（つないで1本の動画に） ---------- */
-let ac = null, acSrc = null, acDest = null, result = null, rendering = false;
+/* ---------- 長さの調整 ---------- */
+function openAdjust(c) {
+  const {s0, e0} = clipRange(c);
+  let st = c.start, en = c.end;
+  const draw = () => {
+    $('#aS').textContent = '押す' + Math.round((c.tap - st) / 1000) + '秒前から';
+    $('#aE').textContent = '押した' + Math.round((en - c.tap) / 1000) + '秒後まで';
+    $('#aL').textContent = '長さ ' + mmss((en - st) / 1000);
+  };
+  modal('<h3>長さを調整</h3><video playsinline controls></video>' +
+    '<div class="adj"><button data-d="s+" type="button" aria-label="始まりを1秒早く">−1</button><b id="aS"></b><div><button data-d="s-" type="button" aria-label="始まりを1秒遅く">+1</button></div></div>' +
+    '<div class="adj"><button data-d="e-" type="button" aria-label="終わりを1秒早く">−1</button><b id="aE"></b><div><button data-d="e+" type="button" aria-label="終わりを1秒遅く">+1</button></div></div>' +
+    '<p class="note" id="aL"></p><p class="note">のばせるのは前後それぞれ最大5秒です（それより前後は残していません）。</p>' +
+    '<div class="mrow"><button data-a2="pv" type="button">再生して確かめる</button><button class="primary" data-a2="ok" type="button">この長さにする</button><button data-m="close" type="button">やめる</button></div>');
+  draw();
+  const v = $('#mbox video');
+  $('#mbox').querySelectorAll('[data-d]').forEach(b => b.onclick = () => {
+    const d = b.dataset.d;
+    if (d === 's+') st = Math.max(s0, st - 1000);
+    if (d === 's-') st = Math.min(en - 2000, st + 1000);
+    if (d === 'e-') en = Math.max(st + 2000, en - 1000);
+    if (d === 'e+') en = Math.min(e0, en + 1000);
+    draw();
+  });
+  $('#mbox [data-a2=pv]').onclick = () => { v.play().catch(() => {}); const t = ++playToken; playSpan(v, c, st, en, t); };
+  $('#mbox [data-a2=ok]').onclick = async () => { c.start = st; c.end = en; await putClip(c); closeModal(); renderList(); };
+}
+
+/* ---------- 保存・共有（つないで1本の動画に） ---------- */
+let ac = null, acSrc = null, acDest = null, rendering = false;
+const FONT = '-apple-system,"Hiragino Sans",sans-serif';
+function rr(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); ctx.fill(); }
+function drawOverlay(ctx, W, H, g, t, o) {
+  if (!g) return;
+  const fs = Math.round(H * 0.055), m = Math.round(H * 0.035), h = fs * 1.6;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  let y = m;
+  if (o.score) {
+    const sc = scoreAt(g, t), txt = teamH(g) + '  ' + sc.hs + ' - ' + sc.as + '  ' + teamA(g);
+    ctx.font = '800 ' + fs + 'px ' + FONT;
+    const w = ctx.measureText(txt).width + fs;
+    ctx.fillStyle = 'rgba(0,0,0,.62)'; rr(ctx, m, y, w, h, h / 4);
+    ctx.fillStyle = '#fff'; ctx.fillText(txt, m + fs / 2, y + h / 2);
+    y += h + m / 3;
+  }
+  const mt = o.time ? mtAt(g, t) : '';
+  if (mt) {
+    const f2 = Math.round(fs * 0.8), h2 = f2 * 1.6;
+    ctx.font = '700 ' + f2 + 'px ' + FONT;
+    const w = ctx.measureText(mt).width + f2;
+    ctx.fillStyle = 'rgba(0,0,0,.55)'; rr(ctx, m, y, w, h2, h2 / 4);
+    ctx.fillStyle = '#fff'; ctx.fillText(mt, m + f2 / 2, y + h2 / 2);
+  }
+}
+function titleOf(c) {
+  const mt = mtAt(games[c.gid], c.tap);
+  return {kind: c.kind, text: kindName(c.kind) + (c.kind === 'goal' && c.score ? ' ' + c.score : ''), sub: [c.memo, mt || dlabel(c.game) + ' ' + hm(c.tap)].filter(Boolean).join(' ・ ')};
+}
+function drawTitle(ctx, W, H, t) {
+  ctx.fillStyle = t.kind === 'goal' ? '#ff7a1a' : '#2f7de1'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '900 ' + Math.round(H * 0.15) + 'px ' + FONT; ctx.fillText(t.text, W / 2, H * 0.44, W * 0.9);
+  ctx.font = '600 ' + Math.round(H * 0.06) + 'px ' + FONT; ctx.fillText(t.sub, W / 2, H * 0.62, W * 0.9);
+}
+function drawSummary(ctx, W, H, list) {
+  const c = list[0], g = games[c.gid];
+  ctx.fillStyle = '#0f3d27'; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = '700 ' + Math.round(H * 0.06) + 'px ' + FONT; ctx.fillText(dlabel(c.game) + ' 試合結果', W / 2, H * 0.28, W * 0.9);
+  ctx.font = '900 ' + Math.round(H * 0.13) + 'px ' + FONT;
+  ctx.fillText(g ? teamH(g) + '  ' + g.hs + ' - ' + g.as + '  ' + teamA(g) : 'おつかれさま', W / 2, H * 0.48, W * 0.92);
+  const ng = list.filter(x => x.kind === 'goal').length;
+  ctx.font = '600 ' + Math.round(H * 0.055) + 'px ' + FONT; ctx.fillText('ゴール ' + ng + ' ・ いいプレー ' + (list.length - ng), W / 2, H * 0.66, W * 0.9);
+}
 function openExport(list, isHl) {
   list = [...list].sort((a, b) => a.tap - b.tap);
-  const total = list.reduce((n, c) => n + (c.end - c.start) / 1000, 0);
-  const t = isHl ? 'ハイライトを作る（' + list.length + '場面・約' + Math.round(total + (list.length * 1.5)) + '秒）' : kindName(list[0].kind) + ' ' + hm(list[0].tap) + ' を保存・共有';
-  modal('<h3>' + esc(t) + '</h3>' +
-    '<label class="opt"><input type="checkbox" id="oScore" checked> 左上にスコアを入れる</label>' +
-    (isHl ? '<label class="opt"><input type="checkbox" id="oTitle" checked> 場面の前に「ゴール」などの文字を入れる</label>' +
-      '<label class="opt"><input type="checkbox" id="oSep"> つながずに、場面ごとに別々の動画にする</label>' : '') +
-    '<p class="note">場面の長さと同じくらい時間がかかります。終わるまで画面を消さず、このアプリを開いたままにしてください。</p>' +
+  const tog = (id, lab, on) => '<label class="tog"><span>' + lab + '</span><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + '></label>';
+  const head = isHl ? '選んだ' + list.length + '場面をつなぐ' : kindName(list[0].kind) + ' ' + hm(list[0].tap);
+  modal('<h3>' + esc(head) + '</h3><canvas id="pv" width="640" height="360"></canvas>' +
+    tog('oScore', '左上にスコア', S.ov.score) + tog('oTime', '試合時間（前半 8分など）', S.ov.time) +
+    (isHl ? tog('oTitle', '場面の前に「ゴール」などの文字', S.ov.title) + tog('oSum', '最後に試合結果の1枚', S.ov.sum) + tog('oSep', 'つながずに場面ごとに別々にする', false) : '') +
+    '<p class="note" id="est"></p>' +
     '<div class="mrow"><button class="primary" data-m="go" type="button">作り始める</button><button data-m="close" type="button">やめる</button></div>');
+  const opts = () => ({score: $('#oScore').checked, time: $('#oTime').checked, title: isHl && $('#oTitle').checked, sum: isHl && $('#oSum').checked && !$('#oSep').checked, sep: isHl && $('#oSep').checked});
+  const img = new Image();
+  const pv = () => {
+    const o = opts(), cv = $('#pv'); if (!cv) return;
+    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height, c = list[0];
+    ctx.fillStyle = '#244'; ctx.fillRect(0, 0, W, H);
+    if (img.complete && img.naturalWidth) { const s = Math.max(W / img.naturalWidth, H / img.naturalHeight); ctx.drawImage(img, (W - img.naturalWidth * s) / 2, (H - img.naturalHeight * s) / 2, img.naturalWidth * s, img.naturalHeight * s); }
+    drawOverlay(ctx, W, H, games[c.gid], c.tap, o);
+    if (o.title) { ctx.save(); ctx.translate(W * 0.62, H * 0.6); ctx.scale(0.35, 0.35); drawTitle(ctx, W, H, titleOf(c)); ctx.restore(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(W * 0.62, H * 0.6, W * 0.35, H * 0.35); }
+    const sec = list.reduce((n, x) => n + (x.end - x.start) / 1000 + (o.title ? 1.5 : 0), 0) + (o.sum ? 2.5 : 0);
+    $('#est').textContent = (o.title ? '右下の小さい枠は場面の前に入る文字の見本です。' : '') + 'できあがり 約' + mmss(sec) + '。作るのにも同じくらいかかります。終わるまでこのアプリを開いたままにしてください。' + (sec > 480 && !o.sep ? '8分をこえると途中で止まることがあるので、「別々にする」か場面を減らすのがおすすめです。' : '');
+  };
+  img.onload = pv; if (list[0].thumb) img.src = list[0].thumb;
+  $('#mbox').querySelectorAll('.tog input').forEach(i => i.onchange = () => {
+    const o = opts(); S.ov.score = o.score; S.ov.time = o.time;
+    if (isHl) { S.ov.title = $('#oTitle').checked; S.ov.sum = $('#oSum').checked; }
+    saveS(); pv();
+  });
+  pv();
   $('#mbox [data-m=go]').onclick = () => {
-    const title = isHl && $('#oTitle').checked, sep = isHl && $('#oSep').checked, score = $('#oScore').checked;
-    // タップの中で音の準備をしておく（iPhoneの決まり）
+    const o = opts();
+    // タップの中で、画面を消さない・音・再生の準備をしておく（iPhoneの決まり）
+    const wl = ('wakeLock' in navigator) ? navigator.wakeLock.request('screen').catch(() => null) : Promise.resolve(null);
     try {
-      if (!ac) {
-        ac = new (window.AudioContext || window.webkitAudioContext)();
-        acSrc = ac.createMediaElementSource($('#rv'));
-        acDest = ac.createMediaStreamDestination();
-        acSrc.connect(acDest);
-      }
+      if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+      if (!acSrc) acSrc = ac.createMediaElementSource($('#rv'));
+      if (!acDest) { acDest = ac.createMediaStreamDestination(); acSrc.connect(acDest); }
       ac.resume();
-    } catch (e) { ac = null; }
+    } catch (e) {}
     const rv = $('#rv'); rv.muted = false; rv.play().catch(() => {});
-    runExport(list, {title, sep, isHl, score});
+    runExport(list, o, isHl, wl);
   };
 }
-async function runExport(list, o) {
+async function runExport(list, o, isHl, wl) {
   rendering = true;
-  const total = list.reduce((n, c) => n + (c.end - c.start) / 1000 + (o.title ? 1.5 : 0), 0);
-  $('#mbox').innerHTML = '<h3>作っています…</h3><div class="prog"><i></i></div><p class="note" id="pt"></p><p class="note">画面を消さないでください。</p><div class="mrow"><button data-m="cancel" type="button">中止</button></div>';
-  let cancel = false;
+  const total = list.reduce((n, c) => n + (c.end - c.start) / 1000 + (o.title ? 1.5 : 0), 0) + (o.sum ? 2.5 : 0);
+  $('#mbox').innerHTML = '<h3>作っています…</h3><div class="prog"><i></i></div><p class="note" id="pt"></p><p class="note">画面を消したり、ほかのアプリに切り替えたりすると止まります。</p><div class="mrow"><button data-m="cancel" type="button">中止</button></div>';
+  let cancel = false, why = '';
   $('#mbox [data-m=cancel]').onclick = () => { cancel = true; };
+  const onHide = () => { if (document.hidden) { cancel = true; why = 'アプリから離れたため止まりました。'; } };
+  document.addEventListener('visibilitychange', onHide);
   let doneSec = 0;
   const prog = add => { const p = Math.min(100, ((doneSec + add) / total) * 100); const i = $('#mbox .prog i'); if (i) i.style.width = p + '%'; const pt = $('#pt'); if (pt) pt.textContent = Math.round(doneSec + add) + ' / ' + Math.round(total) + ' 秒'; };
   const outs = [];
+  let err = null;
   try {
     const groups = o.sep ? list.map(c => [c]) : [list];
     for (const g of groups) {
       if (cancel) break;
-      const blob = await renderOne(g, o.title, o.score, () => cancel, add => prog(add), sec => { doneSec += sec; });
+      const blob = await renderOne(g, o, () => cancel, add => prog(add), sec => { doneSec += sec; });
       if (blob) outs.push({blob, clips: g});
     }
-  } catch (e) {
+  } catch (e) { err = e; }
+  finally {
     rendering = false;
-    modal('<h3>うまく作れませんでした</h3><p class="note">' + esc(e.message || '') + '</p><p class="note">もう一度試すか、場面ごとに「写真に保存」を試してください。</p><div class="mrow"><button data-m="close" type="button">閉じる</button></div>');
+    document.removeEventListener('visibilitychange', onHide);
+    wl.then(w => w && w.release().catch(() => {}));
+  }
+  if (err && !outs.length) {
+    modal('<h3>うまく作れませんでした</h3><p class="note">' + esc(err.message || '') + '</p><p class="note">もう一度試すか、場面を1つずつ保存してみてください。</p><div class="mrow"><button data-m="close" type="button">閉じる</button></div>');
     return;
   }
-  rendering = false;
-  if (cancel || !outs.length) { closeModal(); return; }
+  if (!outs.length) { closeModal(); if (why) toast(why); return; }
   const ext = (outs[0].blob.type || '').includes('webm') ? 'webm' : 'mp4';
   const clean = t => t.replace(/[\\/:*?"<>|]/g, '').replace(/\s+/g, ' ').trim();
   const used = {};
   const files = outs.map(x => {
     const c = x.clips[0], gm = games[c.gid];
-    let base;
-    if (o.isHl && !o.sep) base = c.game + ' ' + (gm ? teamH(gm) + ' ' + gm.hs + '-' + gm.as + ' ' + teamA(gm) + ' ' : '') + 'ハイライト';
-    else base = c.game + ' ' + (c.score ? c.score + ' ' : '') + kindName(c.kind);
+    let base = (isHl && !o.sep) ? c.game + ' ' + (gm ? teamH(gm) + ' ' + gm.hs + '-' + gm.as + ' ' + teamA(gm) + ' ' : '') + 'ハイライト'
+      : c.game + ' ' + (c.score ? c.score + ' ' : '') + kindName(c.kind);
     base = clean(base);
     used[base] = (used[base] || 0) + 1;
     if (used[base] > 1) base += ' (' + used[base] + ')';
     return new File([x.blob], base + '.' + ext, {type: x.blob.type || 'video/' + ext});
   });
+  const part = (cancel || err) ? '<p class="note">途中で止まったので、できた' + files.length + '本だけです。' + esc(why) + '</p>' : '';
   result = {files, clips: outs.flatMap(x => x.clips)};
-  urls.push(URL.createObjectURL(files[0]));
+  const u = URL.createObjectURL(files[0]); urls.push(u);
   const mb = files.reduce((n, f) => n + f.size, 0) / 1e6;
-  modal('<h3>できました（' + files.length + '本・' + mb.toFixed(0) + 'MB）</h3><video playsinline controls src="' + urls[urls.length - 1] + '"></video>' +
-    '<p class="note">「写真に保存」→ 出てきたメニューで「ビデオを保存」。「共有」→ LINE・AirDrop・メッセージなど送り先を選べます。動画はiPhoneから直接送られ、ほかの場所には上げません。</p>' +
+  modal('<h3>できました（' + files.length + '本・' + mb.toFixed(0) + 'MB）</h3><video playsinline controls src="' + u + '"></video>' + part +
+    '<p class="note">「写真に保存」→ メニューの「ビデオを保存」。「共有」→ LINE・AirDrop・メッセージなどを選べます。動画はiPhoneから直接送られ、ほかの場所には上げません。</p>' +
     '<div class="mrow"><button class="primary" data-m="share" type="button">写真に保存</button><button data-m="send" type="button">共有（LINE・AirDropなど）</button><button data-m="close" type="button">閉じる</button></div>');
   $('#mbox [data-m=share]').onclick = () => shareResult(true);
   $('#mbox [data-m=send]').onclick = () => shareResult(false);
 }
 function shareResult(isSave) {
   const r = result; if (!r) return;
-  const markSaved = () => { if (isSave) r.clips.forEach(c => { c.saved = true; putClip(c); }); };
+  const markSaved = () => { if (isSave) Promise.all(r.clips.map(c => { c.saved = true; return putClip(c); })).then(() => { if ($('#list').classList.contains('on')) renderList(); }).catch(() => {}); };
   if (navigator.canShare && navigator.canShare({files: r.files})) {
     navigator.share({files: r.files}).then(markSaved).catch(e => { if (e && e.name !== 'AbortError') fallbackDl(r, markSaved); });
   } else fallbackDl(r, markSaved);
 }
 function fallbackDl(r, done) {
-  r.files.forEach(f => { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); });
+  r.files.forEach(f => {
+    const u = URL.createObjectURL(f), a = document.createElement('a');
+    a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 60000);
+  });
   toast('「ファイル」アプリのダウンロードに保存しました');
   done();
 }
-async function renderOne(list, withTitle, withScore, cancelled, prog, addDone) {
+async function renderOne(list, o, cancelled, prog, addDone) {
   const rv = $('#rv');
-  const parts = [];
-  for (const c of list) parts.push(await loadParts(c));
-  // 1本目の大きさに合わせる
-  const firstUrl = URL.createObjectURL(parts[0][0]); urls.push(firstUrl);
-  rv.src = firstUrl; await once(rv, 'loadedmetadata');
+  // 1場面目の最初の映像で大きさを決める
+  const first = await loadPart(list[0], 0);
+  if (!first) throw new Error('場面の映像が見つかりませんでした');
+  const fu = URL.createObjectURL(first);
+  rv.src = fu; await once(rv, 'loadedmetadata');
   let W = rv.videoWidth || 1280, H = rv.videoHeight || 720;
-  const sc = Math.min(1, 1920 / Math.max(W, H)); W = Math.round(W * sc / 2) * 2; H = Math.round(H * sc / 2) * 2;
+  URL.revokeObjectURL(fu);
+  const k = Math.min(1, 1920 / Math.max(W, H)); W = Math.round(W * k / 2) * 2; H = Math.round(H * k / 2) * 2;
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const ctx = cv.getContext('2d');
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   const out = cv.captureStream(30);
   if (acDest) acDest.stream.getAudioTracks().forEach(t => out.addTrack(t));
   const m = pickMime();
-  const rec = new MediaRecorder(out, Object.assign({videoBitsPerSecond: 8e6}, m ? {mimeType: m} : {}));
+  const rec = new MediaRecorder(out, Object.assign({videoBitsPerSecond: H >= 1000 ? 6e6 : 3.5e6}, m ? {mimeType: m} : {}));
   const chunks = [];
   rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
   let mode = 'video', title = null, alive = true, seg = null;
-  const drawScore = () => {
-    if (!withScore || !seg || !seg.g) return;
-    const sc = scoreAt(seg.g, seg.t0 + rv.currentTime * 1000);
-    const fs = Math.round(H * 0.055), m = Math.round(H * 0.035);
-    ctx.font = '800 ' + fs + 'px -apple-system,"Hiragino Sans",sans-serif';
-    ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    const txt = teamH(seg.g) + '  ' + sc.hs + ' - ' + sc.as + '  ' + teamA(seg.g);
-    const w = ctx.measureText(txt).width + fs, h = fs * 1.6;
-    ctx.fillStyle = 'rgba(0,0,0,.62)';
-    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(m, m, w, h, h / 4); ctx.fill(); } else ctx.fillRect(m, m, w, h);
-    ctx.fillStyle = '#fff'; ctx.fillText(txt, m + fs / 2, m + h / 2);
-  };
   const draw = () => {
     if (!alive) return;
-    if (mode === 'title' && title) {
-      ctx.fillStyle = title.kind === 'goal' ? '#ff7a1a' : '#1e8fd8'; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.font = '900 ' + Math.round(H * 0.16) + 'px -apple-system,"Hiragino Sans",sans-serif';
-      ctx.fillText(title.text, W / 2, H * 0.45);
-      ctx.font = '600 ' + Math.round(H * 0.06) + 'px -apple-system,"Hiragino Sans",sans-serif';
-      ctx.fillText(title.sub, W / 2, H * 0.62);
-    } else if (rv.readyState >= 2 && rv.videoWidth) {
+    if (mode === 'title' && title) drawTitle(ctx, W, H, title);
+    else if (mode === 'sum') drawSummary(ctx, W, H, list);
+    else if (rv.readyState >= 2 && rv.videoWidth) {
       const s = Math.min(W / rv.videoWidth, H / rv.videoHeight), w = rv.videoWidth * s, h = rv.videoHeight * s;
       if (w < W || h < H) { ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); }
       ctx.drawImage(rv, (W - w) / 2, (H - h) / 2, w, h);
-      drawScore();
+      if (seg) drawOverlay(ctx, W, H, seg.g, seg.t0 + rv.currentTime * 1000, o);
     }
     requestAnimationFrame(draw);
   };
-  draw();
-  rec.start();
   const stopped = new Promise(res => { rec.onstop = res; });
+  const card = async sec => { for (let i = 0; i < sec * 10 && !cancelled(); i++) { await sleep(100); prog((i + 1) / 10); } addDone(sec); };
+  let started = false;
   try {
-    for (let k = 0; k < list.length; k++) {
-      const c = list[k];
+    draw();
+    rec.start(); started = true;
+    for (const c of list) {
       if (cancelled()) break;
-      if (withTitle) {
-        title = {kind: c.kind, text: kindName(c.kind) + (c.kind === 'goal' && c.score ? ' ' + c.score : ''), sub: (c.memo ? c.memo + ' ・ ' : '') + dlabel(c.game).replace('の試合', '') + ' ' + hm(c.tap)};
-        mode = 'title';
-        for (let i = 0; i < 15 && !cancelled(); i++) { await new Promise(r => setTimeout(r, 100)); prog((i + 1) / 10); }
-        addDone(1.5); mode = 'video';
-      }
-      for (let i = 0; i < c.segs.length; i++) {
-        if (cancelled()) break;
-        const s = c.segs[i];
-        const from = Math.max(0, (c.start - s.t0) / 1000), to = Math.min((s.t1 - s.t0) / 1000, (c.end - s.t0) / 1000);
-        if (to - from < 0.1) continue;
-        const u = (k === 0 && i === 0) ? firstUrl : URL.createObjectURL(parts[k][i]);
-        if (u !== firstUrl) urls.push(u);
-        seg = {t0: s.t0, g: games[c.gid]};
-        await playRange(rv, u, from, to, cancelled, sec => prog(sec));
-        addDone(to - from);
+      if (o.title) { title = titleOf(c); mode = 'title'; await card(1.5); }
+      const parts = await loadParts(c); // 1場面ずつ読み込む（メモリ節約）
+      const mine = [];
+      try {
+        for (let i = 0; i < c.segs.length; i++) {
+          if (cancelled()) break;
+          const s = c.segs[i];
+          const from = Math.max(0, (c.start - s.t0) / 1000), to = Math.min((s.t1 - s.t0) / 1000, (c.end - s.t0) / 1000);
+          if (to - from < 0.1 || !parts[i]) continue;
+          const u = URL.createObjectURL(parts[i]); mine.push(u);
+          seg = {t0: s.t0, g: games[c.gid]};
+          await playRange(rv, u, from, to, cancelled, sec => { if (mode === 'title' && sec > 0) mode = 'video'; prog(sec); });
+          mode = 'video';
+          addDone(to - from);
+        }
+      } finally {
+        rv.pause(); seg = null;
+        mine.forEach(u => URL.revokeObjectURL(u));
       }
     }
+    if (o.sum && !cancelled()) { mode = 'sum'; await card(2.5); }
   } finally {
     alive = false;
-    rec.stop();
-    await stopped;
+    if (started) { rec.stop(); await stopped; }
     out.getVideoTracks().forEach(t => t.stop());
+    rv.removeAttribute('src'); rv.load();
   }
   if (cancelled()) return null;
   return new Blob(chunks, {type: (rec.mimeType || m || 'video/mp4').split(';')[0]});
@@ -757,7 +1081,7 @@ function renderSet() {
     const [k, f] = el.dataset.k.split('.');
     el.innerHTML = '<button type="button" data-d="-5" aria-label="5秒へらす">−</button><input type="number" inputmode="numeric" min="0" max="120" value="' + S[k][f] + '"><button type="button" data-d="5" aria-label="5秒ふやす">+</button>';
     const inp = el.querySelector('input');
-    const setv = v => { v = Math.max(0, Math.min(120, Math.round(+v || 0))); S[k][f] = v; inp.value = v; saveS(); };
+    const setv = v => { v = Math.max(0, Math.min(120, Math.round(+v || 0))); S[k][f] = v; inp.value = v; saveS(); refreshLabels(); };
     el.querySelectorAll('button').forEach(b => b.onclick = () => setv(+inp.value + +b.dataset.d));
     inp.onchange = () => setv(inp.value);
   });
@@ -769,49 +1093,44 @@ function renderSet() {
     } catch (er) { $('#store').textContent = '確認できませんでした'; }
   })();
 }
-$('#nameIn').addEventListener('change', e => { S.name = e.target.value.trim().slice(0, 12); saveS(); });
+$('#nameIn').addEventListener('change', e => { S.name = e.target.value.trim().slice(0, 12); saveS(); refreshLabels(); });
 $('#qIn').addEventListener('change', e => { S.q = e.target.value; saveS(); });
 
 /* ---------- 小物 ---------- */
 let toastT = 0;
 function toast(m) {
   let t = $('#toast');
-  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.style.cssText = 'position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 140px);transform:translateX(-50%);background:#000d;color:#fff;padding:10px 16px;border-radius:12px;z-index:30;max-width:90vw;text-align:center'; document.body.appendChild(t); }
+  if (!t) { t = document.createElement('div'); t.id = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
   t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 3000);
 }
+const teamIn = () => { const g = curGame(); g.home = $('#homeIn').value.trim(); g.away = $('#awayIn').value.trim(); saveGames(); renderScore(); };
 
 $('#startBtn').addEventListener('click', start);
-$('#mOpp').addEventListener('click', () => {
-  setScore(0, 1);
-  const g = curGame(), f = $('#flash');
-  f.textContent = teamA(g) + 'の得点 ' + g.hs + '-' + g.as; f.style.background = 'rgba(120,60,60,.5)';
-  f.classList.add('on'); setTimeout(() => f.classList.remove('on'), 350);
-});
-$('#scoreBtn').addEventListener('click', scorePanel);
-$('#scoreBtn2').addEventListener('click', scorePanel);
-$('#newGame').addEventListener('click', () => {
-  if (cur) return;
-  if (confirm('新しい試合にしますか？スコアが0-0に戻ります（残した場面は消えません）。')) { newGame(true); renderScore(); $('#awayIn').focus(); }
-});
-const teamIn = () => { const g = curGame(); g.home = $('#homeIn').value.trim(); g.away = $('#awayIn').value.trim(); saveGames(); renderScore(); };
-$('#homeIn').addEventListener('change', teamIn);
-$('#awayIn').addEventListener('change', teamIn);
-$('#stopBtn').addEventListener('click', () => { if (confirm('撮影を止めますか？押した場面は残ります。')) stopRec(); });
+$('#stopBtn').addEventListener('click', () => { if (confirm('撮影を止めますか？押した場面は残ります。')) { prepNote(''); stopRec(); } });
 $('#mGoal').addEventListener('click', () => mark('goal'));
 $('#mPlay').addEventListener('click', () => mark('play'));
+$('#mOpp').addEventListener('click', oppScore);
+$('#undoB').addEventListener('click', () => { const f = undoFn; hideUndo(); if (f) { f(); renderPend(); toast('取り消しました'); } });
+$('#scorePill').addEventListener('click', scorePanel);
+$('#halfPill').addEventListener('click', halfPanel);
+$('#prepSc').addEventListener('click', scorePanel);
+$('#newGame').addEventListener('click', () => {
+  if (confirm('新しい試合にしますか？スコアが0-0に戻ります（残した場面は消えません）。')) { newGame(); renderPrep(); $('#awayIn').focus(); }
+});
+$('#homeIn').addEventListener('change', teamIn);
+$('#awayIn').addEventListener('change', teamIn);
 $('#toList').addEventListener('click', () => show('list'));
 $('#toSet').addEventListener('click', () => show('set'));
-document.querySelectorAll('.back').forEach(b => b.addEventListener('click', () => show('rec')));
+document.querySelectorAll('.back').forEach(b => b.addEventListener('click', () => show('prep')));
 $('#modal').addEventListener('click', e => {
-  const b = e.target.closest('[data-m=close]');
-  if (b && !rendering) { playToken++; closeModal(); }
+  if (e.target.closest('[data-m=close]') && !rendering) closeModal();
 });
-window.addEventListener('beforeunload', e => { if (cur || rendering) { e.preventDefault(); e.returnValue = ''; } });
+window.addEventListener('beforeunload', e => { if (recording || rendering) { e.preventDefault(); e.returnValue = ''; } });
 
 refreshLabels();
-renderScore();
-renderInfo();
-if (!window.isSecureContext) showIdleNote('httpsのアドレスで開いてください。');
+prepNote('');
+renderPrep();
+if (!window.isSecureContext) prepNote('httpsのアドレスで開いてください。', true);
 }
 </script>
 </body>
